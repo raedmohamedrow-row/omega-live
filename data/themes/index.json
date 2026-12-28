@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:41:42Z",
+  "generatedAt": "2026-12-28T10:48:57Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -8,6 +8,34 @@
       "version": 1,
       "file": "anime-sky.json",
       "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
+    },
+    {
+      "id": "auto-commons-a12be5c6c504",
+      "name": "Putrajaya Malaysia Putra-Mosque-06",
+      "version": 1,
+      "file": "auto-commons-a12be5c6c504.json",
+      "sha256": "daa6eb8a7ea4837e2f67e28c418e6c3cfe0e4a3beb25d5f085abbe5f1d403bf1"
+    },
+    {
+      "id": "auto-commons-c38f16603d00",
+      "name": "Sheikhlotfolah",
+      "version": 1,
+      "file": "auto-commons-c38f16603d00.json",
+      "sha256": "4a93720f0f5dd699c7cbd1ee1a404a831f28cace059aa7aaf5891acbd404990d"
+    },
+    {
+      "id": "auto-nasa-3d1b936d410c",
+      "name": "Mapping Clumps in Saturn Rings",
+      "version": 1,
+      "file": "auto-nasa-3d1b936d410c.json",
+      "sha256": "7e5dbaee5e8f46725a995e28437c1e0d6f4ab1c640941e36f87f82b2dae43107"
+    },
+    {
+      "id": "auto-nasa-d9ecf2d00f70",
+      "name": "Earth observations taken from shuttle o…",
+      "version": 1,
+      "file": "auto-nasa-d9ecf2d00f70.json",
+      "sha256": "09d7dc2e18e28c63934d20f110e426f0de33997d1f3810533c291b6469547d31"
     },
     {
       "id": "ios-inspired",

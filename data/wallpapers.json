@@ -1,5 +1,238 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "1970-01-01T00:00:00Z",
-  "items": []
+  "generatedAt": "2026-12-28T10:48:57Z",
+  "items": [
+    {
+      "id": "nasa-d9ecf2d00f70",
+      "source": "nasa",
+      "title": "Earth observations taken from shuttle orbiter Columbia",
+      "author": "NASA JSC",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/sts073-708-089",
+      "imageUrl": "https://images-assets.nasa.gov/image/sts073-708-089/sts073-708-089~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/sts073-708-089/sts073-708-089~small.jpg",
+      "width": 4070,
+      "height": 4000,
+      "bytes": 14396726,
+      "sha256": "d9ecf2d00f70d1ef99a28539708c9a4524fd940c2b476ff7517ac78832f075d0",
+      "dhash": "83273464673b351b",
+      "palette": [
+        "#8B6A4B",
+        "#9C7B58",
+        "#AA8B60",
+        "#513F33",
+        "#B89E75"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-3d1b936d410c",
+      "source": "nasa",
+      "title": "Mapping Clumps in Saturn Rings",
+      "author": "NASA/JPL/University of Colorado",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/PIA09210",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA09210/PIA09210~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/PIA09210/PIA09210~small.jpg",
+      "width": 3200,
+      "height": 2400,
+      "bytes": 817984,
+      "sha256": "3d1b936d410cfc876813a963a41a1d63e44feaa06517c72e36f1123141759e2a",
+      "dhash": "e1fe3f0d0d3ffee1",
+      "palette": [
+        "#000000",
+        "#676590",
+        "#B7B647",
+        "#3B3A57",
+        "#010002"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c38f16603d00",
+      "source": "commons",
+      "title": "Sheikhlotfolah",
+      "author": "Ara9979",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sheikhlotfolah.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sheikhlotfolah.jpg/3840px-Sheikhlotfolah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sheikhlotfolah.jpg/500px-Sheikhlotfolah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2562,
+      "bytes": 3521828,
+      "sha256": "c38f16603d00091303f1648e16b642f923e917cf9a3d61507cc398c4efaccf3f",
+      "dhash": "2c4ccce0e1cd4c0c",
+      "palette": [
+        "#858A90",
+        "#514131",
+        "#575964",
+        "#2A2B2E",
+        "#3C3D41"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a12be5c6c504",
+      "source": "commons",
+      "title": "Putrajaya Malaysia Putra-Mosque-06",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Putrajaya_Malaysia_Putra-Mosque-06.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Putrajaya_Malaysia_Putra-Mosque-06.jpg/3840px-Putrajaya_Malaysia_Putra-Mosque-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Putrajaya_Malaysia_Putra-Mosque-06.jpg/500px-Putrajaya_Malaysia_Putra-Mosque-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2601,
+      "bytes": 3148914,
+      "sha256": "a12be5c6c5046746d12b693dd490ea7fb6b2f4ea80bfb71fcebe47b14cbdc40a",
+      "dhash": "3271e0f0f0e071b2",
+      "palette": [
+        "#A38188",
+        "#6B342B",
+        "#8F696A",
+        "#7F4E44",
+        "#6E4544"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-7c196c8823d7",
+      "source": "commons",
+      "title": "Rüstem Paxá mosque Istanbul July 2022-4",
+      "author": "Alvesgaspar",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pax%C3%A1_mosque_Istanbul_July_2022-4.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/R%C3%BCstem_Pax%C3%A1_mosque_Istanbul_July_2022-4.jpg/3840px-R%C3%BCstem_Pax%C3%A1_mosque_Istanbul_July_2022-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/R%C3%BCstem_Pax%C3%A1_mosque_Istanbul_July_2022-4.jpg/500px-R%C3%BCstem_Pax%C3%A1_mosque_Istanbul_July_2022-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2532,
+      "bytes": 2769747,
+      "sha256": "7c196c8823d704ad58a86b3d84a8e3fc2fc0cb0929f482cc3cc216d4a8bbca9f",
+      "dhash": "4d1633370f0b8669",
+      "palette": [
+        "#A7ABAE",
+        "#64666D",
+        "#33343D",
+        "#92979D",
+        "#BABFC2"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-6730b5002c81",
+      "source": "commons",
+      "title": "Schloss Schwetzingen - Moschee 05",
+      "author": "Llez",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Schloss_Schwetzingen_-_Moschee_05.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Schloss_Schwetzingen_-_Moschee_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Schloss_Schwetzingen_-_Moschee_05.jpg/500px-Schloss_Schwetzingen_-_Moschee_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3761,
+      "height": 3759,
+      "bytes": 12012923,
+      "sha256": "6730b5002c812b3fae9bca8b7771391b24fe68621b880b333215b4591d4f41ec",
+      "dhash": "a88e372333a68e92",
+      "palette": [
+        "#72694F",
+        "#8B866B",
+        "#4F4226",
+        "#9E9C85",
+        "#C1BFAD"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-47d30b99dbaa",
+      "source": "commons",
+      "title": "Masjed Jame QAZVIN",
+      "author": "Yare zaman2000",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjed_Jame_QAZVIN.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Masjed_Jame_QAZVIN.jpg/1920px-Masjed_Jame_QAZVIN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Masjed_Jame_QAZVIN.jpg/500px-Masjed_Jame_QAZVIN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 2880,
+      "bytes": 1646862,
+      "sha256": "47d30b99dbaac9bdc8f271f74947f3b8f704bf9e5208ae9d6ce3cdea8ab37ad1",
+      "dhash": "c3c3c3e6e45f7fe3",
+      "palette": [
+        "#574C45",
+        "#2D241D",
+        "#837A71",
+        "#3C3C42",
+        "#4F3D2F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-1aecedd0a33d",
+      "source": "commons",
+      "title": "Rethymno Fortezza Mosque interior 03",
+      "author": "Uoaei1",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rethymno_Fortezza_Mosque_interior_03.JPG",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Rethymno_Fortezza_Mosque_interior_03.JPG/1920px-Rethymno_Fortezza_Mosque_interior_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Rethymno_Fortezza_Mosque_interior_03.JPG/500px-Rethymno_Fortezza_Mosque_interior_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 2880,
+      "bytes": 1127825,
+      "sha256": "1aecedd0a33dcd62bcef18340187340ed1c25c86c8a1857935aa7b355c2d7eb7",
+      "dhash": "ea1beefcef77f6b6",
+      "palette": [
+        "#81674D",
+        "#604428",
+        "#988370",
+        "#A69C95",
+        "#B8B9B9"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:48:57Z",
+      "checkedAt": "2026-12-28T10:48:57Z",
+      "failedChecks": 0
+    }
+  ]
 }

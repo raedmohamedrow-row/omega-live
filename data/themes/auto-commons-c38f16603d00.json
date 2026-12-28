@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "auto-commons-c38f16603d00",
+  "name": "Sheikhlotfolah",
+  "version": 1,
+  "author": "From a photo by Ara9979",
+  "colors": {
+    "light": {
+      "background": "#EAE9ED",
+      "surface": "#FCFBFB",
+      "primary": "#514131",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#66666E",
+      "accent": "#575964",
+      "outline": "#D6D6D6"
+    },
+    "dark": {
+      "background": "#040302",
+      "surface": "#151416",
+      "primary": "#8E8479",
+      "onPrimary": "#000000",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A1A1AA",
+      "accent": "#81828B",
+      "outline": "#39383A"
+    }
+  },
+  "shape": {
+    "small": 10,
+    "medium": 16,
+    "large": 24,
+    "widget": 26
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24
+  },
+  "typography": {
+    "family": "sans",
+    "display": {
+      "size": 34,
+      "weight": 700
+    },
+    "title": {
+      "size": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 16,
+      "weight": 400
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400
+    }
+  },
+  "icon": {
+    "container": "rounded",
+    "size": 30,
+    "tint": "primary"
+  },
+  "card": {
+    "style": "solid",
+    "alpha": 1,
+    "elevation": 0,
+    "borderWidth": 0
+  },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "parallaxStrength": 0.6,
+    "showClock": true,
+    "keyframes": [
+      {
+        "hour": 0,
+        "skyTop": "#080911",
+        "skyMid": "#0E1227",
+        "skyBottom": "#202442",
+        "glow": "#B9C8FF"
+      },
+      {
+        "hour": 4.5,
+        "skyTop": "#0C0E22",
+        "skyMid": "#222044",
+        "skyBottom": "#5A3C5E",
+        "glow": "#D9C2FF"
+      },
+      {
+        "hour": 6,
+        "skyTop": "#242E56",
+        "skyMid": "#8E5264",
+        "skyBottom": "#C2946B",
+        "glow": "#FFE1B0"
+      },
+      {
+        "hour": 8.5,
+        "skyTop": "#2D5C95",
+        "skyMid": "#6E8FAE",
+        "skyBottom": "#B0B3B7",
+        "glow": "#FFF4D1"
+      },
+      {
+        "hour": 13,
+        "skyTop": "#22539A",
+        "skyMid": "#5783AF",
+        "skyBottom": "#A3AEB7",
+        "glow": "#FFFDF0"
+      },
+      {
+        "hour": 16.5,
+        "skyTop": "#285187",
+        "skyMid": "#73839E",
+        "skyBottom": "#C2A887",
+        "glow": "#FFE7A8"
+      },
+      {
+        "hour": 18,
+        "skyTop": "#272041",
+        "skyMid": "#8C3F4E",
+        "skyBottom": "#C27D4E",
+        "glow": "#FFD08A"
+      },
+      {
+        "hour": 19.5,
+        "skyTop": "#101128",
+        "skyMid": "#31284C",
+        "skyBottom": "#75455B",
+        "glow": "#F0C5E0"
+      },
+      {
+        "hour": 22,
+        "skyTop": "#080A16",
+        "skyMid": "#11152F",
+        "skyBottom": "#262B4D",
+        "glow": "#C3D0FF"
+      }
+    ]
+  },
+  "generated": true
+}
