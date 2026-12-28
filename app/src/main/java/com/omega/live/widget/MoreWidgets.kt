@@ -18,7 +18,6 @@ import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
-import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
@@ -74,12 +73,11 @@ private fun ThemeConfig.sized(size: Float, weight: Int) = ThemeConfig.TextStyle(
 class BigClockWidget : ThemedWidget() {
     @Composable
     override fun Content(theme: ThemeConfig, tick: Int) {
-        val context = LocalContext.current
         val size = LocalSize.current
         val font = min(size.width.value * 0.42f, size.height.value * 0.33f).coerceIn(24f, 110f)
         WidgetFrame(theme, padding = 6f, horizontal = Alignment.CenterHorizontally) {
-            AndroidRemoteViews(textClock(context, theme, font, "hh" to "HH"))
-            AndroidRemoteViews(textClock(context, theme, font, "mm" to "mm") { it.primary })
+            TickingClock(theme, font, centered = true, format = "hh" to "HH")
+            TickingClock(theme, font, centered = true, format = "mm" to "mm") { it.primary }
         }
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -40,11 +41,13 @@ fun OmegaTheme(theme: ThemeConfig, content: @Composable () -> Unit) {
         secondary = Color(p.accent), background = Color(p.background), onBackground = Color(p.onSurface),
         surface = Color(p.surface), onSurface = Color(p.onSurface),
         surfaceVariant = Color(p.background), onSurfaceVariant = Color(p.onSurfaceMuted),
-        surfaceContainerHighest = Color(p.background),
+        surfaceContainerHighest = Color(p.background), surfaceContainerHigh = Color(p.surface),
+        secondaryContainer = Color(p.primary), onSecondaryContainer = Color(p.onPrimary),
         outline = Color(p.outline), outlineVariant = Color(p.outline),
     )
-    CompositionLocalProvider(LocalTheme provides theme) {
-        MaterialTheme(colorScheme = colors, content = content)
+    MaterialTheme(colorScheme = colors) {
+        // Text without a color of its own would be black, also on a dark background.
+        CompositionLocalProvider(LocalTheme provides theme, LocalContentColor provides colors.onBackground, content = content)
     }
 }
 

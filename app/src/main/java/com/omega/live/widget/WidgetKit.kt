@@ -12,10 +12,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.ActionCallback
@@ -26,6 +28,8 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
@@ -161,11 +165,21 @@ fun isNight(context: Context) =
     context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
 /** A system TextClock: it ticks every minute without waking the app. [format] fixes the pattern, for hours or minutes alone. */
-fun textClock(
-    context: Context, theme: ThemeConfig, size: Float, format: Pair<String, String>? = null,
+@Composable
+fun TickingClock(
+    theme: ThemeConfig, size: Float, centered: Boolean = false, format: Pair<String, String>? = null,
     pick: (ThemeConfig.Palette) -> Int = { it.onSurface },
-) = RemoteViews(context.packageName, R.layout.widget_clock).apply {
-    setTextViewTextSize(R.id.widget_clock, TypedValue.COMPLEX_UNIT_SP, size)
+) {
+    val views = textClock(LocalContext.current, theme, size, centered, format, pick)
+    // Foreign views take all the room there is, so they need a fixed height.
+    AndroidRemoteViews(views, GlanceModifier.fillMaxWidth().height((size * 1.2f).dp))
+}
+
+private fun textClock(
+    context: Context, theme: ThemeConfig, size: Float, centered: Boolean, format: Pair<String, String>?,
+    pick: (ThemeConfig.Palette) -> Int,
+) = RemoteViews(context.packageName, if (centered) R.layout.widget_clock_centered else R.layout.widget_clock).apply {
+    setTextViewTextSize(R.id.widget_clock, TypedValue.COMPLEX_UNIT_DIP, size)
     if (format != null) {
         setCharSequence(R.id.widget_clock, "setFormat12Hour", format.first)
         setCharSequence(R.id.widget_clock, "setFormat24Hour", format.second)

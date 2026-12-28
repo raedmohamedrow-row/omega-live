@@ -58,7 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -319,9 +319,13 @@ private fun ThemeTile(item: ThemeConfig, selected: Boolean, onClick: () -> Unit)
     val sky = remember(item) { DayCycle.at(18f, item.wallpaper.keyframes) }
     val shape = RoundedCornerShape(item.shape.medium.dp)
     Column(Modifier.width(112.dp).clickable(role = Role.Button, onClick = onClick)) {
+        val scene = remember(item) { drawnScene(item, ClockLayer(android.graphics.Typeface.DEFAULT_BOLD, item.wallpaper.clockStyle)) }
         Box(
-            Modifier.fillMaxWidth().height(84.dp).clip(shape)
-                .background(Brush.verticalGradient(listOf(Color(sky.skyTop), Color(sky.skyMid), Color(sky.skyBottom))))
+            Modifier.fillMaxWidth().aspectRatio(9f / 16f).clip(shape)
+                .drawBehind {
+                    scene.resize(size.width.toInt(), size.height.toInt())
+                    drawIntoCanvas { scene.draw(it.nativeCanvas, Frame(sky, 0f, 0f, 0f, null)) }
+                }
                 .border(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, shape)
                 .padding(10.dp),
             contentAlignment = Alignment.BottomStart,

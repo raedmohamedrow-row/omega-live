@@ -14,7 +14,6 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
-import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
@@ -101,7 +100,7 @@ private fun Content(theme: ThemeConfig, note: String, info: TodayInfo) {
         if (wide) {
             Text(context.getString(info.phase.label()), style = theme.text(theme.typography.caption) { it.primary }, maxLines = 1)
         }
-        AndroidRemoteViews(textClock(context, theme, if (large) 52f else if (wide) 44f else 32f))
+        TickingClock(theme, if (large) 52f else if (wide) 44f else 32f)
         if (widget.showDate) {
             Text(info.date, style = theme.text(if (wide) theme.typography.body else theme.typography.caption) { it.onSurface }, maxLines = 1)
         }
