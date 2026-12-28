@@ -204,7 +204,7 @@ class RefreshTest(unittest.TestCase):
         self.assertFalse(refresh.is_due(self.feed(), 47))
 
     def test_commons_uses_only_standard_widths(self):
-        limits = {"minWidth": 1440, "minHeight": 2560, "bestHeight": 3000, "maxBytes": 100, "maxMegapixels": 110}
+        limits = {"maxAspect": 1.9, "minWidth": 1440, "minHeight": 2560, "bestHeight": 3000, "maxBytes": 100, "maxMegapixels": 110}
         info = {"width": 6000, "height": 4000, "url": "https://x/a.jpg", "thumburl": "https://x/500px-a.jpg", "size": 999}
         self.assertEqual("https://x/3840px-a.jpg", refresh.commons_rendition(info, limits))
         info.update(width=3900, height=6500)

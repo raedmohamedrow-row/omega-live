@@ -10,17 +10,13 @@
     "minItemsToPublish": 4,
     "dropAfterFailedChecks": 3,
     "duplicateDistance": 6,
-    "generatedThemes": 4
+    "generatedThemes": 4,
+    "maxAspect": 1.9
   },
   "commons": {
     "enabled": true,
-    "categories": [
-      "Featured pictures on Wikimedia Commons",
-      "Quality images"
-    ],
-    "queriesPerCategory": 3,
-    "resultsPerQuery": 50,
-    "maxOffset": 100
+    "albumsPerCategory": 3,
+    "resultsPerAlbum": 50
   },
   "nasa": {
     "enabled": true,
@@ -38,78 +34,94 @@
   },
   "categories": {
     "nature": {
-      "weight": 10,
-      "queries": [
-        "mountain lake reflection",
-        "alpine valley",
-        "waterfall",
-        "autumn forest",
-        "forest fog",
-        "desert dunes",
-        "canyon sandstone",
-        "glacier",
-        "aurora borealis",
-        "volcano",
-        "flower meadow",
-        "tropical rainforest",
-        "snow mountain sunrise",
-        "river gorge",
-        "milky way landscape",
-        "lavender field",
-        "cherry blossom",
-        "rock formation sunset",
-        "cave ice",
-        "national park landscape",
-        "rice terraces",
-        "lake winter",
-        "moss forest stream",
-        "sunset clouds"
+      "weight": 11,
+      "albums": [
+        "Featured pictures of landscapes",
+        "Featured pictures of twilights",
+        "Featured pictures of flowers",
+        "Featured pictures of trees",
+        "Featured pictures of mountains",
+        "Featured pictures of nature by User:Poco a poco",
+        "Featured pictures of lakes",
+        "Featured pictures of sunsets",
+        "Featured pictures of sunrises",
+        "Featured pictures of the Alps in Trentino-South Tyrol",
+        "Featured pictures of the Alps in Switzerland",
+        "Featured pictures of fog",
+        "Featured pictures of reflections",
+        "Featured pictures of landscapes in Norway",
+        "Featured pictures of landscapes in Iceland",
+        "Featured pictures of landscapes in Germany",
+        "Featured pictures of landscapes in the United States",
+        "Featured pictures of New Zealand by User:Podzemnik",
+        "Featured pictures of waterfalls",
+        "Featured pictures of forests",
+        "Featured pictures of clouds",
+        "Featured pictures of California",
+        "Featured pictures of Tasmania",
+        "Quality images of landscapes",
+        "Quality images of canyons",
+        "Quality images of dunes",
+        "Quality images of glaciers",
+        "Quality images of volcanism",
+        "Quality images of waterfalls",
+        "Quality images of waterfalls in Iceland",
+        "Quality images of nature in Iceland",
+        "Quality images of solitary trees",
+        "Quality images of rock formations",
+        "Quality images of mountains",
+        "Quality images of sunsets"
       ]
     },
     "animals": {
       "weight": 2,
-      "queries": [
-        "bird in flight",
-        "kingfisher",
-        "butterfly",
-        "lion",
-        "owl",
-        "fox",
-        "peacock",
-        "hummingbird"
+      "albums": [
+        "Featured pictures of birds in flight",
+        "Featured pictures of birds by Charlesjsharp",
+        "Featured pictures of butterflies by Charlesjsharp",
+        "Featured pictures of mammals by Charlesjsharp",
+        "Featured pictures of wildlife by User:Poco a poco",
+        "Featured pictures of Nymphalidae"
       ]
     },
     "sea": {
       "weight": 3,
-      "queries": [
-        "lighthouse",
-        "seascape sunset",
-        "rocky coast waves",
-        "sailing ship sea",
-        "harbour sunset",
-        "coral reef",
-        "beach cliffs",
-        "jellyfish"
+      "albums": [
+        "Featured pictures of beaches",
+        "Featured pictures of boats",
+        "Featured pictures of ships",
+        "Quality images of lighthouses",
+        "Quality images of lighthouses in Iceland",
+        "Quality images of lighthouses in Portugal",
+        "Quality images of lighthouses in Spain",
+        "Quality images of lighthouses in the United Kingdom",
+        "Quality images of water waves",
+        "Quality images of beaches",
+        "Quality images of fishing boats",
+        "Quality images of coral",
+        "Quality images of the Atlantic Ocean"
       ]
     },
     "islamic": {
       "weight": 2,
-      "queries": [
-        "mosque",
-        "mosque dome interior",
-        "minaret",
-        "islamic geometric tile",
-        "madrasa courtyard"
+      "albums": [
+        "Quality images of mosques",
+        "Quality images of mosques in Iran",
+        "Quality images of mosques in Turkey",
+        "Quality images of mosques in Malaysia",
+        "Quality images of mosques in India",
+        "Quality images of mosques in Algeria",
+        "Quality images of mosques in Azerbaijan"
       ]
     },
     "city": {
       "weight": 2,
-      "queries": [
-        "skyline night",
-        "bridge night",
-        "old town evening",
-        "skyscraper",
-        "street night rain"
+      "albums": [
+        "Featured pictures of cityscapes",
+        "Featured pictures of skylines",
+        "Featured pictures of bridges",
+        "Featured pictures of towers",
+        "Quality images of skyscrapers"
       ]
     }
   }

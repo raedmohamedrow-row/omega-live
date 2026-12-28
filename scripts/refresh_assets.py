@@ -107,6 +107,8 @@ def plain(value: str, limit: int = 160) -> str:
 def commons_rendition(info: dict, limits: dict) -> str:
     """The smallest version that is still sharp on a large phone, or else the best one available."""
     width, height = info["width"], info["height"]
+    if width / height > limits["maxAspect"]:
+        raise Rejected("too wide for a phone")
     if width < limits["minWidth"] or height < limits["minHeight"]:
         raise Rejected(f"source is only {width}x{height}")
     thumb = info.get("thumburl", "")
@@ -125,9 +127,9 @@ def commons_rendition(info: dict, limits: dict) -> str:
     raise Rejected("no usable size")
 
 
-def commons_search(params: dict) -> dict:
-    """The search is shared by everyone and sometimes answers that it is too busy."""
-    for wait in (10, 30, 60, None):
+def commons_request(params: dict) -> dict:
+    """The API is shared by everyone and sometimes answers that it is too busy."""
+    for wait in (10, 30, None):
         data = fetch_json(COMMONS_API, params)
         if "error" not in data:
             return data
@@ -138,35 +140,32 @@ def commons_search(params: dict) -> dict:
 
 
 def commons_candidates(config: dict, limits: dict, rng: random.Random):
-    """Yields candidates category by category. One failed search does not stop the others."""
+    """Reads albums that the Commons community has already judged. One failed album does not stop the others."""
     failures = 0
-    plan = [(name, query) for name, category in config["wanted"].items()
-            for query in rng.sample(category["queries"], min(config["queriesPerCategory"] * category["weight"] // 2 + 1,
-                                                             len(category["queries"])))]
-    for name, query in plan:
-        try:
-            yield from commons_query(name, query, config, limits, rng)
-        except Exception as error:
-            failures += 1
-            log.warning("commons '%s' failed: %s", query, error)
-            if failures >= 4:
-                raise
+    scale = max(1.0, limits["newPerRun"] / 40)  # a large run looks into more albums
+    for name, category in config["wanted"].items():
+        albums = category["albums"]
+        for album in rng.sample(albums, min(round(config["albumsPerCategory"] * scale), len(albums))):
+            try:
+                yield from commons_album(name, album, config, limits, rng)
+            except Exception as error:
+                failures += 1
+                log.warning("commons '%s' failed: %s", album, error)
+                if failures >= 4:
+                    raise
 
 
-def commons_query(category: str, query: str, config: dict, limits: dict, rng: random.Random):
-    categories = "|".join(config["categories"])
-    # A different page of the results each time. An empty page falls back to the first one.
-    for offset in dict.fromkeys((rng.randrange(0, config["maxOffset"] + 1, 25), 0)):
-        data = commons_search({
+def commons_album(category: str, album: str, config: dict, limits: dict, rng: random.Random):
+    # Start at a different letter each time. Past the end, start from the top.
+    for letter in (rng.choice("ABCDEFGHIKLMNPRSTVW"), ""):
+        data = commons_request({
             "action": "query", "format": "json", "formatversion": 2,
-            "generator": "search", "gsrnamespace": 6, "gsrlimit": config["resultsPerQuery"],
-            "gsroffset": offset,
-            "gsrsearch": f'{query} filemime:image/jpeg incategory:"{categories}" '
-                         f'filew:>{limits["minWidth"] - 1} fileh:>{limits["minHeight"] - 1}',
+            "generator": "categorymembers", "gcmtitle": f"Category:{album}", "gcmtype": "file",
+            "gcmlimit": config["resultsPerAlbum"], "gcmsort": "sortkey", "gcmstartsortkeyprefix": letter,
             "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": COMMONS_THUMB,
         })
         pages = data.get("query", {}).get("pages", [])
-        log.info("commons '%s': %d results", query, len(pages))
+        log.info("commons '%s': %d files", album, len(pages))
         for page in pages:
             info = (page.get("imageinfo") or [{}])[0]
             meta = {k: v.get("value", "") for k, v in (info.get("extmetadata") or {}).items()}
@@ -184,6 +183,7 @@ def commons_query(category: str, query: str, config: dict, limits: dict, rng: ra
                 license_url = meta.get("LicenseUrl", "").replace("http://", "https://")
                 yield {
                     "source": "commons",
+                    "upright": info["height"] > info["width"],
                     "category": category,
                     "title": plain(re.sub(r"\.\w+$", "", page["title"].removeprefix("File:"))),
                     "author": author,
@@ -350,6 +350,8 @@ def collect(config: dict, existing: list[dict], time_text: str, rng: random.Rand
             failures.append(name)
     for pool in pools.values():
         rng.shuffle(pool)
+        # Taken from the end: upright pictures first, because they fill a phone without losing their sides.
+        pool.sort(key=lambda candidate: candidate.pop("upright", False))
 
     known_urls = {i["imageUrl"] for i in existing}
     known_pages = {i["sourcePage"] for i in existing}
