@@ -20,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import com.omega.live.BuildConfig
 import com.omega.live.Graph
 import com.omega.live.OmegaApp
@@ -48,15 +50,18 @@ fun UpdatePrompt(graph: Graph) {
     val release = (state as? UpdateState.Available)?.release ?: return
     if (closed || graph.updater.isHidden(release)) return
     val install = rememberInstall(graph)
+    // Read again on the way back from the permission screen.
+    val screen by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val allowed = remember(screen) { graph.updater.mayInstall() }
     AlertDialog(
         onDismissRequest = { closed = true },
         title = { Text(stringResource(R.string.update_title, release.name)) },
         text = { Notes(release) },
         confirmButton = {
             TextButton(onClick = {
-                if (graph.updater.mayInstall()) closed = true
+                if (allowed) closed = true
                 install(release)
-            }) { Text(stringResource(if (graph.updater.mayInstall()) R.string.update_now else R.string.update_allow)) }
+            }) { Text(stringResource(if (allowed) R.string.update_now else R.string.update_allow)) }
         },
         dismissButton = {
             TextButton(onClick = {

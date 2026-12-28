@@ -85,9 +85,10 @@ if os.environ.get("ONLY") == "update":
     shot("40-update-offer", 12)
     tap("Allow installing", "Update")
     shot("41-update-permission", 3)
-    shell(f"appops set {APP} REQUEST_INSTALL_PACKAGES allow")
-    open_app()
-    time.sleep(5)
+    tap("Allow from this source")
+    time.sleep(1)
+    shell("input keyevent KEYCODE_BACK")
+    time.sleep(3)
     tap("Update")
     shot("42-update-download", 1)
     shot("43-update-confirm", 12)
@@ -102,7 +103,7 @@ if os.environ.get("ONLY") == "update":
     shell("input keyevent KEYCODE_HOME")
     shot("46-update-widget", 3)
     (OUT / "crash.txt").write_text(shell("logcat -d -b crash"))
-    (OUT / "log.txt").write_text(shell("logcat -d | grep -E 'Updater|PackageInstaller' | tail -60"))
+    (OUT / "log.txt").write_text(shell("logcat -d | grep -E ' Updater |PackageInstallerSession' | tail -60"))
     sys.exit()
 
 if os.environ.get("ONLY") == "blur":
