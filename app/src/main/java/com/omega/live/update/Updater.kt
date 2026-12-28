@@ -51,7 +51,8 @@ class Updater(private val context: Context) {
         _state.value = UpdateState.Checking
         _state.value = try {
             val release = withContext(Dispatchers.IO) { ReleaseParser.parse(readText("${BuildConfig.UPDATE_API}/releases/latest"), BuildConfig.UPDATE_DOWNLOADS) }
-            prefs.edit().putLong("checked", System.currentTimeMillis()).apply()
+            // A version that waits for an answer is offered again the next time the app opens.
+            if (release == null || release.code <= BuildConfig.VERSION_CODE || isHidden(release)) prefs.edit().putLong("checked", System.currentTimeMillis()).apply()
             when {
                 release == null -> UpdateState.Failed(R.string.update_unreadable, null)
                 release.code > BuildConfig.VERSION_CODE -> UpdateState.Available(release)
