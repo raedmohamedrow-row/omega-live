@@ -87,16 +87,23 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wallpapers.json data/themes
-          if git diff --cached --quiet; then
-            echo "Nothing changed"
-            exit 0
-          fi
-          git commit -m "data: refresh wallpapers and themes"
+          # The branch may have moved during a long run. The new data goes on top of whatever is there now,
+          # and the theme index is made again, so there is nothing to merge.
+          keep=$(mktemp -d)
+          cp data/wallpapers.json "$keep/"
+          cp data/themes/auto-*.json "$keep/"
           for attempt in 1 2 3; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            rm -f data/themes/auto-*.json
+            cp "$keep/wallpapers.json" data/
+            cp "$keep"/auto-*.json data/themes/
+            python scripts/refresh_assets.py --index-only
+            python scripts/validate_data.py
+            git add data/wallpapers.json data/themes
+            git commit -m "data: refresh wallpapers and themes"
             if git push origin "HEAD:$BRANCH"; then exit 0; fi
-            echo "Push $attempt was refused, rebasing"
-            git pull --rebase origin "$BRANCH"
+            echo "Push $attempt was refused, trying again on the new state"
           done
           echo "::error::Could not push after 3 attempts"
           exit 1

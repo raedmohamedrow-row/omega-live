@@ -33,7 +33,6 @@ SCENES = {
     11: ("glass-discs", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
     12: ("light-ribbons", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
     13: ("folded-silk", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
-    14: ("marble", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
     7: ("orbit-rings", 1.0, "sky gold royal sunset mono mint"),
 }
 

@@ -268,7 +268,7 @@ def inspect_image(body: bytes, limits: dict) -> dict:
     Image.MAX_IMAGE_PIXELS = limits["maxMegapixels"] * 1_000_000
     try:
         image = Image.open(io.BytesIO(body))
-        if image.format != "JPEG":
+        if image.format not in ("JPEG", "MPO"):  # MPO is a JPEG with a second picture attached
             raise Rejected(f"format is {image.format}")
         if image.width * image.height > Image.MAX_IMAGE_PIXELS:
             raise Rejected(f"{image.width}x{image.height} is too large to decode on a phone")
