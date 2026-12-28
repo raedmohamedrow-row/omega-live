@@ -9,9 +9,12 @@ import com.omega.live.wallpaper.Album
 import com.omega.live.wallpaper.RotationWorker
 import com.omega.live.wallpaper.Rotator
 import com.omega.live.wallpaper.WallpaperSettingsStore
+import com.omega.live.widget.AppsStore
+import com.omega.live.widget.CityStore
 import com.omega.live.widget.CountdownStore
 import com.omega.live.widget.NoteStore
 import com.omega.live.widget.PhotoFrame
+import com.omega.live.widget.WidgetLookStore
 import com.omega.live.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +23,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
 /** The objects that the app, the wallpaper and the widget share. All three run in one process. */
@@ -28,6 +32,9 @@ class Graph(context: Context) {
     val wallpaper = WallpaperSettingsStore(context)
     val note = NoteStore(context)
     val countdown = CountdownStore(context)
+    val look = WidgetLookStore(context)
+    val city = CityStore(context)
+    val apps = AppsStore(context)
     val album = Album(context)
     val feed = FeedRepository(context, themes, wallpaper)
     val rotator = Rotator(feed, album, wallpaper)
@@ -48,7 +55,9 @@ class OmegaApp : Application() {
         }
         // A new theme or note shows on the widget at once. Everything else waits for the periodic update.
         scope.launch {
-            combine(graph.themes.active, graph.note.text, graph.countdown.state) { theme, _, _ -> theme }.collect { theme ->
+            combine(
+                graph.themes.active, merge(graph.note.text, graph.countdown.state, graph.look.state, graph.city.state, graph.apps.state),
+            ) { theme, _ -> theme }.collect { theme ->
                 WidgetUpdater.schedule(this@OmegaApp, theme.widget.refreshMinutes)
                 WidgetUpdater.updateNow(this@OmegaApp)
             }

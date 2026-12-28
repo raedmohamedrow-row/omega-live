@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:57:43Z",
+  "generatedAt": "2026-12-28T11:33:19Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -36,6 +36,13 @@
       "version": 1,
       "file": "auto-nasa-fedc984ee3d9.json",
       "sha256": "fcdbeca7f7ee181389f72973b570b86b107a0094afeca9bb519904ac65f2be91"
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "version": 1,
+      "file": "glass.json",
+      "sha256": "807059ed9014f1d82dff446be6128a2948483e57d35de624a3094bf916b79f03"
     },
     {
       "id": "ios-inspired",

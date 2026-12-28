@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.util.TypedValue
 import android.widget.RemoteViews
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -46,14 +47,35 @@ enum class WidgetKind(
     @param:StringRes val title: Int,
     @param:StringRes val description: Int,
     val create: () -> GlanceAppWidget,
+    /** Set for the lettering widgets, which [WidgetArt] draws. */
+    val art: ArtDesign? = null,
+    /** The picture for the list in the app, for the other widgets. */
+    @param:DrawableRes val picture: Int = 0,
 ) {
-    TODAY(TodayWidgetReceiver::class.java, R.string.widget_name, R.string.widget_description, ::TodayWidget),
-    CLOCK(BigClockWidgetReceiver::class.java, R.string.widget_clock_name, R.string.widget_clock_description, ::BigClockWidget),
-    MONTH(MonthWidgetReceiver::class.java, R.string.widget_month_name, R.string.widget_month_description, ::MonthWidget),
-    HIJRI(HijriWidgetReceiver::class.java, R.string.widget_hijri_name, R.string.widget_hijri_description, ::HijriWidget),
-    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget),
-    BATTERY(BatteryWidgetReceiver::class.java, R.string.widget_battery_name, R.string.widget_battery_description, ::BatteryWidget),
-    COUNTDOWN(CountdownWidgetReceiver::class.java, R.string.widget_countdown_name, R.string.widget_countdown_description, ::CountdownWidget),
+    PRAYER(PrayerWidgetReceiver::class.java, R.string.widget_prayer_name, R.string.widget_prayer_description, ::ArtWidget, ArtDesign.PRAYER),
+    PRAYER_BAR(PrayerBarWidgetReceiver::class.java, R.string.widget_prayer_bar_name, R.string.widget_prayer_bar_description, ::ArtWidget, ArtDesign.PRAYER_BAR),
+    VERSE(VerseWidgetReceiver::class.java, R.string.widget_verse_name, R.string.widget_verse_description, ::ArtWidget, ArtDesign.VERSE),
+    DAY(DayWidgetReceiver::class.java, R.string.widget_day_name, R.string.widget_day_description, ::ArtWidget, ArtDesign.DAY),
+    DATE_PAIR(DatePairWidgetReceiver::class.java, R.string.widget_date_pair_name, R.string.widget_date_pair_description, ::ArtWidget, ArtDesign.DATE_PAIR),
+    DATE_WIDE(DateWideWidgetReceiver::class.java, R.string.widget_date_wide_name, R.string.widget_date_wide_description, ::ArtWidget, ArtDesign.DATE_WIDE),
+    DAY_WIDE(DayWideWidgetReceiver::class.java, R.string.widget_day_wide_name, R.string.widget_day_wide_description, ::ArtWidget, ArtDesign.DAY_WIDE),
+    CLOCK_RETRO(ClockRetroWidgetReceiver::class.java, R.string.widget_clock_retro_name, R.string.widget_clock_retro_description, ::ArtWidget, ArtDesign.CLOCK_RETRO),
+    CLOCK_NEON(ClockNeonWidgetReceiver::class.java, R.string.widget_clock_neon_name, R.string.widget_clock_neon_description, ::ArtWidget, ArtDesign.CLOCK_NEON),
+    CLOCK_TALL(ClockTallWidgetReceiver::class.java, R.string.widget_clock_tall_name, R.string.widget_clock_tall_description, ::ArtWidget, ArtDesign.CLOCK_TALL),
+    CLOCK_DECO(ClockDecoWidgetReceiver::class.java, R.string.widget_clock_deco_name, R.string.widget_clock_deco_description, ::ArtWidget, ArtDesign.CLOCK_DECO),
+    CALENDAR(CalendarWidgetReceiver::class.java, R.string.widget_calendar_name, R.string.widget_calendar_description, ::ArtWidget, ArtDesign.CALENDAR),
+    APPS(AppsWidgetReceiver::class.java, R.string.widget_apps_name, R.string.widget_apps_description, ::AppsWidget, picture = R.drawable.preview_widget_apps),
+    SEARCH(SearchWidgetReceiver::class.java, R.string.widget_search_name, R.string.widget_search_description, ::SearchWidget, picture = R.drawable.preview_widget_search),
+    SYSTEM(SystemWidgetReceiver::class.java, R.string.widget_system_name, R.string.widget_system_description, ::ArtWidget, ArtDesign.SYSTEM),
+    BATTERY_BAR(BatteryBarWidgetReceiver::class.java, R.string.widget_battery_bar_name, R.string.widget_battery_bar_description, ::ArtWidget, ArtDesign.BATTERY_BAR),
+    WORDS(WordsWidgetReceiver::class.java, R.string.widget_words_name, R.string.widget_words_description, ::ArtWidget, ArtDesign.WORDS),
+    TODAY(TodayWidgetReceiver::class.java, R.string.widget_name, R.string.widget_description, ::TodayWidget, picture = R.drawable.preview_today_widget),
+    CLOCK(BigClockWidgetReceiver::class.java, R.string.widget_clock_name, R.string.widget_clock_description, ::BigClockWidget, picture = R.drawable.preview_big_clock_widget),
+    MONTH(MonthWidgetReceiver::class.java, R.string.widget_month_name, R.string.widget_month_description, ::MonthWidget, picture = R.drawable.preview_month_widget),
+    HIJRI(HijriWidgetReceiver::class.java, R.string.widget_hijri_name, R.string.widget_hijri_description, ::HijriWidget, picture = R.drawable.preview_hijri_widget),
+    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget, picture = R.drawable.preview_photo_widget),
+    BATTERY(BatteryWidgetReceiver::class.java, R.string.widget_battery_name, R.string.widget_battery_description, ::BatteryWidget, picture = R.drawable.preview_battery_widget),
+    COUNTDOWN(CountdownWidgetReceiver::class.java, R.string.widget_countdown_name, R.string.widget_countdown_description, ::CountdownWidget, picture = R.drawable.preview_countdown_widget),
 }
 
 /** Starts the periodic update with the first widget, and stops it with the last. */
@@ -70,6 +92,18 @@ abstract class OmegaWidgetReceiver : GlanceAppWidgetReceiver() {
         super.onDisabled(context)
         reschedule(context)
     }
+}
+
+abstract class ArtWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = ArtWidget()
+}
+
+class AppsWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = AppsWidget()
+}
+
+class SearchWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = SearchWidget()
 }
 
 class TodayWidgetReceiver : OmegaWidgetReceiver() {
@@ -99,6 +133,22 @@ class BatteryWidgetReceiver : OmegaWidgetReceiver() {
 class CountdownWidgetReceiver : OmegaWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = CountdownWidget()
 }
+
+class PrayerWidgetReceiver : ArtWidgetReceiver()
+class PrayerBarWidgetReceiver : ArtWidgetReceiver()
+class VerseWidgetReceiver : ArtWidgetReceiver()
+class DayWidgetReceiver : ArtWidgetReceiver()
+class DatePairWidgetReceiver : ArtWidgetReceiver()
+class DateWideWidgetReceiver : ArtWidgetReceiver()
+class DayWideWidgetReceiver : ArtWidgetReceiver()
+class ClockRetroWidgetReceiver : ArtWidgetReceiver()
+class ClockNeonWidgetReceiver : ArtWidgetReceiver()
+class ClockTallWidgetReceiver : ArtWidgetReceiver()
+class ClockDecoWidgetReceiver : ArtWidgetReceiver()
+class CalendarWidgetReceiver : ArtWidgetReceiver()
+class SystemWidgetReceiver : ArtWidgetReceiver()
+class BatteryBarWidgetReceiver : ArtWidgetReceiver()
+class WordsWidgetReceiver : ArtWidgetReceiver()
 
 class RefreshAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) =

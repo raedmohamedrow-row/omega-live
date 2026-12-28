@@ -56,8 +56,9 @@ abstract class ThemedWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
             val theme by context.graph.themes.active.collectAsState()
+            val look by context.graph.look.state.collectAsState()
             val tick by WidgetUpdater.tick.collectAsState()
-            Content(theme, tick)
+            Content(look.applyTo(theme), tick)
         }
     }
 

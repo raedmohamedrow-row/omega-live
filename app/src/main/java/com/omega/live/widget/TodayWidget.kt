@@ -44,7 +44,8 @@ class TodayWidget : GlanceAppWidget() {
             val note by graph.note.text.collectAsState()
             // Read on every update, so the lines are as fresh as the last refresh.
             val tick by WidgetUpdater.tick.collectAsState()
-            Content(theme, note, remember(tick) { TodayInfo.read(context) })
+            val look by graph.look.state.collectAsState()
+            Content(look.applyTo(theme), note, remember(tick) { TodayInfo.read(context) })
         }
     }
 

@@ -62,8 +62,14 @@ class FeedRepository(
         }
     }
 
-    /** Downloads a photo at full size, checks it, and makes it the wallpaper photo. */
-    suspend fun apply(item: WallpaperItem) = lock.withLock {
+    /** Makes a photo of the feed the picture of the live wallpaper. */
+    suspend fun apply(item: WallpaperItem) {
+        val file = fetch(item)
+        wallpaper.update { it.copy(usePhoto = true, photo = file, photoId = item.id) }
+    }
+
+    /** Downloads a photo at full size and checks it, unless it is already here. */
+    suspend fun fetch(item: WallpaperItem): File = lock.withLock {
         withContext(Dispatchers.IO) {
             photos.mkdirs()
             val file = File(photos, "${item.id}.jpg")
@@ -78,9 +84,10 @@ class FeedRepository(
                     temp.delete()
                 }
             }
-            wallpaper.update { it.copy(usePhoto = true, photo = file, photoId = item.id) }
-            // Keep only the photo in use, so the app does not grow with every update.
-            photos.listFiles().orEmpty().filterNot { it.name.startsWith(item.id) }.forEach { it.delete() }
+            // Keep only this photo and the one in use, so the app does not grow with every update.
+            val used = wallpaper.state.value.photo
+            photos.listFiles().orEmpty().filterNot { it.name.startsWith(item.id) || it == used }.forEach { it.delete() }
+            file
         }
     }
 

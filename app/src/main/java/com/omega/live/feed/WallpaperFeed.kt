@@ -15,7 +15,16 @@ data class WallpaperItem(
     val sourcePage: String,
     val imageUrl: String,
     val thumbUrl: String,
-)
+    val isDark: Boolean,
+) {
+    /** Sharper than the thumbnail, and much smaller than the original. */
+    val previewUrl: String
+        get() = when {
+            "/500px-" in thumbUrl -> thumbUrl.replace("/500px-", "/1280px-")
+            thumbUrl.startsWith("https://raw.githubusercontent.com/") -> imageUrl
+            else -> thumbUrl
+        }
+}
 
 data class ThemeEntry(val id: String, val file: String, val sha256: String)
 
@@ -40,6 +49,7 @@ object FeedParser {
                 sourcePage = item.optString("sourcePage"),
                 imageUrl = item.optString("imageUrl"),
                 thumbUrl = item.optString("thumbUrl"),
+                isDark = item.optString("tone") == "dark",
             ).takeIf {
                 idPattern.matches(it.id) && isTrustedImage(it.imageUrl) && isTrustedImage(it.thumbUrl) &&
                     it.sourcePage.startsWith("https://")

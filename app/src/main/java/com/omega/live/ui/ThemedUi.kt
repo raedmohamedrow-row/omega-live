@@ -2,25 +2,35 @@ package com.omega.live.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -62,6 +72,46 @@ fun textStyle(style: ThemeConfig.TextStyle) = TextStyle(
     },
 )
 
+@Composable
+fun Muted(text: String) {
+    Text(text, style = textStyle(LocalTheme.current.typography.caption), color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** One row of choices. */
+@Composable
+fun <T> Choices(options: List<Pair<T, Int>>, selected: T, onSelect: (T) -> Unit) =
+    NamedChoices(options.map { (value, label) -> value to stringResource(label) }, selected, onSelect)
+
+@Composable
+fun <T> NamedChoices(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        for ((value, label) in options) {
+            val on = value == selected
+            Text(
+                label, style = textStyle(LocalTheme.current.typography.body), color = if (on) colors.onPrimary else colors.onSurface, maxLines = 1,
+                modifier = Modifier.clip(CircleShape).background(if (on) colors.primary else colors.onSurface.copy(alpha = 0.05f))
+                    .border(1.dp, colors.onSurface.copy(alpha = if (on) 0f else 0.20f), CircleShape)
+                    .selectable(on, role = Role.RadioButton) { onSelect(value) }.padding(horizontal = 18.dp, vertical = 9.dp),
+            )
+        }
+    }
+}
+
+@Composable
+fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = textStyle(LocalTheme.current.typography.body))
+            if (hint != null) Muted(hint)
+        }
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
 /** A titled group of controls on one card, styled by the theme's card and shape settings. */
 @Composable
 fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
@@ -80,7 +130,7 @@ fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
                 .clip(shape)
                 .background(colors.surface.copy(alpha = alpha))
                 .then(
-                    if (theme.card.style == ThemeConfig.CardStyle.OUTLINED && theme.card.borderWidth > 0f)
+                    if (theme.card.style != ThemeConfig.CardStyle.SOLID && theme.card.borderWidth > 0f)
                         Modifier.border(theme.card.borderWidth.dp, colors.outline, shape) else Modifier,
                 )
                 .padding(theme.spacing.md.dp),
