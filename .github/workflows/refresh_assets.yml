@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
 
+      max_new:
+        description: "How many photos to add at most (empty: the usual number)"
+        type: number
+
 permissions:
   contents: read
 
@@ -47,7 +51,7 @@ jobs:
     needs: due
     if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     permissions:
       contents: write
     steps:
@@ -64,10 +68,12 @@ jobs:
       - name: Fetch, check and curate
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          MAX_NEW: ${{ inputs.max_new }}
         run: |
           set -euo pipefail
           args=()
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$MAX_NEW" ] && [ "$MAX_NEW" != "0" ]; then args+=(--max-new "$MAX_NEW"); fi
           python scripts/refresh_assets.py "${args[@]}"
 
       - name: Validate the result

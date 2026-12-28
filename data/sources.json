@@ -1,11 +1,12 @@
 {
   "limits": {
     "minWidth": 1440,
-    "minHeight": 2160,
-    "maxBytes": 20000000,
-    "maxMegapixels": 80,
-    "newPerRun": 8,
-    "maxItems": 60,
+    "minHeight": 2560,
+    "bestHeight": 3000,
+    "maxBytes": 24000000,
+    "maxMegapixels": 110,
+    "newPerRun": 10,
+    "maxItems": 450,
     "minItemsToPublish": 4,
     "dropAfterFailedChecks": 3,
     "duplicateDistance": 6,
@@ -17,39 +18,99 @@
       "Featured pictures on Wikimedia Commons",
       "Quality images"
     ],
-    "queries": [
-      "mountain lake",
-      "desert dunes",
-      "aurora borealis",
-      "forest fog",
-      "waterfall long exposure",
-      "seascape sunset",
-      "milky way landscape",
-      "canyon",
-      "glacier",
-      "skyline night",
-      "lighthouse",
-      "sailing boat sea",
-      "coral reef",
-      "harbour sunset",
-      "mosque",
-      "mosque interior dome",
-      "islamic geometric pattern",
-      "minaret"
-    ],
-    "queriesPerRun": 6,
-    "resultsPerQuery": 12
+    "queriesPerCategory": 3,
+    "resultsPerQuery": 50,
+    "maxOffset": 100
   },
   "nasa": {
     "enabled": true,
+    "queriesPerRun": 4,
+    "resultsPerQuery": 15,
     "queries": [
       "nebula",
       "spiral galaxy",
       "earth from orbit",
-      "saturn rings",
-      "mars landscape"
-    ],
-    "queriesPerRun": 2,
-    "resultsPerQuery": 8
+      "mars landscape",
+      "hubble galaxy",
+      "webb nebula",
+      "jupiter juno"
+    ]
+  },
+  "categories": {
+    "nature": {
+      "weight": 10,
+      "queries": [
+        "mountain lake reflection",
+        "alpine valley",
+        "waterfall",
+        "autumn forest",
+        "forest fog",
+        "desert dunes",
+        "canyon sandstone",
+        "glacier",
+        "aurora borealis",
+        "volcano",
+        "flower meadow",
+        "tropical rainforest",
+        "snow mountain sunrise",
+        "river gorge",
+        "milky way landscape",
+        "lavender field",
+        "cherry blossom",
+        "rock formation sunset",
+        "cave ice",
+        "national park landscape",
+        "rice terraces",
+        "lake winter",
+        "moss forest stream",
+        "sunset clouds"
+      ]
+    },
+    "animals": {
+      "weight": 2,
+      "queries": [
+        "bird in flight",
+        "kingfisher",
+        "butterfly",
+        "lion",
+        "owl",
+        "fox",
+        "peacock",
+        "hummingbird"
+      ]
+    },
+    "sea": {
+      "weight": 3,
+      "queries": [
+        "lighthouse",
+        "seascape sunset",
+        "rocky coast waves",
+        "sailing ship sea",
+        "harbour sunset",
+        "coral reef",
+        "beach cliffs",
+        "jellyfish"
+      ]
+    },
+    "islamic": {
+      "weight": 2,
+      "queries": [
+        "mosque",
+        "mosque dome interior",
+        "minaret",
+        "islamic geometric tile",
+        "madrasa courtyard"
+      ]
+    },
+    "city": {
+      "weight": 2,
+      "queries": [
+        "skyline night",
+        "bridge night",
+        "old town evening",
+        "skyscraper",
+        "street night rain"
+      ]
+    }
   }
 }

@@ -10,11 +10,11 @@
     "generatedAt": { "$ref": "#/$defs/timestamp" },
     "items": {
       "type": "array",
-      "maxItems": 200,
+      "maxItems": 1000,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "author", "license", "source", "sourcePage", "imageUrl", "thumbUrl", "width", "height", "bytes", "sha256", "dhash", "palette", "tone", "addedAt", "checkedAt", "failedChecks"],
+        "required": ["id", "title", "author", "license", "source", "category", "sourcePage", "imageUrl", "thumbUrl", "width", "height", "bytes", "sha256", "dhash", "palette", "tone", "addedAt", "checkedAt", "failedChecks"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z]+-[a-f0-9]{12}$" },
           "title": { "type": "string", "minLength": 1, "maxLength": 160 },
@@ -28,7 +28,8 @@
               "url": { "$ref": "#/$defs/https" }
             }
           },
-          "source": { "enum": ["commons", "nasa"] },
+          "source": { "enum": ["commons", "nasa", "omega"] },
+          "category": { "enum": ["nature", "animals", "sea", "islamic", "city", "space", "3d"] },
           "sourcePage": { "$ref": "#/$defs/https" },
           "imageUrl": { "$ref": "#/$defs/https" },
           "thumbUrl": { "$ref": "#/$defs/https" },

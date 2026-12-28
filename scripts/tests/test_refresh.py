@@ -21,7 +21,7 @@ import validate_data  # noqa: E402
 from common import ROOT, read_json  # noqa: E402
 
 
-def picture(seed: int, size=(1500, 2200)) -> bytes:
+def picture(seed: int, size=(1500, 2600)) -> bytes:
     rng = random.Random(seed)
     small = Image.new("RGB", (6, 8))
     small.putdata([tuple(rng.randrange(256) for _ in range(3)) for _ in range(48)])
@@ -34,6 +34,7 @@ class FakeServer(BaseHTTPRequestHandler):
     files: dict[str, bytes] = {}
     down: set[str] = set()
     commons_down = False
+    busy = 0
 
     def log_message(self, *args):
         pass
@@ -58,6 +59,9 @@ class FakeServer(BaseHTTPRequestHandler):
         if path == "/commons":
             if self.commons_down:
                 return self.reply(403)
+            if FakeServer.busy:
+                FakeServer.busy -= 1
+                return self.reply(200, b'{"error": {"info": "Search is currently too busy."}}')
             return self.reply(200, json.dumps({"query": {"pages": self.commons_pages(base)}}).encode())
         if path == "/nasa/search":
             return self.reply(200, json.dumps({"collection": {"items": [
@@ -70,7 +74,7 @@ class FakeServer(BaseHTTPRequestHandler):
         return self.reply(404)
 
     def commons_pages(self, base):
-        def page(name, license_name="CC BY-SA 4.0", width=1500, height=2200, restrictions=""):
+        def page(name, license_name="CC BY-SA 4.0", width=1500, height=2600, restrictions=""):
             return {"title": f"File:{name}.jpg", "imageinfo": [{
                 "mime": "image/jpeg", "width": width, "height": height,
                 "url": f"{base}/{name}.jpg", "thumburl": f"{base}/thumb~small.jpg",
@@ -98,7 +102,7 @@ class RefreshTest(unittest.TestCase):
 
         good1 = picture(1)
         flat = io.BytesIO()
-        Image.new("RGB", (1500, 2200), "#336699").save(flat, "JPEG")
+        Image.new("RGB", (1500, 2600), "#336699").save(flat, "JPEG")
         FakeServer.files = {
             "/good1.jpg": good1, "/good2.jpg": picture(2), "/good3.jpg": picture(3), "/good4.jpg": picture(4),
             "/copy-of-good1.jpg": good1, "/truncated.jpg": picture(5)[:20000],
@@ -126,6 +130,7 @@ class RefreshTest(unittest.TestCase):
             return wrapped
 
         for name, value in {
+            "BUSY_WAIT": 0,
             "COMMONS_API": f"{base}/commons", "NASA_API": f"{base}/nasa", "fetch": fetch,
             "commons_candidates": secure(refresh.commons_candidates),
             "nasa_candidates": secure(refresh.nasa_candidates),
@@ -135,7 +140,7 @@ class RefreshTest(unittest.TestCase):
             self.addCleanup(patcher.stop)
 
     def run_refresh(self, *extra) -> int:
-        with mock.patch.object(sys, "argv", ["x", "--data", str(self.data), "--pause", "0", "--seed", "1", *extra]):
+        with mock.patch.object(sys, "argv", ["x", "--data", str(self.data), "--pause", "0", "--renders", str(self.temp / "renders"), "--seed", "1", *extra]):
             return refresh.main()
 
     def feed(self):
@@ -174,6 +179,20 @@ class RefreshTest(unittest.TestCase):
         self.assertEqual(1, self.run_refresh())  # NASA alone gives one picture, below the minimum
         self.assertEqual(before, (self.data / "wallpapers.json").read_bytes())
 
+    def test_busy_search_is_tried_again(self):
+        FakeServer.busy = 2
+        self.assertEqual(0, self.run_refresh())
+        self.assertEqual(5, len(self.feed()["items"]))
+
+    def test_own_renders_are_listed_once_and_never_dropped(self):
+        (self.temp / "renders").mkdir()
+        (self.temp / "renders" / "glass-wave.jpg").write_bytes(picture(40))
+        for _ in range(2):
+            self.assertEqual(0, self.run_refresh())
+            own = [i for i in self.feed()["items"] if i["source"] == "omega"]
+            self.assertEqual(["Glass wave"], [i["title"] for i in own])
+        self.assertEqual([], validate_data.check(self.data))
+
     def test_dry_run_writes_nothing(self):
         before = (self.data / "wallpapers.json").read_bytes()
         self.assertEqual(0, self.run_refresh("--dry-run"))
@@ -185,12 +204,12 @@ class RefreshTest(unittest.TestCase):
         self.assertFalse(refresh.is_due(self.feed(), 47))
 
     def test_commons_uses_only_standard_widths(self):
-        limits = {"minWidth": 1440, "minHeight": 2160}
-        info = {"width": 6000, "height": 4000, "url": "https://x/a.jpg", "thumburl": "https://x/500px-a.jpg"}
+        limits = {"minWidth": 1440, "minHeight": 2560, "bestHeight": 3000, "maxBytes": 100, "maxMegapixels": 110}
+        info = {"width": 6000, "height": 4000, "url": "https://x/a.jpg", "thumburl": "https://x/500px-a.jpg", "size": 999}
         self.assertEqual("https://x/3840px-a.jpg", refresh.commons_rendition(info, limits))
-        info.update(width=4000, height=6000)
+        info.update(width=3900, height=6500)
         self.assertEqual("https://x/1920px-a.jpg", refresh.commons_rendition(info, limits))
-        info.update(width=3400, height=2300)
+        info.update(width=6000, height=4000, size=50)
         self.assertEqual("https://x/a.jpg", refresh.commons_rendition(info, limits))
 
 

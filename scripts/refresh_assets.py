@@ -44,6 +44,7 @@ USER_AGENT = f"OmegaLiveFeed/1.0 (https://github.com/{REPOSITORY})"
 # https://www.mediawiki.org/wiki/Common_thumbnail_sizes
 COMMONS_WIDTHS = (1920, 3840)
 COMMONS_THUMB = 500
+BUSY_WAIT = 1  # tests set this to 0
 ALLOWED_LICENSE = re.compile(r"^(cc0|public domain|pd\b|cc by(-sa)? \d)", re.I)
 NASA_LICENSE = {
     "name": "NASA media guidelines",
@@ -104,31 +105,66 @@ def plain(value: str, limit: int = 160) -> str:
 
 
 def commons_rendition(info: dict, limits: dict) -> str:
-    """Smallest standard width that still meets the size limits, or else the original."""
+    """The smallest version that is still sharp on a large phone, or else the best one available."""
     width, height = info["width"], info["height"]
     if width < limits["minWidth"] or height < limits["minHeight"]:
         raise Rejected(f"source is only {width}x{height}")
     thumb = info.get("thumburl", "")
+    resized = []
     if re.search(r"/\d+px-", thumb):
-        for step in COMMONS_WIDTHS:
-            if limits["minWidth"] <= step < width and height * step / width >= limits["minHeight"]:
-                return re.sub(r"/\d+px-", f"/{step}px-", thumb)
-    return info["url"]
+        resized = [(step, re.sub(r"/\d+px-", f"/{step}px-", thumb)) for step in COMMONS_WIDTHS if step < width]
+    # First choice: tall enough for a sharp picture on a 1440 x 3120 screen.
+    for step, url in resized:
+        if step >= limits["minWidth"] and height * step / width >= limits["bestHeight"]:
+            return url
+    if info.get("size", 0) <= limits["maxBytes"] and width * height <= limits["maxMegapixels"] * 1_000_000:
+        return info["url"]
+    for step, url in reversed(resized):
+        if step >= limits["minWidth"] and height * step / width >= limits["minHeight"]:
+            return url
+    raise Rejected("no usable size")
+
+
+def commons_search(params: dict) -> dict:
+    """The search is shared by everyone and sometimes answers that it is too busy."""
+    for wait in (10, 30, 60, None):
+        data = fetch_json(COMMONS_API, params)
+        if "error" not in data:
+            return data
+        if wait is None or "busy" not in data["error"].get("info", ""):
+            raise RuntimeError(f"Commons API: {data['error'].get('info')}")
+        log.info("  Commons is busy, waiting %ds", wait)
+        time.sleep(wait * BUSY_WAIT)
 
 
 def commons_candidates(config: dict, limits: dict, rng: random.Random):
+    """Yields candidates category by category. One failed search does not stop the others."""
+    failures = 0
+    plan = [(name, query) for name, category in config["wanted"].items()
+            for query in rng.sample(category["queries"], min(config["queriesPerCategory"] * category["weight"] // 2 + 1,
+                                                             len(category["queries"])))]
+    for name, query in plan:
+        try:
+            yield from commons_query(name, query, config, limits, rng)
+        except Exception as error:
+            failures += 1
+            log.warning("commons '%s' failed: %s", query, error)
+            if failures >= 4:
+                raise
+
+
+def commons_query(category: str, query: str, config: dict, limits: dict, rng: random.Random):
     categories = "|".join(config["categories"])
-    for query in rng.sample(config["queries"], min(config["queriesPerRun"], len(config["queries"]))):
-        data = fetch_json(COMMONS_API, {
+    # A different page of the results each time. An empty page falls back to the first one.
+    for offset in dict.fromkeys((rng.randrange(0, config["maxOffset"] + 1, 25), 0)):
+        data = commons_search({
             "action": "query", "format": "json", "formatversion": 2,
             "generator": "search", "gsrnamespace": 6, "gsrlimit": config["resultsPerQuery"],
-            "gsrsort": "random",
+            "gsroffset": offset,
             "gsrsearch": f'{query} filemime:image/jpeg incategory:"{categories}" '
-                         f'filew:>{limits["minWidth"]} fileh:>{limits["minHeight"]}',
+                         f'filew:>{limits["minWidth"] - 1} fileh:>{limits["minHeight"] - 1}',
             "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": COMMONS_THUMB,
         })
-        if "error" in data:
-            raise RuntimeError(f"Commons API: {data['error'].get('info')}")
         pages = data.get("query", {}).get("pages", [])
         log.info("commons '%s': %d results", query, len(pages))
         for page in pages:
@@ -148,6 +184,7 @@ def commons_candidates(config: dict, limits: dict, rng: random.Random):
                 license_url = meta.get("LicenseUrl", "").replace("http://", "https://")
                 yield {
                     "source": "commons",
+                    "category": category,
                     "title": plain(re.sub(r"\.\w+$", "", page["title"].removeprefix("File:"))),
                     "author": author,
                     "license": {"name": license_name,
@@ -158,6 +195,8 @@ def commons_candidates(config: dict, limits: dict, rng: random.Random):
                 }
             except (Rejected, KeyError) as reason:
                 log.info("  skip %s: %s", page.get("title"), reason)
+        if pages:
+            return
 
 
 def nasa_candidates(config: dict, limits: dict, rng: random.Random):
@@ -188,6 +227,7 @@ def nasa_candidates(config: dict, limits: dict, rng: random.Random):
             if image and thumb:
                 yield {
                     "source": "nasa",
+                    "category": "space",
                     "title": plain(meta.get("title", nasa_id)) or nasa_id,
                     "author": plain(meta.get("secondary_creator") or meta.get("photographer")
                                     or f"NASA {meta.get('center', '')}"),
@@ -256,6 +296,24 @@ def inspect_image(body: bytes, limits: dict) -> dict:
 
 # --- pipeline ---------------------------------------------------------------
 
+def own_renders(folder: Path, time_text: str, before: list[dict], limits: dict) -> list[dict]:
+    """The project's own 3D pictures, kept in renders/ and served from this repository."""
+    known = {i["sha256"]: i for i in before if i["source"] == "omega"}
+    raw = f"https://raw.githubusercontent.com/{REPOSITORY}/main/renders"
+    items = []
+    for path in sorted(folder.glob("*.jpg")):
+        facts = inspect_image(path.read_bytes(), limits)
+        items.append({
+            "id": f"omega-{facts['sha256'][:12]}", "source": "omega", "category": "3d",
+            "title": path.stem.replace("-", " ").capitalize(), "author": "OMEGA",
+            "license": {"name": "CC0", "url": "https://creativecommons.org/publicdomain/zero/1.0/"},
+            "sourcePage": f"https://github.com/{REPOSITORY}/blob/main/renders/{path.name}",
+            "imageUrl": f"{raw}/{path.name}", "thumbUrl": f"{raw}/thumbs/{path.name}", **facts,
+            "addedAt": known.get(facts["sha256"], {}).get("addedAt", time_text), "checkedAt": time_text, "failedChecks": 0,
+        })
+    return items
+
+
 def recheck(items: list[dict], limits: dict, time_text: str, pause: float) -> list[dict]:
     kept = []
     for item in items:
@@ -279,27 +337,30 @@ def recheck(items: list[dict], limits: dict, time_text: str, pause: float) -> li
 
 def collect(config: dict, existing: list[dict], time_text: str, rng: random.Random, pause: float):
     limits = config["limits"]
-    pools, failures = [], []
+    failures = []
+    pools: dict[str, list[dict]] = {}
     for name, reader in (("commons", commons_candidates), ("nasa", nasa_candidates)):
         if not config[name]["enabled"]:
             continue
-        candidates = []
         try:
-            for candidate in reader(config[name], limits, rng):
-                candidates.append(candidate)
+            for candidate in reader({**config[name], "wanted": config["categories"]}, limits, rng):
+                pools.setdefault(candidate["category"], []).append(candidate)
         except Exception as error:  # one source being down must not stop the other
             log.error("source %s failed: %s", name, error)
             failures.append(name)
-        rng.shuffle(candidates)
-        pools.append(candidates)
+    for pool in pools.values():
+        rng.shuffle(pool)
 
     known_urls = {i["imageUrl"] for i in existing}
     known_pages = {i["sourcePage"] for i in existing}
     hashes = [i["dhash"] for i in existing]
     added = []
-    # Alternate between sources so that neither fills the whole run.
-    while any(pools) and len(added) < limits["newPerRun"]:
-        for pool in pools:
+    weights = {name: config["categories"].get(name, {}).get("weight", 2) for name in pools}
+    # Each category gets its share of the run, by weight.
+    turns = [name for name in pools for _ in range(weights[name])]
+    while any(pools.values()) and len(added) < limits["newPerRun"]:
+        rng.shuffle(turns)
+        for pool in (pools[name] for name in turns):
             if not pool or len(added) >= limits["newPerRun"]:
                 continue
             candidate = pool.pop()
@@ -360,7 +421,7 @@ def theme_from_wallpaper(item: dict, base: dict) -> dict:
 
 def build_themes(items: list[dict], limits: dict, data: Path) -> dict[str, dict]:
     base = read_json(data / "themes" / "ios-inspired.json")
-    newest = sorted(items, key=lambda i: (i["addedAt"], i["id"]), reverse=True)[:limits["generatedThemes"]]
+    newest = sorted((i for i in items if i["source"] != "omega"), key=lambda i: (i["addedAt"], i["id"]), reverse=True)[:limits["generatedThemes"]]
     return {f"auto-{i['id']}.json": theme_from_wallpaper(i, base) for i in newest}
 
 
@@ -396,6 +457,8 @@ def main() -> int:
     parser.add_argument("--check-due", type=float, metavar="HOURS",
                         help="only print due=true/false: is the feed at least this old?")
     parser.add_argument("--index-only", action="store_true", help="only rebuild themes/index.json")
+    parser.add_argument("--renders", type=Path, default=ROOT / "renders", help="folder of the project's own pictures")
+    parser.add_argument("--max-new", type=int, help="add up to this many photos instead of the usual number")
     parser.add_argument("--dry-run", action="store_true", help="do everything except write files")
     parser.add_argument("--pause", type=float, default=1.0, help="seconds between image requests")
     parser.add_argument("--seed", type=int, help="fixed random seed, for tests")
@@ -415,16 +478,23 @@ def main() -> int:
     config = read_json(args.data / "sources.json")
     limits = config["limits"]
     before = feed["items"]
-    kept = recheck(before, limits, time_text, args.pause)
+    if args.max_new:
+        limits["newPerRun"] = args.max_new
+    renders = own_renders(args.renders, time_text, before, limits)
+    kept = recheck([i for i in before if i["source"] != "omega"], limits, time_text, args.pause / 4)
     added, failures = collect(config, kept, time_text, random.Random(args.seed), args.pause)
-    items = sorted(kept + added, key=lambda i: (i["addedAt"], i["id"]), reverse=True)[:limits["maxItems"]]
+    items = sorted(kept + added, key=lambda i: (i["addedAt"], i["id"]), reverse=True)[:limits["maxItems"]] + renders
 
     report = ["## Wallpaper refresh", "",
               "| | Count |", "|---|---|",
               f"| Before | {len(before)} |",
-              f"| Dropped as dead | {len(before) - len(kept)} |",
+              f"| Dropped as dead | {sum(i["source"] != "omega" for i in before) - len(kept)} |",
               f"| Added | {len(added)} |",
               f"| Now | {len(items)} |"]
+    counts = {}
+    for item in items:
+        counts[item["category"]] = counts.get(item["category"], 0) + 1
+    report += [f"| {name} | {count} |" for name, count in sorted(counts.items())]
     if failures:
         report += ["", f"Source not reachable this time: {', '.join(failures)}"]
 
