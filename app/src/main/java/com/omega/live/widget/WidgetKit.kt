@@ -94,7 +94,7 @@ enum class WidgetKind(
     CLOCK(BigClockWidgetReceiver::class.java, R.string.widget_clock_name, R.string.widget_clock_description, ::BigClockWidget, picture = R.drawable.glass_big_clock_widget),
     MONTH(MonthWidgetReceiver::class.java, R.string.widget_month_name, R.string.widget_month_description, ::MonthWidget, picture = R.drawable.glass_month_widget),
     HIJRI(HijriWidgetReceiver::class.java, R.string.widget_hijri_name, R.string.widget_hijri_description, ::HijriWidget, picture = R.drawable.glass_hijri_widget),
-    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget, picture = R.drawable.glass_photo_widget),
+    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget, picture = R.drawable.preview_photo_widget),
     BATTERY(BatteryWidgetReceiver::class.java, R.string.widget_battery_name, R.string.widget_battery_description, ::BatteryWidget, picture = R.drawable.glass_battery_widget),
     COUNTDOWN(CountdownWidgetReceiver::class.java, R.string.widget_countdown_name, R.string.widget_countdown_description, ::CountdownWidget, picture = R.drawable.glass_countdown_widget),
     ;
