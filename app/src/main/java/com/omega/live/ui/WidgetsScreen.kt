@@ -137,8 +137,8 @@ fun ArtPreview(design: ArtDesign, theme: ThemeConfig, data: ArtData) {
     val context = LocalContext.current
     val art = remember { WidgetArt(context) }
     val dark = isSystemInDarkTheme()
-    val size = if (design.columns == 2) Modifier.width(170.dp).aspectRatio(1f) else Modifier.fillMaxWidth().aspectRatio(if (design.rows == 1) 4.3f else 2.1f)
-    Canvas(size) {
+    val shape = if (design.columns == 2) Modifier.width(170.dp).aspectRatio(1f) else Modifier.fillMaxWidth().aspectRatio(if (design.rows == 1) 4.3f else 2.1f)
+    Canvas(shape) {
         drawIntoCanvas {
             val native = it.nativeCanvas
             native.save()

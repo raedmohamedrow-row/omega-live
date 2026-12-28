@@ -71,7 +71,7 @@ class Habits(private val context: Context) {
         val manager = context.getSystemService(SensorManager::class.java) ?: return
         val sensor = manager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) ?: return
         val reading = withTimeoutOrNull(3_000) {
-            suspendCancellableCoroutine { waiting ->
+            suspendCancellableCoroutine<Long> { waiting ->
                 val listener = object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         manager.unregisterListener(this)
