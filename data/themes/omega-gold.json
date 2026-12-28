@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "omega-gold",
+  "name": "OMEGA Gold",
+  "version": 1,
+  "author": "OMEGA",
+  "colors": {
+    "light": {
+      "background": "#F6F4EE",
+      "surface": "#FFFFFF",
+      "primary": "#7A5B00",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#14130F",
+      "onSurfaceMuted": "#66625A",
+      "accent": "#8F6A00",
+      "outline": "#DDD8CB"
+    },
+    "dark": {
+      "background": "#000000",
+      "surface": "#141414",
+      "primary": "#F5B800",
+      "onPrimary": "#141000",
+      "onSurface": "#F7F4EA",
+      "onSurfaceMuted": "#A8A498",
+      "accent": "#FFD24D",
+      "outline": "#2E2C26"
+    }
+  },
+  "shape": { "small": 8, "medium": 14, "large": 20, "widget": 24 },
+  "spacing": { "xs": 4, "sm": 8, "md": 16, "lg": 24 },
+  "typography": {
+    "family": "sans",
+    "display": { "size": 32, "weight": 800 },
+    "title": { "size": 19, "weight": 700 },
+    "body": { "size": 15, "weight": 400 },
+    "caption": { "size": 12, "weight": 500 }
+  },
+  "icon": { "container": "circle", "size": 32, "tint": "primary" },
+  "card": { "style": "outlined", "alpha": 1, "elevation": 0, "borderWidth": 1 },
+  "widget": {
+    "backgroundAlpha": 1,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "parallaxStrength": 0.7,
+    "showClock": true,
+    "keyframes": [
+      { "hour": 0, "skyTop": "#000000", "skyMid": "#0B0A07", "skyBottom": "#2A210A", "glow": "#FFE6A0" },
+      { "hour": 5.5, "skyTop": "#0C0A08", "skyMid": "#3D2A12", "skyBottom": "#C07F1E", "glow": "#FFD877" },
+      { "hour": 9, "skyTop": "#2B2618", "skyMid": "#8C6C22", "skyBottom": "#F3CF72", "glow": "#FFF2C4" },
+      { "hour": 14, "skyTop": "#332C1A", "skyMid": "#A17B24", "skyBottom": "#FBE09A", "glow": "#FFF7DC" },
+      { "hour": 18, "skyTop": "#1A0F08", "skyMid": "#7A3C10", "skyBottom": "#F5A300", "glow": "#FFCB4D" },
+      { "hour": 20.5, "skyTop": "#050403", "skyMid": "#20170A", "skyBottom": "#5A3E0C", "glow": "#FFDF8A" }
+    ]
+  }
+}

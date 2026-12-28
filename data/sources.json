@@ -1,0 +1,55 @@
+{
+  "limits": {
+    "minWidth": 1440,
+    "minHeight": 2160,
+    "maxBytes": 20000000,
+    "maxMegapixels": 80,
+    "newPerRun": 8,
+    "maxItems": 60,
+    "minItemsToPublish": 4,
+    "dropAfterFailedChecks": 3,
+    "duplicateDistance": 6,
+    "generatedThemes": 4
+  },
+  "commons": {
+    "enabled": true,
+    "categories": [
+      "Featured pictures on Wikimedia Commons",
+      "Quality images"
+    ],
+    "queries": [
+      "mountain lake",
+      "desert dunes",
+      "aurora borealis",
+      "forest fog",
+      "waterfall long exposure",
+      "seascape sunset",
+      "milky way landscape",
+      "canyon",
+      "glacier",
+      "skyline night",
+      "lighthouse",
+      "sailing boat sea",
+      "coral reef",
+      "harbour sunset",
+      "mosque",
+      "mosque interior dome",
+      "islamic geometric pattern",
+      "minaret"
+    ],
+    "queriesPerRun": 6,
+    "resultsPerQuery": 12
+  },
+  "nasa": {
+    "enabled": true,
+    "queries": [
+      "nebula",
+      "spiral galaxy",
+      "earth from orbit",
+      "saturn rings",
+      "mars landscape"
+    ],
+    "queriesPerRun": 2,
+    "resultsPerQuery": 8
+  }
+}

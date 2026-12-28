@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Omega" parent="android:Theme.Material.NoActionBar" />
+    <color name="icon_background">#000000</color>
+</resources>

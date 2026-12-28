@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T10:41:42Z",
+  "themes": [
+    {
+      "id": "anime-sky",
+      "name": "Anime Sky",
+      "version": 1,
+      "file": "anime-sky.json",
+      "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
+    },
+    {
+      "id": "ios-inspired",
+      "name": "Crystal (iOS-inspired)",
+      "version": 1,
+      "file": "ios-inspired.json",
+      "sha256": "92929797a45e46fb4e7f4cab6e7a2191d4387aadbb1c1cfeae775cd84fbbdc43"
+    },
+    {
+      "id": "noor-islamic",
+      "name": "Noor (Islamic)",
+      "version": 1,
+      "file": "noor-islamic.json",
+      "sha256": "0736183c8d9e9f07a763688b3846c8d8d60fa24677d4b89a5f225235e1b1ae26"
+    },
+    {
+      "id": "omega-gold",
+      "name": "OMEGA Gold",
+      "version": 1,
+      "file": "omega-gold.json",
+      "sha256": "427ee7003cfdacbf278afda5f13116cf09db828f2e0e50433d1c669a85efdc2d"
+    },
+    {
+      "id": "sea-light",
+      "name": "Sea Light",
+      "version": 1,
+      "file": "sea-light.json",
+      "sha256": "609de3330b3719d5d5766a4e6d1f96a41b905bd000d623bb06fea35933b937fd"
+    }
+  ]
+}

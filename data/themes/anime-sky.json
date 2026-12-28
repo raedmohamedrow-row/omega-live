@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "anime-sky",
+  "name": "Anime Sky",
+  "version": 1,
+  "author": "OMEGA",
+  "colors": {
+    "light": {
+      "background": "#F1F6FF",
+      "surface": "#FFFFFF",
+      "primary": "#1D5FC4",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#5A6478",
+      "accent": "#B8326B",
+      "outline": "#D3DDEE"
+    },
+    "dark": {
+      "background": "#0A0E1F",
+      "surface": "#161C33",
+      "primary": "#7FB8FF",
+      "onPrimary": "#061630",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A6AFC8",
+      "accent": "#FF9FBF",
+      "outline": "#2B3454"
+    }
+  },
+  "shape": {
+    "small": 10,
+    "medium": 16,
+    "large": 24,
+    "widget": 26
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24
+  },
+  "typography": {
+    "family": "sans",
+    "display": {
+      "size": 34,
+      "weight": 700
+    },
+    "title": {
+      "size": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 16,
+      "weight": 400
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400
+    }
+  },
+  "icon": {
+    "container": "rounded",
+    "size": 30,
+    "tint": "primary"
+  },
+  "card": {
+    "style": "solid",
+    "alpha": 1,
+    "elevation": 0,
+    "borderWidth": 0
+  },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "scene": "town",
+    "parallaxStrength": 0.8,
+    "showClock": true,
+    "keyframes": [
+      {
+        "hour": 0,
+        "skyTop": "#070B2A",
+        "skyMid": "#16235E",
+        "skyBottom": "#3A4C9A",
+        "glow": "#CFDCFF"
+      },
+      {
+        "hour": 4.5,
+        "skyTop": "#101645",
+        "skyMid": "#40408F",
+        "skyBottom": "#A26BB0",
+        "glow": "#E6CCFF"
+      },
+      {
+        "hour": 6,
+        "skyTop": "#3A55B5",
+        "skyMid": "#E07FA6",
+        "skyBottom": "#FFC79A",
+        "glow": "#FFE6BC"
+      },
+      {
+        "hour": 8.5,
+        "skyTop": "#1C7BE8",
+        "skyMid": "#5DB8FF",
+        "skyBottom": "#D2F0FF",
+        "glow": "#FFF6D6"
+      },
+      {
+        "hour": 13,
+        "skyTop": "#0F62DB",
+        "skyMid": "#3FA2FA",
+        "skyBottom": "#BFE6FF",
+        "glow": "#FFFFFF"
+      },
+      {
+        "hour": 16.5,
+        "skyTop": "#1F68CC",
+        "skyMid": "#7DB0EE",
+        "skyBottom": "#FFE3B8",
+        "glow": "#FFEDB8"
+      },
+      {
+        "hour": 18,
+        "skyTop": "#3C2F86",
+        "skyMid": "#E05A86",
+        "skyBottom": "#FFAA5C",
+        "glow": "#FFDB94"
+      },
+      {
+        "hour": 19.5,
+        "skyTop": "#161A55",
+        "skyMid": "#5A46A0",
+        "skyBottom": "#D076A4",
+        "glow": "#FFD0E6"
+      },
+      {
+        "hour": 22,
+        "skyTop": "#090E33",
+        "skyMid": "#1B2A6C",
+        "skyBottom": "#43549F",
+        "glow": "#D3DEFF"
+      }
+    ]
+  }
+}

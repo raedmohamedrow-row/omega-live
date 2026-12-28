@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme.schema.json",
+  "title": "ThemeConfig",
+  "description": "OMEGA Live theme, schema version 1. Sizes are dp, text sizes are sp, colors are #RRGGBB or #AARRGGBB.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "version", "colors", "wallpaper"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "version": { "type": "integer", "minimum": 1 },
+    "author": { "type": "string", "maxLength": 120 },
+    "generated": { "type": "boolean" },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark"],
+      "properties": {
+        "light": { "$ref": "#/$defs/palette" },
+        "dark": { "$ref": "#/$defs/palette" }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "small": { "$ref": "#/$defs/dp" },
+        "medium": { "$ref": "#/$defs/dp" },
+        "large": { "$ref": "#/$defs/dp" },
+        "widget": { "$ref": "#/$defs/dp" }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "xs": { "$ref": "#/$defs/dp" },
+        "sm": { "$ref": "#/$defs/dp" },
+        "md": { "$ref": "#/$defs/dp" },
+        "lg": { "$ref": "#/$defs/dp" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": { "enum": ["sans", "serif", "mono"] },
+        "display": { "$ref": "#/$defs/textStyle" },
+        "title": { "$ref": "#/$defs/textStyle" },
+        "body": { "$ref": "#/$defs/textStyle" },
+        "caption": { "$ref": "#/$defs/textStyle" }
+      }
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "container": { "enum": ["circle", "rounded", "none"] },
+        "size": { "$ref": "#/$defs/dp" },
+        "tint": { "enum": ["primary", "accent", "muted"] }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": { "enum": ["solid", "glass", "outlined"] },
+        "alpha": { "$ref": "#/$defs/unit" },
+        "elevation": { "$ref": "#/$defs/dp" },
+        "borderWidth": { "type": "number", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backgroundAlpha": { "$ref": "#/$defs/unit" },
+        "padding": { "$ref": "#/$defs/dp" },
+        "showDate": { "type": "boolean" },
+        "showBattery": { "type": "boolean" },
+        "showNextAlarm": { "type": "boolean" },
+        "showNote": { "type": "boolean" },
+        "refreshMinutes": { "type": "integer", "minimum": 15, "maximum": 1440 }
+      }
+    },
+    "wallpaper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyframes"],
+      "properties": {
+        "scene": { "enum": ["horizon", "town", "sea", "mosque"] },
+        "clockStyle": { "enum": ["big", "stacked", "outline", "analog"] },
+        "parallaxStrength": { "$ref": "#/$defs/unit" },
+        "showClock": { "type": "boolean" },
+        "keyframes": {
+          "description": "Sky colors by hour. The wallpaper blends between neighbours and wraps past midnight.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["hour", "skyTop", "skyMid", "skyBottom", "glow"],
+            "properties": {
+              "hour": { "type": "number", "minimum": 0, "exclusiveMaximum": 24 },
+              "skyTop": { "$ref": "#/$defs/color" },
+              "skyMid": { "$ref": "#/$defs/color" },
+              "skyBottom": { "$ref": "#/$defs/color" },
+              "glow": { "$ref": "#/$defs/color" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" },
+    "dp": { "type": "number", "minimum": 0, "maximum": 96 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "weight"],
+      "properties": {
+        "size": { "type": "number", "minimum": 8, "maximum": 96 },
+        "weight": { "type": "integer", "minimum": 100, "maximum": 900 }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "surface", "primary", "onPrimary", "onSurface", "onSurfaceMuted", "accent", "outline"],
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "surface": { "$ref": "#/$defs/color" },
+        "primary": { "$ref": "#/$defs/color" },
+        "onPrimary": { "$ref": "#/$defs/color" },
+        "onSurface": { "$ref": "#/$defs/color" },
+        "onSurfaceMuted": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" },
+        "outline": { "$ref": "#/$defs/color" }
+      }
+    }
+  }
+}

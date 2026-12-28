@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "noor-islamic",
+  "name": "Noor (Islamic)",
+  "version": 1,
+  "author": "OMEGA",
+  "colors": {
+    "light": {
+      "background": "#F5F3EA",
+      "surface": "#FFFFFF",
+      "primary": "#0B6B4F",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#5E6358",
+      "accent": "#8A6100",
+      "outline": "#DAD6C6"
+    },
+    "dark": {
+      "background": "#050F0D",
+      "surface": "#0F1F1B",
+      "primary": "#5FD0A5",
+      "onPrimary": "#00231A",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A3B3AA",
+      "accent": "#F0C25A",
+      "outline": "#22382F"
+    }
+  },
+  "shape": {
+    "small": 10,
+    "medium": 16,
+    "large": 24,
+    "widget": 26
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24
+  },
+  "typography": {
+    "family": "sans",
+    "display": {
+      "size": 34,
+      "weight": 700
+    },
+    "title": {
+      "size": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 16,
+      "weight": 400
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400
+    }
+  },
+  "icon": {
+    "container": "rounded",
+    "size": 30,
+    "tint": "primary"
+  },
+  "card": {
+    "style": "outlined",
+    "alpha": 1,
+    "elevation": 0,
+    "borderWidth": 1
+  },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "scene": "mosque",
+    "clockStyle": "stacked",
+    "parallaxStrength": 0.75,
+    "showClock": true,
+    "keyframes": [
+      {
+        "hour": 0,
+        "skyTop": "#03110F",
+        "skyMid": "#0A2A2C",
+        "skyBottom": "#1E4D4C",
+        "glow": "#F3E3B0"
+      },
+      {
+        "hour": 4.5,
+        "skyTop": "#0A2030",
+        "skyMid": "#2C4A66",
+        "skyBottom": "#8A7A88",
+        "glow": "#F0DDC0"
+      },
+      {
+        "hour": 6,
+        "skyTop": "#21506B",
+        "skyMid": "#C2907A",
+        "skyBottom": "#FFD39A",
+        "glow": "#FFE9C0"
+      },
+      {
+        "hour": 8.5,
+        "skyTop": "#1F7F96",
+        "skyMid": "#74BDC0",
+        "skyBottom": "#E9F2DC",
+        "glow": "#FFF6DA"
+      },
+      {
+        "hour": 13,
+        "skyTop": "#12748F",
+        "skyMid": "#55B2BA",
+        "skyBottom": "#DDF1E2",
+        "glow": "#FFFFFF"
+      },
+      {
+        "hour": 16.5,
+        "skyTop": "#256F80",
+        "skyMid": "#98B9A4",
+        "skyBottom": "#FFE2AE",
+        "glow": "#FFEDB8"
+      },
+      {
+        "hour": 18,
+        "skyTop": "#1B3A4E",
+        "skyMid": "#A85F4A",
+        "skyBottom": "#FFB45E",
+        "glow": "#FFDB94"
+      },
+      {
+        "hour": 19.5,
+        "skyTop": "#0A1D2C",
+        "skyMid": "#2C4258",
+        "skyBottom": "#A66E5C",
+        "glow": "#FFD9B0"
+      },
+      {
+        "hour": 22,
+        "skyTop": "#041512",
+        "skyMid": "#0D3132",
+        "skyBottom": "#2A5A54",
+        "glow": "#F6E6B4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "ios-inspired",
+  "name": "Crystal (iOS-inspired)",
+  "version": 1,
+  "author": "OMEGA",
+  "colors": {
+    "light": {
+      "background": "#F2F2F7",
+      "surface": "#FFFFFF",
+      "primary": "#0A66D8",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#66666E",
+      "accent": "#C2410C",
+      "outline": "#D8D8DE"
+    },
+    "dark": {
+      "background": "#000000",
+      "surface": "#1C1C1E",
+      "primary": "#4DA3FF",
+      "onPrimary": "#00172E",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A1A1AA",
+      "accent": "#FF9F43",
+      "outline": "#38383C"
+    }
+  },
+  "shape": { "small": 10, "medium": 16, "large": 24, "widget": 26 },
+  "spacing": { "xs": 4, "sm": 8, "md": 16, "lg": 24 },
+  "typography": {
+    "family": "sans",
+    "display": { "size": 34, "weight": 700 },
+    "title": { "size": 20, "weight": 600 },
+    "body": { "size": 16, "weight": 400 },
+    "caption": { "size": 13, "weight": 400 }
+  },
+  "icon": { "container": "rounded", "size": 30, "tint": "primary" },
+  "card": { "style": "solid", "alpha": 1, "elevation": 0, "borderWidth": 0 },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "parallaxStrength": 0.6,
+    "showClock": true,
+    "keyframes": [
+      { "hour": 0, "skyTop": "#050816", "skyMid": "#0E1638", "skyBottom": "#27305F", "glow": "#B9C8FF" },
+      { "hour": 4.5, "skyTop": "#0B1030", "skyMid": "#2B2A63", "skyBottom": "#7A4F86", "glow": "#D9C2FF" },
+      { "hour": 6, "skyTop": "#2C3E7D", "skyMid": "#C0698A", "skyBottom": "#FFC08A", "glow": "#FFE1B0" },
+      { "hour": 8.5, "skyTop": "#2E7BD6", "skyMid": "#7DB9F2", "skyBottom": "#E3F1FF", "glow": "#FFF4D1" },
+      { "hour": 13, "skyTop": "#1E6FE0", "skyMid": "#5FAAF5", "skyBottom": "#CFE8FF", "glow": "#FFFDF0" },
+      { "hour": 16.5, "skyTop": "#2A6CC4", "skyMid": "#88A9DB", "skyBottom": "#FFE0B5", "glow": "#FFE7A8" },
+      { "hour": 18, "skyTop": "#33295F", "skyMid": "#C14F6B", "skyBottom": "#FF9E5E", "glow": "#FFD08A" },
+      { "hour": 19.5, "skyTop": "#11143A", "skyMid": "#40356F", "skyBottom": "#A0597F", "glow": "#F0C5E0" },
+      { "hour": 22, "skyTop": "#060A1D", "skyMid": "#121B44", "skyBottom": "#2F3A70", "glow": "#C3D0FF" }
+    ]
+  }
+}

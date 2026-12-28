@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OMEGA Live</string>
+    <string name="wallpaper_name">OMEGA Live clock</string>
+    <string name="wallpaper_description">Layers with depth that follow the time of day.</string>
+    <string name="widget_name">Today</string>
+    <string name="widget_description">Clock, date, battery, next alarm and your note, in the active theme.</string>
+
+    <string name="set_wallpaper">Set as wallpaper</string>
+    <string name="no_live_wallpaper">This phone has no live wallpaper picker.</string>
+    <string name="section_scene">Wallpaper</string>
+    <string name="scene_horizon">Drawn scene</string>
+    <string name="scene_photo">Photo</string>
+    <string name="show_clock">Clock inside the scene</string>
+    <string name="show_clock_hint">Hidden on the lock screen, which has its own clock.</string>
+    <string name="clock_big">Bold</string>
+    <string name="clock_stacked">Stacked</string>
+    <string name="clock_outline">Outline</string>
+    <string name="clock_analog">Hands</string>
+    <string name="depth">Depth movement</string>
+    <string name="auto_rotate">New photo with every feed update</string>
+    <string name="section_themes">Themes</string>
+    <string name="import_theme">Import a theme file</string>
+    <string name="theme_imported">Theme added.</string>
+    <string name="section_note">Widget note</string>
+    <string name="note_hint">Shown on the Today widget</string>
+    <string name="save">Save</string>
+    <string name="section_photos">Photos</string>
+    <string name="own_photo">Use a picture from my gallery</string>
+    <string name="refresh">Refresh</string>
+    <string name="photos_empty">No photos yet. Run the Refresh assets workflow, then tap Refresh.</string>
+    <string name="photo_applied">Photo ready. Set the wallpaper to see it.</string>
+    <string name="working">Working…</string>
+    <string name="feed_updated">Feed updated: %1$d photos.</string>
+    <string name="feed_not_configured">This build has no feed address. Build it with GitHub Actions, or set omega.repository.</string>
+    <string name="error_with_reason">Could not finish: %1$s</string>
+    <string name="photo_credit">%1$s · %2$s</string>
+
+    <string name="phase_night">Night</string>
+    <string name="phase_dawn">Dawn</string>
+    <string name="phase_morning">Morning</string>
+    <string name="phase_afternoon">Afternoon</string>
+    <string name="phase_evening">Evening</string>
+    <string name="battery">Battery %1$s%%</string>
+    <string name="next_alarm">Alarm %1$s</string>
+</resources>

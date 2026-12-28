@@ -1,0 +1,68 @@
+package com.omega.live.feed
+
+import org.json.JSONObject
+import java.net.URI
+import java.net.URISyntaxException
+
+/** One entry of data/wallpapers.json. */
+data class WallpaperItem(
+    val id: String,
+    val title: String,
+    val author: String,
+    val licenseName: String,
+    val sourcePage: String,
+    val imageUrl: String,
+    val thumbUrl: String,
+)
+
+data class ThemeEntry(val id: String, val file: String, val sha256: String)
+
+object FeedParser {
+    private const val VERSION = 1
+    private val idPattern = Regex("[a-z]+-[a-f0-9]{12}")
+    private val themeFile = Regex("[a-z0-9][a-z0-9-]*\\.json")
+
+    /** The app downloads images from these hosts only, whatever the feed says. */
+    private val imageHosts = setOf("upload.wikimedia.org", "images-assets.nasa.gov")
+
+    fun wallpapers(text: String): List<WallpaperItem> {
+        val array = root(text).getJSONArray("items")
+        return (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            WallpaperItem(
+                id = item.optString("id"),
+                title = item.optString("title"),
+                author = item.optString("author"),
+                licenseName = item.optJSONObject("license")?.optString("name").orEmpty(),
+                sourcePage = item.optString("sourcePage"),
+                imageUrl = item.optString("imageUrl"),
+                thumbUrl = item.optString("thumbUrl"),
+            ).takeIf {
+                idPattern.matches(it.id) && isTrustedImage(it.imageUrl) && isTrustedImage(it.thumbUrl) &&
+                    it.sourcePage.startsWith("https://")
+            }
+        }
+    }
+
+    fun themes(text: String): List<ThemeEntry> {
+        val array = root(text).getJSONArray("themes")
+        return (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            ThemeEntry(item.optString("id"), item.optString("file"), item.optString("sha256"))
+                .takeIf { themeFile.matches(it.file) && it.file == "${it.id}.json" }
+        }
+    }
+
+    fun isTrustedImage(url: String): Boolean = try {
+        val uri = URI(url)
+        uri.scheme == "https" && uri.host in imageHosts
+    } catch (e: URISyntaxException) {
+        false
+    }
+
+    private fun root(text: String): JSONObject {
+        val json = JSONObject(text)
+        require(json.getInt("schemaVersion") == VERSION) { "the feed needs a newer version of the app" }
+        return json
+    }
+}

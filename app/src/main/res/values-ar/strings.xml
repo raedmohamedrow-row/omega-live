@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OMEGA Live</string>
+    <string name="wallpaper_name">ساعة OMEGA Live</string>
+    <string name="wallpaper_description">طبقات بعمق تتغير مع وقت اليوم.</string>
+    <string name="widget_name">اليوم</string>
+    <string name="widget_description">الساعة والتاريخ والبطارية والمنبه القادم وملاحظتك بألوان الثيم.</string>
+
+    <string name="set_wallpaper">تعيين كخلفية</string>
+    <string name="no_live_wallpaper">الهاتف لا يدعم اختيار خلفية متحركة.</string>
+    <string name="section_scene">الخلفية</string>
+    <string name="scene_horizon">مشهد مرسوم</string>
+    <string name="scene_photo">صورة</string>
+    <string name="show_clock">الساعة داخل المشهد</string>
+    <string name="show_clock_hint">تختفي في شاشة القفل لأن لها ساعتها.</string>
+    <string name="clock_big">عريضة</string>
+    <string name="clock_stacked">رأسية</string>
+    <string name="clock_outline">مفرغة</string>
+    <string name="clock_analog">عقارب</string>
+    <string name="depth">حركة العمق</string>
+    <string name="auto_rotate">صورة جديدة مع كل تحديث</string>
+    <string name="section_themes">الثيمات</string>
+    <string name="import_theme">استيراد ملف ثيم</string>
+    <string name="theme_imported">تمت إضافة الثيم.</string>
+    <string name="section_note">ملاحظة الويدجت</string>
+    <string name="note_hint">تظهر في ويدجت اليوم</string>
+    <string name="save">حفظ</string>
+    <string name="section_photos">الصور</string>
+    <string name="own_photo">اختر صورة من المعرض</string>
+    <string name="refresh">تحديث</string>
+    <string name="photos_empty">لا توجد صور بعد. شغّل Refresh assets ثم اضغط تحديث.</string>
+    <string name="photo_applied">الصورة جاهزة. عيّن الخلفية لتراها.</string>
+    <string name="working">جارٍ التنفيذ…</string>
+    <string name="feed_updated">تم التحديث: %1$d صورة.</string>
+    <string name="feed_not_configured">لا يوجد عنوان للتحديثات في هذه النسخة. ابنها من GitHub Actions أو حدد omega.repository.</string>
+    <string name="error_with_reason">لم يكتمل: %1$s</string>
+    <string name="photo_credit">%1$s · %2$s</string>
+
+    <string name="phase_night">ليل</string>
+    <string name="phase_dawn">فجر</string>
+    <string name="phase_morning">صباح</string>
+    <string name="phase_afternoon">ظهيرة</string>
+    <string name="phase_evening">مساء</string>
+    <string name="battery">البطارية %1$s%%</string>
+    <string name="next_alarm">المنبه %1$s</string>
+</resources>

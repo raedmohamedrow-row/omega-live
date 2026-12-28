@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wallpapers.schema.json",
+  "title": "WallpaperFeed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "$ref": "#/$defs/timestamp" },
+    "items": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "author", "license", "source", "sourcePage", "imageUrl", "thumbUrl", "width", "height", "bytes", "sha256", "dhash", "palette", "tone", "addedAt", "checkedAt", "failedChecks"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+-[a-f0-9]{12}$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "author": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "license": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "$ref": "#/$defs/https" }
+            }
+          },
+          "source": { "enum": ["commons", "nasa"] },
+          "sourcePage": { "$ref": "#/$defs/https" },
+          "imageUrl": { "$ref": "#/$defs/https" },
+          "thumbUrl": { "$ref": "#/$defs/https" },
+          "width": { "type": "integer", "minimum": 1080 },
+          "height": { "type": "integer", "minimum": 1920 },
+          "bytes": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "dhash": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+          "palette": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": { "type": "string", "pattern": "^#[0-9A-F]{6}$" }
+          },
+          "tone": { "enum": ["dark", "light"] },
+          "addedAt": { "$ref": "#/$defs/timestamp" },
+          "checkedAt": { "$ref": "#/$defs/timestamp" },
+          "failedChecks": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "https": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+  }
+}
