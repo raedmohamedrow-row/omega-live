@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-b4ddda3d725e",
-  "name": "Hubble's Hockey Stick Galaxy",
+  "id": "auto-nasa-7d2700004cc7",
+  "name": "Four Famous Nebulae",
   "version": 1,
-  "author": "From a photo by NASA GSFC",
+  "author": "From a photo by NASA/JPL-Caltech",
   "colors": {
     "light": {
-      "background": "#EAEAEF",
-      "surface": "#FCFCFC",
-      "primary": "#5A585C",
+      "background": "#EFECF1",
+      "surface": "#FEFCFC",
+      "primary": "#996662",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#222323",
-      "outline": "#D6D6D7"
+      "accent": "#97575A",
+      "outline": "#D8D6D7"
     },
     "dark": {
-      "background": "#040405",
-      "surface": "#16161A",
-      "primary": "#838285",
+      "background": "#0A0606",
+      "surface": "#1E191C",
+      "primary": "#BF7F7A",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#858686",
-      "outline": "#3A3A3D"
+      "accent": "#AC797B",
+      "outline": "#403C3F"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#080A13",
-        "skyMid": "#0E142A",
-        "skyBottom": "#202645",
+        "skyTop": "#0E0C15",
+        "skyMid": "#14162C",
+        "skyBottom": "#282947",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0C0F24",
-        "skyMid": "#232247",
-        "skyBottom": "#5B3F63",
+        "skyTop": "#121226",
+        "skyMid": "#2A2549",
+        "skyBottom": "#684467",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#25305A",
-        "skyMid": "#90576D",
-        "skyBottom": "#C59C7A",
+        "skyTop": "#2E345C",
+        "skyMid": "#A66074",
+        "skyBottom": "#E9A984",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#2F619D",
-        "skyMid": "#7197BE",
-        "skyBottom": "#B3BBC6",
+        "skyTop": "#4268A2",
+        "skyMid": "#94A5C8",
+        "skyBottom": "#D6C9D0",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#2357A1",
-        "skyMid": "#5A8ABC",
-        "skyBottom": "#A6B6C6",
+        "skyTop": "#345EA7",
+        "skyMid": "#7A97C6",
+        "skyBottom": "#C9C3D0",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#2A548E",
-        "skyMid": "#758AAC",
-        "skyBottom": "#C5B096",
+        "skyTop": "#3A5A93",
+        "skyMid": "#9697B6",
+        "skyBottom": "#E9BEA0",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#282145",
-        "skyMid": "#8E4356",
-        "skyBottom": "#C5865D",
+        "skyTop": "#302447",
+        "skyMid": "#9F4A5B",
+        "skyBottom": "#E99368",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#10122B",
-        "skyMid": "#312A50",
-        "skyBottom": "#774962",
+        "skyTop": "#16142D",
+        "skyMid": "#3A2D53",
+        "skyBottom": "#884F67",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#090B18",
-        "skyMid": "#111732",
-        "skyBottom": "#262D51",
+        "skyTop": "#0E0E1A",
+        "skyMid": "#181934",
+        "skyBottom": "#2F3153",
         "glow": "#C3D0FF"
       }
     ]

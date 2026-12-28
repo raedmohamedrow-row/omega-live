@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-9f3d670beecd",
-  "name": "Hubble Sees Spiral Bridge of Young Star…",
+  "id": "auto-nasa-c7985d702686",
+  "name": "WISE Spies the Tarantula Nebula",
   "version": 1,
-  "author": "From a photo by NASA GSFC",
+  "author": "From a photo by NASA/JPL-Caltech/UCLA",
   "colors": {
     "light": {
-      "background": "#E6E7EC",
-      "surface": "#FAFAFA",
-      "primary": "#0A1314",
+      "background": "#ECECEF",
+      "surface": "#FCFCFC",
+      "primary": "#7A7050",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#081011",
-      "outline": "#D5D5D5"
+      "accent": "#13151C",
+      "outline": "#D6D6D7"
     },
     "dark": {
-      "background": "#000101",
-      "surface": "#101014",
-      "primary": "#787D7E",
+      "background": "#060604",
+      "surface": "#191819",
+      "primary": "#8D8465",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#848888",
-      "outline": "#353538"
+      "accent": "#898A8E",
+      "outline": "#3C3B3D"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#04060F",
-        "skyMid": "#0A0F25",
-        "skyBottom": "#1A213F",
+        "skyTop": "#0A0C13",
+        "skyMid": "#111529",
+        "skyBottom": "#232844",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#080B20",
-        "skyMid": "#1D1D42",
-        "skyBottom": "#51365A",
+        "skyTop": "#0E1124",
+        "skyMid": "#252447",
+        "skyBottom": "#604362",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#1E2A53",
-        "skyMid": "#7F485E",
-        "skyBottom": "#A98361",
+        "skyTop": "#283359",
+        "skyMid": "#985D6C",
+        "skyBottom": "#D3A677",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#20538F",
-        "skyMid": "#557FA4",
-        "skyBottom": "#97A3AD",
+        "skyTop": "#36669B",
+        "skyMid": "#7EA2BB",
+        "skyBottom": "#C0C6C3",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#154B95",
-        "skyMid": "#4174A6",
-        "skyBottom": "#8A9DAD",
+        "skyTop": "#2A5CA0",
+        "skyMid": "#6694BA",
+        "skyBottom": "#B3C0C3",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#1D4983",
-        "skyMid": "#5C7495",
-        "skyBottom": "#A9987D",
+        "skyTop": "#30598D",
+        "skyMid": "#8294AA",
+        "skyBottom": "#D3BB93",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#221C3F",
-        "skyMid": "#7F3749",
-        "skyBottom": "#A96D44",
+        "skyTop": "#2B2344",
+        "skyMid": "#944855",
+        "skyBottom": "#D3905A",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#0C0E27",
-        "skyMid": "#2A244A",
-        "skyBottom": "#6A3D56",
+        "skyTop": "#13142B",
+        "skyMid": "#342D50",
+        "skyBottom": "#7D4D61",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#050814",
-        "skyMid": "#0C132E",
-        "skyBottom": "#1F274B",
+        "skyTop": "#0B0D17",
+        "skyMid": "#141931",
+        "skyBottom": "#293050",
         "glow": "#C3D0FF"
       }
     ]

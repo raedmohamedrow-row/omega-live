@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-eb5c592ee565",
-  "name": "JWST’s First Full-Color Images",
+  "id": "auto-nasa-e978ab6c4a49",
+  "name": "High on West Spur 3-D",
   "version": 1,
-  "author": "From a photo by NASA/Taylor Mickal",
+  "author": "From a photo by NASA/JPL",
   "colors": {
     "light": {
-      "background": "#EAE9ED",
-      "surface": "#FBFBFB",
-      "primary": "#4F3E30",
+      "background": "#EAE9EE",
+      "surface": "#FCFBFB",
+      "primary": "#563D3D",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#67584B",
+      "accent": "#7D6C6C",
       "outline": "#D6D6D6"
     },
     "dark": {
-      "background": "#040302",
-      "surface": "#151416",
-      "primary": "#8D8278",
+      "background": "#040303",
+      "surface": "#161417",
+      "primary": "#918181",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#8D8278",
-      "outline": "#39383A"
+      "accent": "#917F7F",
+      "outline": "#3A383B"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#070911",
-        "skyMid": "#0E1227",
-        "skyBottom": "#1F2441",
+        "skyTop": "#080811",
+        "skyMid": "#0E1228",
+        "skyBottom": "#202442",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0C0E22",
-        "skyMid": "#222044",
-        "skyBottom": "#5A3B5D",
+        "skyTop": "#0C0E23",
+        "skyMid": "#222045",
+        "skyBottom": "#5B3B5F",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#242E55",
-        "skyMid": "#8E5264",
-        "skyBottom": "#C1926A",
+        "skyTop": "#242E57",
+        "skyMid": "#8F5167",
+        "skyBottom": "#C4926F",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#2D5C94",
-        "skyMid": "#6D8EAE",
-        "skyBottom": "#AFB2B7",
+        "skyTop": "#2E5C97",
+        "skyMid": "#6F8EB3",
+        "skyBottom": "#B2B2BB",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#21539A",
-        "skyMid": "#5782AE",
-        "skyBottom": "#A2ACB7",
+        "skyTop": "#22539C",
+        "skyMid": "#5982B2",
+        "skyBottom": "#A5ACBB",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#285087",
-        "skyMid": "#72829E",
-        "skyBottom": "#C1A786",
+        "skyTop": "#295089",
+        "skyMid": "#7481A2",
+        "skyBottom": "#C4A78B",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#271F41",
-        "skyMid": "#8B3F4E",
-        "skyBottom": "#C17C4E",
+        "skyTop": "#271F42",
+        "skyMid": "#8D3E50",
+        "skyBottom": "#C47C52",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#101028",
-        "skyMid": "#30284C",
-        "skyBottom": "#75445B",
+        "skyTop": "#101029",
+        "skyMid": "#31284D",
+        "skyBottom": "#76445D",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
         "skyTop": "#080A16",
-        "skyMid": "#11152F",
-        "skyBottom": "#252B4D",
+        "skyMid": "#111530",
+        "skyBottom": "#262B4E",
         "glow": "#C3D0FF"
       }
     ]

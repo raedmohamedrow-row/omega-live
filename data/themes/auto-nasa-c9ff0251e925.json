@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-fedc984ee3d9",
-  "name": "Hubble Spies Spiral Galaxy",
+  "id": "auto-nasa-c9ff0251e925",
+  "name": "Most Detailed Image of the Crab Nebula",
   "version": 1,
-  "author": "From a photo by NASA GSFC",
+  "author": "From a photo by NASA/ESA/JPL/Arizona State Univ.",
   "colors": {
     "light": {
-      "background": "#EAEAEE",
-      "surface": "#FBFBFB",
-      "primary": "#4A4D4D",
+      "background": "#EBEBEE",
+      "surface": "#FCFCFB",
+      "primary": "#615E40",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#151717",
+      "accent": "#67746E",
       "outline": "#D6D6D6"
     },
     "dark": {
-      "background": "#040404",
-      "surface": "#151519",
-      "primary": "#808282",
+      "background": "#050503",
+      "surface": "#161618",
+      "primary": "#888670",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#7E7F7F",
-      "outline": "#39393D"
+      "accent": "#9FB3AA",
+      "outline": "#3A3A3C"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#070912",
-        "skyMid": "#0E1329",
-        "skyBottom": "#1F2544",
+        "skyTop": "#080A12",
+        "skyMid": "#0F1428",
+        "skyBottom": "#212643",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0B0F24",
-        "skyMid": "#222146",
-        "skyBottom": "#593E61",
+        "skyTop": "#0D1023",
+        "skyMid": "#232245",
+        "skyBottom": "#5C4060",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#232F58",
-        "skyMid": "#8D556A",
-        "skyBottom": "#C09875",
+        "skyTop": "#253157",
+        "skyMid": "#915967",
+        "skyBottom": "#C89E70",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#2C5F9A",
-        "skyMid": "#6B93B8",
-        "skyBottom": "#ADB8C1",
+        "skyTop": "#306297",
+        "skyMid": "#7399B4",
+        "skyBottom": "#B6BEBC",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#20559F",
-        "skyMid": "#5587B8",
-        "skyBottom": "#A0B2C1",
+        "skyTop": "#24589C",
+        "skyMid": "#5D8CB4",
+        "skyBottom": "#A8B8BC",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#27528C",
-        "skyMid": "#7087A7",
-        "skyBottom": "#C0AD91",
+        "skyTop": "#2B558A",
+        "skyMid": "#788CA3",
+        "skyBottom": "#C8B28C",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#272043",
-        "skyMid": "#8B4153",
-        "skyBottom": "#C08258",
+        "skyTop": "#282243",
+        "skyMid": "#8F4451",
+        "skyBottom": "#C88854",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#0F122A",
-        "skyMid": "#30294F",
-        "skyBottom": "#74465F",
+        "skyTop": "#11132A",
+        "skyMid": "#322A4E",
+        "skyBottom": "#78495D",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#080B17",
-        "skyMid": "#101631",
-        "skyBottom": "#252C4F",
+        "skyTop": "#090C16",
+        "skyMid": "#121830",
+        "skyBottom": "#272E4E",
         "glow": "#C3D0FF"
       }
     ]

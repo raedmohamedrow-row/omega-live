@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:33:19Z",
+  "generatedAt": "2026-12-28T11:55:09Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -10,32 +10,32 @@
       "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
     },
     {
-      "id": "auto-nasa-9f3d670beecd",
-      "name": "Hubble Sees Spiral Bridge of Young Star…",
+      "id": "auto-nasa-7d2700004cc7",
+      "name": "Four Famous Nebulae",
       "version": 1,
-      "file": "auto-nasa-9f3d670beecd.json",
-      "sha256": "c0842a32d828e5f98a48e7e4f2ea63887ce4d8a54a4c6eb3b561e444bd3aa6f3"
+      "file": "auto-nasa-7d2700004cc7.json",
+      "sha256": "afbf1396c9824bcf72fd8703676c54e0bd0e3b354d972ddc283e549383de24be"
     },
     {
-      "id": "auto-nasa-b4ddda3d725e",
-      "name": "Hubble's Hockey Stick Galaxy",
+      "id": "auto-nasa-c7985d702686",
+      "name": "WISE Spies the Tarantula Nebula",
       "version": 1,
-      "file": "auto-nasa-b4ddda3d725e.json",
-      "sha256": "1202d55a750fbf596e6711739722f6126e698a289a7cf4b4e4dae222b092d16f"
+      "file": "auto-nasa-c7985d702686.json",
+      "sha256": "fcf8fc72d3d038cf89ddab31874cb3c954b1289aaf6128fd75f7ea61a0659c5e"
     },
     {
-      "id": "auto-nasa-eb5c592ee565",
-      "name": "JWST’s First Full-Color Images",
+      "id": "auto-nasa-c9ff0251e925",
+      "name": "Most Detailed Image of the Crab Nebula",
       "version": 1,
-      "file": "auto-nasa-eb5c592ee565.json",
-      "sha256": "4c6dbbad44d74da73667060900b7aa51857c6ed95c7a83c8d6658464fc27c41e"
+      "file": "auto-nasa-c9ff0251e925.json",
+      "sha256": "cdba49c7daa053d0e3e1b4fa2a45fab8c20ffbda04ee8b03e36a050007317df4"
     },
     {
-      "id": "auto-nasa-fedc984ee3d9",
-      "name": "Hubble Spies Spiral Galaxy",
+      "id": "auto-nasa-e978ab6c4a49",
+      "name": "High on West Spur 3-D",
       "version": 1,
-      "file": "auto-nasa-fedc984ee3d9.json",
-      "sha256": "fcdbeca7f7ee181389f72973b570b86b107a0094afeca9bb519904ac65f2be91"
+      "file": "auto-nasa-e978ab6c4a49.json",
+      "sha256": "a1b3e5dc04572943ce05b253afe689cea71813c6de532733e6facbddaee11fac"
     },
     {
       "id": "glass",
