@@ -3,36 +3,6 @@
   "generatedAt": "2026-12-28T11:40:17Z",
   "items": [
     {
-      "id": "nasa-e978ab6c4a49",
-      "source": "nasa",
-      "category": "space",
-      "title": "High on West Spur 3-D",
-      "author": "NASA/JPL",
-      "license": {
-        "name": "NASA media guidelines",
-        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      },
-      "sourcePage": "https://images.nasa.gov/details/PIA06736",
-      "imageUrl": "https://images-assets.nasa.gov/image/PIA06736/PIA06736~orig.jpg",
-      "thumbUrl": "https://images-assets.nasa.gov/image/PIA06736/PIA06736~small.jpg",
-      "width": 3617,
-      "height": 2568,
-      "bytes": 853623,
-      "sha256": "e978ab6c4a497b5a53db43e25ce2d353e0aaca13039efaafd11a08689be80bf6",
-      "dhash": "0623611d47470522",
-      "palette": [
-        "#B4A8A8",
-        "#2F3131",
-        "#080A0A",
-        "#8B7878",
-        "#563D3D"
-      ],
-      "tone": "dark",
-      "addedAt": "2026-12-28T11:40:17Z",
-      "checkedAt": "2026-12-28T11:40:17Z",
-      "failedChecks": 0
-    },
-    {
       "id": "nasa-c9ff0251e925",
       "source": "nasa",
       "category": "space",
@@ -9033,36 +9003,6 @@
       "failedChecks": 0
     },
     {
-      "id": "nasa-eb5c592ee565",
-      "source": "nasa",
-      "category": "space",
-      "title": "JWST’s First Full-Color Images",
-      "author": "NASA/Taylor Mickal",
-      "license": {
-        "name": "NASA media guidelines",
-        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      },
-      "sourcePage": "https://images.nasa.gov/details/NHQ202207120012",
-      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~orig.jpg",
-      "thumbUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~small.jpg",
-      "width": 5944,
-      "height": 3409,
-      "bytes": 10738865,
-      "sha256": "eb5c592ee5659396b308d3b11affd318428e79b8e90b81bcb7bfa692b5f6d5f2",
-      "dhash": "0f0f1b24256b9d93",
-      "palette": [
-        "#1F150F",
-        "#070505",
-        "#4F3E30",
-        "#382B20",
-        "#67584B"
-      ],
-      "tone": "dark",
-      "addedAt": "2026-12-28T10:57:43Z",
-      "checkedAt": "2026-12-28T11:40:17Z",
-      "failedChecks": 0
-    },
-    {
       "id": "nasa-b4ddda3d725e",
       "source": "nasa",
       "category": "space",
@@ -9206,36 +9146,6 @@
         "#151C20",
         "#000001",
         "#010000"
-      ],
-      "tone": "dark",
-      "addedAt": "2026-12-28T10:57:43Z",
-      "checkedAt": "2026-12-28T11:40:17Z",
-      "failedChecks": 0
-    },
-    {
-      "id": "nasa-59ecc1850c9b",
-      "source": "nasa",
-      "category": "space",
-      "title": "JWST’s First Full-Color Images",
-      "author": "NASA/Taylor Mickal",
-      "license": {
-        "name": "NASA media guidelines",
-        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      },
-      "sourcePage": "https://images.nasa.gov/details/NHQ202207120010",
-      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~orig.jpg",
-      "thumbUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~small.jpg",
-      "width": 5745,
-      "height": 3830,
-      "bytes": 10850362,
-      "sha256": "59ecc1850c9b724ee950168a747b367f5a96a66e64d56b624b028e4ecf160b20",
-      "dhash": "c8070387878f5617",
-      "palette": [
-        "#938A84",
-        "#493322",
-        "#160001",
-        "#180806",
-        "#0C0604"
       ],
       "tone": "dark",
       "addedAt": "2026-12-28T10:57:43Z",

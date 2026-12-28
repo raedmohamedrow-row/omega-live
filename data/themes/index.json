@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:55:09Z",
+  "generatedAt": "2026-12-28T12:38:48Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -29,13 +29,6 @@
       "version": 1,
       "file": "auto-nasa-c9ff0251e925.json",
       "sha256": "cdba49c7daa053d0e3e1b4fa2a45fab8c20ffbda04ee8b03e36a050007317df4"
-    },
-    {
-      "id": "auto-nasa-e978ab6c4a49",
-      "name": "High on West Spur 3-D",
-      "version": 1,
-      "file": "auto-nasa-e978ab6c4a49.json",
-      "sha256": "a1b3e5dc04572943ce05b253afe689cea71813c6de532733e6facbddaee11fac"
     },
     {
       "id": "glass",
