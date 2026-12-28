@@ -36,6 +36,7 @@ import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
 import com.omega.live.R
+import com.omega.live.feed.LiveDataWorker
 import com.omega.live.graph
 import com.omega.live.theme.ThemeConfig
 import com.omega.live.ui.MainActivity
@@ -52,6 +53,14 @@ enum class WidgetKind(
     /** The picture for the list in the app, for the other widgets. */
     @param:DrawableRes val picture: Int = 0,
 ) {
+    NEWS(NewsWidgetReceiver::class.java, R.string.widget_news_name, R.string.widget_news_description, ::NewsWidget, picture = R.drawable.preview_widget_news),
+    MATCHES(MatchesWidgetReceiver::class.java, R.string.widget_matches_name, R.string.widget_matches_description, ::MatchesWidget, picture = R.drawable.preview_widget_matches),
+    YOUTUBE(YouTubeWidgetReceiver::class.java, R.string.widget_youtube_name, R.string.widget_youtube_description, ::YouTubeWidget, picture = R.drawable.preview_widget_youtube),
+    SOCIAL(SocialWidgetReceiver::class.java, R.string.widget_social_name, R.string.widget_social_description, ::SocialWidget, picture = R.drawable.preview_widget_social),
+    GREETING(GreetingWidgetReceiver::class.java, R.string.widget_greeting_name, R.string.widget_greeting_description, ::ArtWidget, ArtDesign.GREETING),
+    WATER(WaterWidgetReceiver::class.java, R.string.widget_water_name, R.string.widget_water_description, ::ArtWidget, ArtDesign.WATER),
+    STEPS(StepsWidgetReceiver::class.java, R.string.widget_steps_name, R.string.widget_steps_description, ::ArtWidget, ArtDesign.STEPS),
+    BEADS(BeadsWidgetReceiver::class.java, R.string.widget_beads_name, R.string.widget_beads_description, ::ArtWidget, ArtDesign.BEADS),
     PRAYER(PrayerWidgetReceiver::class.java, R.string.widget_prayer_name, R.string.widget_prayer_description, ::ArtWidget, ArtDesign.PRAYER),
     PRAYER_BAR(PrayerBarWidgetReceiver::class.java, R.string.widget_prayer_bar_name, R.string.widget_prayer_bar_description, ::ArtWidget, ArtDesign.PRAYER_BAR),
     VERSE(VerseWidgetReceiver::class.java, R.string.widget_verse_name, R.string.widget_verse_description, ::ArtWidget, ArtDesign.VERSE),
@@ -150,10 +159,50 @@ class SystemWidgetReceiver : ArtWidgetReceiver()
 class BatteryBarWidgetReceiver : ArtWidgetReceiver()
 class WordsWidgetReceiver : ArtWidgetReceiver()
 
-class RefreshAction : ActionCallback {
-    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) =
-        WidgetUpdater.updateNow(context)
+class NewsWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = NewsWidget()
 }
+
+class MatchesWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = MatchesWidget()
+}
+
+class YouTubeWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = YouTubeWidget()
+}
+
+class SocialWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = SocialWidget()
+}
+
+class GreetingWidgetReceiver : ArtWidgetReceiver()
+class WaterWidgetReceiver : ArtWidgetReceiver()
+class StepsWidgetReceiver : ArtWidgetReceiver()
+class BeadsWidgetReceiver : ArtWidgetReceiver()
+
+class RefreshAction : ActionCallback {
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+        context.graph.habits.readSteps()
+        WidgetUpdater.updateNow(context)
+    }
+}
+
+class RefreshLiveAction : ActionCallback {
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) =
+        LiveDataWorker.runNow(context)
+}
+
+/** For taps that change a number. The change is saved first, so no tap gets lost. */
+abstract class HabitAction(private val change: (Habits) -> Unit) : ActionCallback {
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+        change(context.graph.habits)
+        ArtWidget().update(context, glanceId)
+    }
+}
+
+class DrinkAction : HabitAction({ it.drink(1) })
+class BeadAction : HabitAction({ it.bead() })
+class NextVerseAction : HabitAction({ it.nextVerse() })
 
 class NextPhotoAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {

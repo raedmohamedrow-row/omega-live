@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,7 +63,9 @@ import java.time.LocalTime
 
 private enum class Group(val title: Int, val kinds: Set<WidgetKind>) {
     ALL(R.string.kind_all, WidgetKind.entries.toSet()),
-    ISLAMIC(R.string.kind_islamic, setOf(WidgetKind.PRAYER, WidgetKind.PRAYER_BAR, WidgetKind.VERSE, WidgetKind.DATE_PAIR, WidgetKind.HIJRI)),
+    LIVE(R.string.kind_live, setOf(WidgetKind.NEWS, WidgetKind.MATCHES, WidgetKind.YOUTUBE, WidgetKind.SOCIAL)),
+    HEALTH(R.string.kind_health, setOf(WidgetKind.WATER, WidgetKind.STEPS)),
+    ISLAMIC(R.string.kind_islamic, setOf(WidgetKind.GREETING, WidgetKind.BEADS, WidgetKind.PRAYER, WidgetKind.PRAYER_BAR, WidgetKind.VERSE, WidgetKind.DATE_PAIR, WidgetKind.HIJRI)),
     CLOCK(R.string.kind_clock, setOf(WidgetKind.CLOCK_RETRO, WidgetKind.CLOCK_NEON, WidgetKind.CLOCK_TALL, WidgetKind.CLOCK_DECO, WidgetKind.CLOCK, WidgetKind.TODAY)),
     DATE(R.string.kind_date, setOf(WidgetKind.CALENDAR, WidgetKind.DAY, WidgetKind.DATE_PAIR, WidgetKind.DATE_WIDE, WidgetKind.DAY_WIDE, WidgetKind.MONTH, WidgetKind.HIJRI, WidgetKind.COUNTDOWN)),
     TOOLS(R.string.kind_tools, setOf(WidgetKind.APPS, WidgetKind.SEARCH, WidgetKind.SYSTEM, WidgetKind.BATTERY_BAR, WidgetKind.BATTERY, WidgetKind.PHOTO, WidgetKind.WORDS)),
@@ -134,7 +137,8 @@ fun ArtPreview(design: ArtDesign, theme: ThemeConfig, data: ArtData) {
     val context = LocalContext.current
     val art = remember { WidgetArt(context) }
     val dark = isSystemInDarkTheme()
-    Canvas(Modifier.fillMaxWidth().aspectRatio(if (design.rows == 1) 4.3f else 2.1f)) {
+    val size = if (design.columns == 2) Modifier.width(170.dp).aspectRatio(1f) else Modifier.fillMaxWidth().aspectRatio(if (design.rows == 1) 4.3f else 2.1f)
+    Canvas(size) {
         drawIntoCanvas {
             val native = it.nativeCanvas
             native.save()

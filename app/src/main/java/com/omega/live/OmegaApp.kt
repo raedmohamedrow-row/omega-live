@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.omega.live.feed.FeedRepository
 import com.omega.live.feed.FeedSyncWorker
+import com.omega.live.feed.LiveData
 import com.omega.live.theme.ThemeStore
 import com.omega.live.wallpaper.Album
 import com.omega.live.wallpaper.RotationWorker
@@ -12,6 +13,8 @@ import com.omega.live.wallpaper.WallpaperSettingsStore
 import com.omega.live.widget.AppsStore
 import com.omega.live.widget.CityStore
 import com.omega.live.widget.CountdownStore
+import com.omega.live.widget.Habits
+import com.omega.live.widget.LiveNotice
 import com.omega.live.widget.NoteStore
 import com.omega.live.widget.PhotoFrame
 import com.omega.live.widget.WidgetLookStore
@@ -35,6 +38,9 @@ class Graph(context: Context) {
     val look = WidgetLookStore(context)
     val city = CityStore(context)
     val apps = AppsStore(context)
+    val habits = Habits(context)
+    val live = LiveData(context)
+    val notice = LiveNotice(context)
     val album = Album(context)
     val feed = FeedRepository(context, themes, wallpaper)
     val rotator = Rotator(feed, album, wallpaper)
@@ -56,7 +62,7 @@ class OmegaApp : Application() {
         // A new theme or note shows on the widget at once. Everything else waits for the periodic update.
         scope.launch {
             combine(
-                graph.themes.active, merge(graph.note.text, graph.countdown.state, graph.look.state, graph.city.state, graph.apps.state),
+                graph.themes.active, merge(graph.note.text, graph.countdown.state, graph.look.state, graph.city.state, graph.apps.state, graph.notice.state),
             ) { theme, _ -> theme }.collect { theme ->
                 WidgetUpdater.schedule(this@OmegaApp, theme.widget.refreshMinutes)
                 WidgetUpdater.updateNow(this@OmegaApp)

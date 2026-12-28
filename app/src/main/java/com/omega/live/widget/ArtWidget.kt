@@ -57,7 +57,8 @@ class ArtWidget : GlanceAppWidget() {
             val city by context.graph.city.state.collectAsState()
             val note by context.graph.note.text.collectAsState()
             val tick by WidgetUpdater.tick.collectAsState()
-            Content(design, look.applyTo(theme), listOf(tick, city, note))
+            val habits by context.graph.habits.state.collectAsState()
+            Content(design, look.applyTo(theme), listOf(tick, city, note, habits))
         }
     }
 
@@ -79,7 +80,13 @@ class ArtWidget : GlanceAppWidget() {
             if (design.clock != null) art.card(canvas, w, h, theme, theme.palette(night)) else art.draw(canvas, design, w, h, theme, night, data)
             bitmap
         }
-        val tap = if (design == ArtDesign.SYSTEM || design == ArtDesign.BATTERY_BAR) actionRunCallback<RefreshAction>() else actionStartActivity<MainActivity>()
+        val tap = when (design) {
+            ArtDesign.SYSTEM, ArtDesign.BATTERY_BAR, ArtDesign.STEPS -> actionRunCallback<RefreshAction>()
+            ArtDesign.WATER -> actionRunCallback<DrinkAction>()
+            ArtDesign.BEADS -> actionRunCallback<BeadAction>()
+            ArtDesign.VERSE -> actionRunCallback<NextVerseAction>()
+            else -> actionStartActivity<MainActivity>()
+        }
         Box(GlanceModifier.fillMaxSize().cornerRadius(min(theme.shape.widget, h / 2).dp).clickable(tap), contentAlignment = Alignment.Center) {
             Image(ImageProvider(picture), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.fillMaxSize())
             if (design.clock != null) Clock(design.clock, w, h, theme, night)

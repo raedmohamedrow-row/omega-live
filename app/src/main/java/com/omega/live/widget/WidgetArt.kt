@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -33,6 +34,7 @@ class ArtData(
     val storageTotal: Long,
     val saver: Boolean,
     val words: String,
+    val habits: HabitState,
 ) {
     companion object {
         fun read(context: Context): ArtData {
@@ -48,6 +50,7 @@ class ArtData(
                 storageTotal = disk.totalBytes,
                 saver = context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true,
                 words = graph.note.text.value,
+                habits = graph.habits.state.value,
             )
         }
     }
@@ -155,6 +158,10 @@ class WidgetArt(private val context: Context) {
                 bar(canvas, inner.left, inner.bottom - inner.height() * 0.28f, inner.right, 5f, data.battery / 100f, p.primary, segments = 10)
             }
             ArtDesign.CALENDAR -> calendar(canvas, inner, p, data)
+            ArtDesign.GREETING -> greeting(canvas, inner, p, data)
+            ArtDesign.WATER -> water(canvas, w, h, inner, p, data, theme)
+            ArtDesign.STEPS -> steps(canvas, inner, p, data)
+            ArtDesign.BEADS -> beads(canvas, inner, p, data)
             ArtDesign.WORDS -> words(canvas, inner, p, data)
             else -> design.clock?.let { clock -> // The real widget puts a ticking clock here.
                 text(canvas, "%d:%02d".format(Locale.ENGLISH, data.now.hour, data.now.minute), clock.font, inner, p.primary)
@@ -198,8 +205,14 @@ class WidgetArt(private val context: Context) {
     }
 
     private fun verse(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
-        val verse = VERSES[(data.now.toLocalDate().toEpochDay() + data.now.hour / 6).mod(VERSES.size)]
-        text(canvas, verse.text, R.font.quran, RectF(box.left, box.top, box.right, box.top + box.height() * 0.68f), p.primary, max = 40f)
+        // A new verse every hour, and with every tap. The step of 31 mixes the suras.
+        val hour = data.now.toLocalDate().toEpochDay() * 24 + data.now.hour
+        val verse = VERSES[((hour + data.habits.verse) * 31).mod(VERSES.size)]
+        val lines = halves(verse.text, 46)
+        val tall = box.height() * 0.70f / lines.size
+        lines.forEachIndexed { index, line ->
+            text(canvas, line, R.font.quran, RectF(box.left, box.top + index * tall, box.right, box.top + (index + 1) * tall), p.primary, max = 34f)
+        }
         text(canvas, "سورة ${verse.sura} - ${verse.number}", R.font.kufi, RectF(box.left, box.top + box.height() * 0.74f, box.right, box.bottom), p.onSurfaceMuted, max = 15f)
     }
 
@@ -285,16 +298,98 @@ class WidgetArt(private val context: Context) {
         }
     }
 
+    /** Two lines when one would be too small to read. */
+    private fun halves(value: String, limit: Int): List<String> {
+        val words = value.split(' ')
+        if (value.length <= limit || words.size < 2) return listOf(value)
+        val cut = (1 until words.size).minBy { kotlin.math.abs(words.take(it).joinToString(" ").length - value.length / 2) }
+        return listOf(words.take(cut).joinToString(" "), words.drop(cut).joinToString(" "))
+    }
+
+    private fun greeting(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
+        val greeting = when (data.now.hour) {
+            in 4..11 -> "صباح الخير"
+            in 12..16 -> "نهارك سعيد"
+            in 17..21 -> "مساء الخير"
+            else -> "ليلة هادئة"
+        }
+        val hijri = Hijri.of(data.now.toLocalDate())
+        val h = box.height()
+        text(canvas, greeting, R.font.ruqaa, RectF(box.left, box.top, box.right, box.top + h * 0.62f), p.primary, fade = true, max = 58f)
+        val line = "${DAYS[data.now.dayOfWeek.value - 1]} ${data.now.dayOfMonth} ${GREGORIAN[data.now.monthValue - 1]}"
+        text(canvas, line, R.font.kufi, RectF(box.left, box.top + h * 0.64f, box.right, box.top + h * 0.84f), p.onSurface, max = 17f)
+        text(canvas, "${hijri.day} ${HIJRI[hijri.month - 1]} ${hijri.year}", R.font.kufi, RectF(box.left, box.top + h * 0.84f, box.right, box.bottom), p.onSurfaceMuted, max = 13f)
+    }
+
+    /** The card itself fills up like a glass of water. */
+    private fun water(canvas: Canvas, w: Float, h: Float, box: RectF, p: ThemeConfig.Palette, data: ArtData, theme: ThemeConfig) {
+        val share = (data.habits.water / data.habits.waterGoal.toFloat()).coerceIn(0f, 1f)
+        val radius = min(theme.shape.widget, h / 2)
+        canvas.save()
+        canvas.clipPath(Path().apply { addRoundRect(RectF(1f, 1f, w - 1f, h - 1f), radius, radius, Path.Direction.CW) })
+        for ((layer, alpha) in listOf(0.35f, 0.60f).withIndex()) {
+            val level = h * (1.02f - 0.92f * share)
+            val wave = Path()
+            wave.moveTo(0f, h)
+            for (i in 0..40) {
+                val t = i / 40f
+                val swing = kotlin.math.sin((t * 1.4f + layer * 0.45f) * 2 * Math.PI.toFloat()) * h * 0.028f
+                wave.lineTo(t * w, level + swing + layer * h * 0.02f)
+            }
+            wave.lineTo(w, h)
+            wave.close()
+            paint.reset()
+            paint.isAntiAlias = true
+            paint.shader = LinearGradient(0f, level, 0f, h, withAlpha(0xFF6FD3FF.toInt(), alpha), withAlpha(0xFF1C7FE0.toInt(), alpha), Shader.TileMode.CLAMP)
+            canvas.drawPath(wave, paint)
+        }
+        canvas.restore()
+        val white = p.onSurface
+        text(canvas, "${data.habits.water}/${data.habits.waterGoal}", null, RectF(box.left, box.top + box.height() * 0.18f, box.right, box.top + box.height() * 0.66f), white, max = 40f)
+        text(canvas, context.getString(R.string.cups_of_water), R.font.kufi.takeIf { isArabic() }, RectF(box.left, box.top + box.height() * 0.68f, box.right, box.top + box.height() * 0.86f), white, max = 13f)
+    }
+
+    private fun steps(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
+        val side = min(box.width(), box.height())
+        val stroke = side * 0.085f
+        val ring = RectF(box.centerX() - side / 2 + stroke / 2, box.centerY() - side / 2 + stroke / 2, box.centerX() + side / 2 - stroke / 2, box.centerY() + side / 2 - stroke / 2)
+        paint.reset()
+        paint.isAntiAlias = true
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = stroke
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.color = withAlpha(p.onSurface, 0.14f)
+        canvas.drawArc(ring, 0f, 360f, false, paint)
+        val share = (data.habits.steps / data.habits.stepGoal.toFloat()).coerceIn(0f, 1f)
+        if (share > 0f) {
+            paint.color = p.primary
+            canvas.drawArc(ring, -90f, 360f * share, false, paint)
+        }
+        val hole = side * 0.30f
+        text(canvas, "%,d".format(Locale.ENGLISH, data.habits.steps), null, RectF(box.centerX() - hole, box.centerY() - hole * 0.62f, box.centerX() + hole, box.centerY() + hole * 0.30f), p.onSurface, max = 30f)
+        text(canvas, context.getString(R.string.steps), R.font.kufi.takeIf { isArabic() }, RectF(box.centerX() - hole, box.centerY() + hole * 0.32f, box.centerX() + hole, box.centerY() + hole * 0.82f), p.onSurfaceMuted, max = 13f)
+    }
+
+    private fun beads(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
+        val (phrase, count) = beadPhrase(data.habits.beads)
+        val h = box.height()
+        text(canvas, phrase, R.font.ruqaa, RectF(box.left, box.top, box.right, box.top + h * 0.42f), p.primary, fade = true, max = 34f)
+        text(canvas, count.toString(), null, RectF(box.left, box.top + h * 0.42f, box.right, box.top + h * 0.80f), p.onSurface, max = 40f)
+        // Eleven beads on a string: each one stands for three.
+        val step = box.width() / 11
+        for (i in 0 until 11) {
+            paint.reset()
+            paint.isAntiAlias = true
+            paint.color = if (count >= (i + 1) * 3) p.primary else withAlpha(p.onSurface, 0.22f)
+            canvas.drawCircle(box.left + step * (i + 0.5f), box.bottom - h * 0.07f, min(step * 0.36f, 5f), paint)
+        }
+    }
+
     private fun words(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
         val value = data.words.ifEmpty { context.getString(R.string.words_empty) }.replace('\n', ' ')
         val arabic = value.any { it in '\u0600'..'\u06FF' }
         val font = if (arabic) R.font.ruqaa else R.font.poiret
-        // Two lines when one would be too small to read.
-        val words = value.split(' ')
-        val lines = if (value.length <= 18 || words.size < 2) listOf(value) else {
-            val cut = (1 until words.size).minBy { kotlin.math.abs(words.take(it).joinToString(" ").length - value.length / 2) }
-            listOf(words.take(cut).joinToString(" "), words.drop(cut).joinToString(" "))
-        }
+        val lines = halves(value, 18)
         val tall = box.height() / lines.size
         lines.forEachIndexed { index, line ->
             text(canvas, line, font, RectF(box.left, box.top + index * tall, box.right, box.top + (index + 1) * tall), if (index == 0) p.primary else p.onSurfaceMuted, max = 44f)
@@ -311,5 +406,5 @@ enum class ArtDesign(val columns: Int, val rows: Int, val clock: ClockFont? = nu
     CLOCK_NEON(4, 2, ClockFont(R.font.monoton, R.layout.clock_monoton)),
     CLOCK_TALL(4, 2, ClockFont(R.font.bebas, R.layout.clock_bebas)),
     CLOCK_DECO(4, 2, ClockFont(R.font.limelight, R.layout.clock_limelight)),
-    CALENDAR(4, 2), SYSTEM(4, 2), BATTERY_BAR(4, 1), WORDS(4, 2),
+    GREETING(4, 2), WATER(2, 2), STEPS(2, 2), BEADS(2, 2), CALENDAR(4, 2), SYSTEM(4, 2), BATTERY_BAR(4, 1), WORDS(4, 2),
 }

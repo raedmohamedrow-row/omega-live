@@ -1,7 +1,14 @@
 package com.omega.live.ui
 
+import android.Manifest
 import android.app.DatePickerDialog
+import android.app.LocaleManager
 import android.content.Intent
+import android.os.Build
+import android.os.LocaleList
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -34,6 +41,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +58,8 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omega.live.Graph
 import com.omega.live.R
+import com.omega.live.feed.League
+import com.omega.live.feed.NewsSource
 import com.omega.live.theme.ThemeConfig
 import com.omega.live.wallpaper.ALBUM
 import com.omega.live.wallpaper.ALL
@@ -64,12 +74,15 @@ import com.omega.live.wallpaper.WallpaperSettings
 import com.omega.live.wallpaper.drawnScene
 import com.omega.live.widget.AppsStore
 import com.omega.live.widget.City
+import com.omega.live.widget.NoticeSettings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /** The live wallpaper, the automatic change, and what the widgets need to know. */
 @Composable
@@ -94,7 +107,30 @@ fun SettingsScreen(graph: Graph, jobs: Jobs, padding: PaddingValues) {
                 NamedChoices(City.entries.map { it to if (arabic) it.arabic else it.english }, city) { graph.city.save(it) }
             }
         }
+        item {
+            Section(stringResource(R.string.news_source)) {
+                val source by graph.live.source.collectAsStateWithLifecycle()
+                NamedChoices(NewsSource.entries.map { it to it.title }, source) { choice ->
+                    graph.live.choose(choice)
+                    jobs.run({ context.getString(R.string.loaded, graph.live.news.value.size) }) { graph.live.refreshNews() }
+                }
+            }
+        }
+        item {
+            Section(stringResource(R.string.league)) {
+                val league by graph.live.league.collectAsStateWithLifecycle()
+                val arabic = context.resources.configuration.locales[0].language == "ar"
+                NamedChoices(League.entries.map { it to if (arabic) it.arabic else it.english }, league) { choice ->
+                    graph.live.choose(choice)
+                    jobs.run({ context.getString(R.string.loaded, graph.live.matches.value.size) }) { graph.live.refreshMatches() }
+                }
+            }
+        }
+        item { NoticeSection(graph, jobs) }
+        item { ChannelsSection(graph, jobs) }
+        item { HealthSection(graph) }
         item { AppsSection(graph) }
+        if (Build.VERSION.SDK_INT >= 33) item { LanguageSection() }
         item { NoteSection(graph) }
         item { CountdownSection(graph) }
     }
@@ -170,6 +206,97 @@ private fun RotationSection(graph: Graph, settings: WallpaperSettings, jobs: Job
         }
         TextButton(enabled = !jobs.busy, onClick = { jobs.run({ context.getString(R.string.photo_applied) }) { graph.rotator.next() } }) {
             Text(stringResource(R.string.next_now))
+        }
+    }
+}
+
+/** The live notifications for the lock screen. */
+@Composable
+private fun NoticeSection(graph: Graph, jobs: Jobs) {
+    val context = LocalContext.current
+    val settings by graph.notice.state.collectAsStateWithLifecycle()
+    val team by graph.live.team.collectAsStateWithLifecycle()
+    var wanted by remember { mutableStateOf(settings) }
+    fun turn(next: NoticeSettings) {
+        graph.notice.save(next)
+        if (next.match && !settings.match) jobs.run({ context.getString(R.string.loaded, graph.live.matches.value.size) }) {
+            graph.live.refreshMatches()
+            graph.notice.refresh()
+        }
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) turn(wanted) else jobs.say(context.getString(R.string.notice_denied))
+    }
+    fun change(next: NoticeSettings) {
+        wanted = next
+        if (graph.notice.isAllowed || Build.VERSION.SDK_INT < 33) turn(next) else ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+    Section(stringResource(R.string.notice_title)) {
+        Toggle(stringResource(R.string.notice_prayer), stringResource(R.string.notice_prayer_hint), settings.prayer) { change(settings.copy(prayer = it)) }
+        Toggle(stringResource(R.string.notice_match), stringResource(R.string.notice_match_hint), settings.match) { change(settings.copy(match = it)) }
+        if (settings.match) {
+            var text by rememberSaveable(team) { mutableStateOf(team) }
+            OutlinedTextField(
+                value = text, onValueChange = { text = it.take(40) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+                placeholder = { Text(stringResource(R.string.team_hint)) },
+            )
+            TextButton(enabled = text.trim() != team, onClick = { graph.live.chooseTeam(text); graph.notice.refresh() }) { Text(stringResource(R.string.save)) }
+        }
+    }
+}
+
+@Composable
+private fun ChannelsSection(graph: Graph, jobs: Jobs) {
+    val context = LocalContext.current
+    val channels by graph.live.channels.collectAsStateWithLifecycle()
+    var input by rememberSaveable { mutableStateOf("") }
+    Section(stringResource(R.string.channels)) {
+        for ((id, name) in channels) Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(name, modifier = Modifier.weight(1f), maxLines = 1)
+            TextButton(onClick = { graph.live.removeChannel(id) }) { Text(stringResource(R.string.remove)) }
+        }
+        OutlinedTextField(
+            value = input, onValueChange = { input = it.take(200) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+            placeholder = { Text(stringResource(R.string.channel_hint)) },
+        )
+        TextButton(enabled = !jobs.busy && input.isNotBlank(), onClick = {
+            jobs.run({ input = ""; context.getString(R.string.channel_added) }) { graph.live.addChannel(input) }
+        }) { Text(stringResource(R.string.add)) }
+    }
+}
+
+@Composable
+private fun HealthSection(graph: Graph) {
+    val habits by graph.habits.state.collectAsStateWithLifecycle()
+    var allowed by remember { mutableStateOf(graph.habits.canCountSteps) }
+    val scope = rememberCoroutineScope()
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        allowed = granted
+        if (granted) scope.launch { graph.habits.readSteps() }
+    }
+    Section(stringResource(R.string.health)) {
+        Text(stringResource(R.string.water_goal, habits.waterGoal))
+        Slider(value = habits.waterGoal.toFloat(), onValueChange = { graph.habits.setWaterGoal(it.roundToInt()) }, valueRange = 4f..16f)
+        TextButton(enabled = habits.water > 0, onClick = { graph.habits.drink(-1) }) { Text(stringResource(R.string.undo_cup)) }
+        Text(stringResource(R.string.step_goal, habits.stepGoal))
+        Slider(value = habits.stepGoal.toFloat(), onValueChange = { graph.habits.setStepGoal((it / 500).roundToInt() * 500) }, valueRange = 2000f..20000f)
+        if (!allowed && Build.VERSION.SDK_INT >= 29) TextButton(onClick = { ask.launch(Manifest.permission.ACTIVITY_RECOGNITION) }) {
+            Text(stringResource(R.string.allow_steps))
+        }
+        Muted(stringResource(R.string.steps_note))
+        TextButton(enabled = habits.beads > 0, onClick = { graph.habits.resetBeads() }) { Text(stringResource(R.string.reset_beads)) }
+    }
+}
+
+/** Arabic for this app and its widgets, also when the phone is in English. */
+@RequiresApi(33)
+@Composable
+private fun LanguageSection() {
+    val manager = LocalContext.current.getSystemService(LocaleManager::class.java) ?: return
+    val current = manager.applicationLocales.takeIf { !it.isEmpty }?.get(0)?.language.orEmpty()
+    Section(stringResource(R.string.language)) {
+        NamedChoices(listOf("" to stringResource(R.string.language_system), "ar" to "العربية", "en" to "English"), current) {
+            manager.applicationLocales = if (it.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(it)
         }
     }
 }

@@ -3,9 +3,15 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Only for the live notifications, and only after the user allows them. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Only for the steps widget, and only after the user allows it. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
 
     <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
 
     <!-- To list the apps that can go on the shortcut widget. -->
     <queries>
@@ -20,6 +26,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales"
         android:supportsRtl="true"
         android:theme="@style/Theme.Omega"
         android:usesCleartextTraffic="false">
@@ -332,6 +339,102 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_search" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.NewsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_news_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_news" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MatchesWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_matches_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_matches" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.YouTubeWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_youtube_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_youtube" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SocialWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_social_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_social" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GreetingWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_greeting_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greeting" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WaterWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_water_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_water" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.StepsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_steps_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_steps" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.BeadsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_beads_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_beads" />
         </receiver>
 
         <service

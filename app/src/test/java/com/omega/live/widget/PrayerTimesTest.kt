@@ -31,6 +31,17 @@ class PrayerTimesTest {
     }
 
     @Test
+    fun noticeProgressFollowsTheDay() {
+        val day = LocalDate.of(2026, 12, 28)
+        fun at(hour: Int, minute: Int) = LiveNotice.dayProgress(day.atTime(hour, minute), City.JEDDAH, 100)
+        assertTrue(at(1, 0) in 40..70) // on the way to Fajr
+        assertTrue(at(6, 0) in 100..110) // just after Fajr
+        assertTrue(at(15, 0) in 270..299) // shortly before Asr
+        assertTrue(at(19, 0) in 460..499) // shortly before Isha
+        assertTrue(at(20, 0) in 0..15) // after Isha it starts again
+    }
+
+    @Test
     fun ishaIsLaterInRamadan() {
         val times = PrayerTimes.of(LocalDate.of(2026, 3, 1), City.MAKKAH)
         assertEquals(120, (times.getValue(Prayer.ISHA).toSecondOfDay() - times.getValue(Prayer.MAGHRIB).toSecondOfDay()) / 60)
