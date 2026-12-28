@@ -12,7 +12,9 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 class Headline(val title: String, val link: String)
 
-class Match(val home: String, val away: String, val start: Instant, val homeGoals: Int?, val awayGoals: Int?) {
+class Match(
+    val home: String, val away: String, val start: Instant, val homeGoals: Int?, val awayGoals: Int?,
+    val homeBadge: String = "", val awayBadge: String = "") {
     val hasScore get() = homeGoals != null && awayGoals != null
 }
 
@@ -20,6 +22,7 @@ class Video(val id: String, val title: String, val channel: String, val publishe
 
 /** Reads the answers of the live sources. They come from outside, so anything odd is left out. */
 object LiveParser {
+    private val badgeUrl = Regex("https://([a-z0-9]+\\.)?thesportsdb\\.com/[A-Za-z0-9/._-]+\\.png")
     private val videoId = Regex("[A-Za-z0-9_-]{11}")
 
     private fun document(text: String): Element {
@@ -56,7 +59,8 @@ object LiveParser {
                 return@mapNotNull null
             }
             fun goals(key: String) = if (event.isNull(key)) null else event.optString(key).toIntOrNull()
-            Match(event.optString("strHomeTeam"), event.optString("strAwayTeam"), start, goals("intHomeScore"), goals("intAwayScore"))
+            fun badge(key: String) = event.optString(key).takeIf { badgeUrl.matches(it) }.orEmpty()
+            Match(event.optString("strHomeTeam"), event.optString("strAwayTeam"), start, goals("intHomeScore"), goals("intAwayScore"), badge("strHomeTeamBadge"), badge("strAwayTeamBadge"))
                 .takeIf { it.home.isNotEmpty() && it.away.isNotEmpty() }
         }
     }

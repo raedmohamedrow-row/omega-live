@@ -1,5 +1,6 @@
 package com.omega.live.widget
 
+import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -44,7 +45,7 @@ import com.omega.live.wallpaper.withAlpha
 
 /** Every widget of the app, for the updater and for the list in the app. */
 enum class WidgetKind(
-    val receiver: Class<out OmegaWidgetReceiver>,
+    val receiver: Class<out AppWidgetProvider>,
     @param:StringRes val title: Int,
     @param:StringRes val description: Int,
     val create: () -> GlanceAppWidget,
@@ -54,6 +55,7 @@ enum class WidgetKind(
     @param:DrawableRes val picture: Int = 0,
 ) {
     NEWS(NewsWidgetReceiver::class.java, R.string.widget_news_name, R.string.widget_news_description, ::NewsWidget, picture = R.drawable.preview_widget_news),
+    NEXT_MATCH(NextMatchWidgetReceiver::class.java, R.string.widget_next_match_name, R.string.widget_next_match_description, ::NextMatchWidget, picture = R.drawable.preview_widget_next_match),
     MATCHES(MatchesWidgetReceiver::class.java, R.string.widget_matches_name, R.string.widget_matches_description, ::MatchesWidget, picture = R.drawable.preview_widget_matches),
     YOUTUBE(YouTubeWidgetReceiver::class.java, R.string.widget_youtube_name, R.string.widget_youtube_description, ::YouTubeWidget, picture = R.drawable.preview_widget_youtube),
     SOCIAL(SocialWidgetReceiver::class.java, R.string.widget_social_name, R.string.widget_social_description, ::SocialWidget, picture = R.drawable.preview_widget_social),
@@ -150,10 +152,6 @@ class DayWidgetReceiver : ArtWidgetReceiver()
 class DatePairWidgetReceiver : ArtWidgetReceiver()
 class DateWideWidgetReceiver : ArtWidgetReceiver()
 class DayWideWidgetReceiver : ArtWidgetReceiver()
-class ClockRetroWidgetReceiver : ArtWidgetReceiver()
-class ClockNeonWidgetReceiver : ArtWidgetReceiver()
-class ClockTallWidgetReceiver : ArtWidgetReceiver()
-class ClockDecoWidgetReceiver : ArtWidgetReceiver()
 class CalendarWidgetReceiver : ArtWidgetReceiver()
 class SystemWidgetReceiver : ArtWidgetReceiver()
 class BatteryBarWidgetReceiver : ArtWidgetReceiver()
@@ -161,6 +159,10 @@ class WordsWidgetReceiver : ArtWidgetReceiver()
 
 class NewsWidgetReceiver : OmegaWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = NewsWidget()
+}
+
+class NextMatchWidgetReceiver : OmegaWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = NextMatchWidget()
 }
 
 class MatchesWidgetReceiver : OmegaWidgetReceiver() {

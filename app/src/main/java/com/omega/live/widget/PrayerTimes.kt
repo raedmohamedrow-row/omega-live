@@ -82,6 +82,16 @@ object PrayerTimes {
         error("there is always a Fajr tomorrow")
     }
 
+    /** How much of the time between the last prayer and the next one has passed, from 0 to 1. */
+    fun progress(now: LocalDateTime, city: City): Float {
+        val next = next(now, city)
+        val day = next.at.toLocalDate()
+        val before = if (next.prayer == Prayer.FAJR) day.minusDays(1).let { it.atTime(of(it, city).getValue(Prayer.ISHA)) }
+        else day.atTime(of(day, city).getValue(Prayer.entries[next.prayer.ordinal - 1]))
+        val whole = java.time.Duration.between(before, next.at).toMinutes().coerceAtLeast(1)
+        return (java.time.Duration.between(before, now).toMinutes().toFloat() / whole).coerceIn(0f, 1f)
+    }
+
     /** The sun's declination in radians, and the equation of time in hours. */
     private fun sun(day: Double): Pair<Double, Double> {
         val anomaly = (357.529 + 0.98560028 * day).rad

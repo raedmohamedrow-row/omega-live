@@ -75,9 +75,7 @@ class ArtWidget : GlanceAppWidget() {
             val scale = min(context.resources.displayMetrics.density, 1000f / maxOf(w, h))
             val bitmap = Bitmap.createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap).apply { scale(scale, scale) }
-            val art = WidgetArt(context)
-            // A clock is drawn live on top, so only its card goes into the picture.
-            if (design.clock != null) art.card(canvas, w, h, theme, theme.palette(night)) else art.draw(canvas, design, w, h, theme, night, data)
+            WidgetArt(context).draw(canvas, design, w, h, theme, night, data)
             bitmap
         }
         val tap = when (design) {
@@ -89,27 +87,8 @@ class ArtWidget : GlanceAppWidget() {
         }
         Box(GlanceModifier.fillMaxSize().cornerRadius(min(theme.shape.widget, h / 2).dp).clickable(tap), contentAlignment = Alignment.Center) {
             Image(ImageProvider(picture), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.fillMaxSize())
-            if (design.clock != null) Clock(design.clock, w, h, theme, night)
             if (design == ArtDesign.PRAYER || design == ArtDesign.PRAYER_BAR) Remaining(design, w, h, theme, night, data)
         }
-    }
-
-    @Composable
-    private fun Clock(clock: ClockFont, w: Float, h: Float, theme: ThemeConfig, night: Boolean) {
-        val context = LocalContext.current
-        // Measured, because the fonts differ a lot in width.
-        val font = remember(clock, w, h) {
-            val paint = android.graphics.Paint().apply {
-                typeface = context.resources.getFont(clock.font)
-                textSize = 100f
-            }
-            100f * min(w * 0.84f / paint.measureText("00:00"), h * 0.80f / (paint.fontMetrics.descent - paint.fontMetrics.ascent))
-        }
-        val views = RemoteViews(context.packageName, clock.layout).apply {
-            setTextViewTextSize(R.id.widget_clock, TypedValue.COMPLEX_UNIT_DIP, font)
-            setTextColor(R.id.widget_clock, theme.palette(night).primary)
-        }
-        AndroidRemoteViews(views, GlanceModifier.fillMaxSize())
     }
 
     /** Counts down to the next prayer by itself, second by second, without waking the app. */

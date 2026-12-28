@@ -9,8 +9,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.graphics.drawable.IconCompat
 import com.omega.live.R
 import com.omega.live.feed.Match
+import com.omega.live.feed.teamName
 import com.omega.live.graph
 import com.omega.live.ui.MainActivity
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,7 +56,7 @@ class LiveNotice(private val context: Context) {
         manager.createNotificationChannel(channel)
 
         if (settings.prayer) manager.notify(PRAYER, prayer()) else manager.cancel(PRAYER)
-        val match = if (settings.match) context.graph.live.nextMatch(Instant.now()) else null
+        val match = if (settings.match) context.graph.live.nextMatch(Instant.now(), WINDOW_HOURS) else null
         if (match != null) manager.notify(MATCH, match(match)) else manager.cancel(MATCH)
     }
 
@@ -99,15 +101,18 @@ class LiveNotice(private val context: Context) {
     private fun match(match: Match): android.app.Notification {
         val time = match.start.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH))
         val waited = PART - (Duration.between(Instant.now(), match.start).toMinutes() * PART / (WINDOW_HOURS * 60)).toInt().coerceIn(0, PART)
+        val style = NotificationCompat.ProgressStyle()
+            .setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(PART).setColor(GOLD)))
+            .setProgress(waited).setStyledByProgress(true)
+        val live = context.graph.live
+        live.badge(match.homeBadge)?.let { style.setProgressStartIcon(IconCompat.createWithBitmap(it)) }
+        live.badge(match.awayBadge)?.let { style.setProgressEndIcon(IconCompat.createWithBitmap(it)) }
+        val arabic = context.resources.configuration.locales[0].language == "ar"
         return base(match.start.toEpochMilli())
-            .setContentTitle("${match.home}  ×  ${match.away}")
+            .setContentTitle("${teamName(match.home, arabic)}  ×  ${teamName(match.away, arabic)}")
             .setContentText(context.getString(R.string.match_starts, time))
             .setShortCriticalText(time)
-            .setStyle(
-                NotificationCompat.ProgressStyle()
-                    .setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(PART).setColor(GOLD)))
-                    .setProgress(waited).setStyledByProgress(true),
-            )
+            .setStyle(style)
             .build()
     }
 
@@ -121,17 +126,7 @@ class LiveNotice(private val context: Context) {
         private const val GOLD = 0xFFF5B800.toInt()
 
         /** How far the day is, in parts of [part] for each prayer. Before Fajr the first part is filling up. */
-        fun dayProgress(now: LocalDateTime, city: City, part: Int): Int {
-            val today = now.toLocalDate()
-            val next = PrayerTimes.next(now, city)
-            val times = PrayerTimes.of(next.at.toLocalDate(), city)
-            val before = when (next.prayer) {
-                Prayer.FAJR -> next.at.toLocalDate().minusDays(1).let { it.atTime(PrayerTimes.of(it, city).getValue(Prayer.ISHA)) }
-                else -> today.atTime(times.getValue(Prayer.entries[next.prayer.ordinal - 1]))
-            }
-            val whole = Duration.between(before, next.at).toMinutes().coerceAtLeast(1)
-            val passed = Duration.between(before, now).toMinutes().coerceIn(0, whole)
-            return next.prayer.ordinal * part + (passed * part / whole).toInt()
-        }
+        fun dayProgress(now: LocalDateTime, city: City, part: Int): Int =
+            PrayerTimes.next(now, city).prayer.ordinal * part + (PrayerTimes.progress(now, city) * part).toInt()
     }
 }

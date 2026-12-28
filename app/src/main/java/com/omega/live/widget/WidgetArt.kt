@@ -35,6 +35,7 @@ class ArtData(
     val saver: Boolean,
     val words: String,
     val habits: HabitState,
+    val is24: Boolean = true,
 ) {
     companion object {
         fun read(context: Context): ArtData {
@@ -51,6 +52,7 @@ class ArtData(
                 saver = context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true,
                 words = graph.note.text.value,
                 habits = graph.habits.state.value,
+                is24 = android.text.format.DateFormat.is24HourFormat(context),
             )
         }
     }
@@ -137,7 +139,7 @@ class WidgetArt(private val context: Context) {
         val inner = RectF(pad * 1.3f, pad, w - pad * 1.3f, h - pad)
         when (design) {
             ArtDesign.PRAYER -> prayer(canvas, inner, p, data)
-            ArtDesign.PRAYER_BAR -> prayerBar(canvas, inner, p, data)
+            ArtDesign.PRAYER_BAR -> prayerBar(canvas, w, h, min(theme.shape.widget, h / 2), inner, p, data)
             ArtDesign.VERSE -> verse(canvas, inner, p, data)
             ArtDesign.DAY -> text(canvas, DAYS[data.now.dayOfWeek.value - 1], R.font.rakkas, inner, p.primary, fade = true)
             ArtDesign.DATE_PAIR -> datePair(canvas, inner, p, data)
@@ -163,8 +165,9 @@ class WidgetArt(private val context: Context) {
             ArtDesign.STEPS -> steps(canvas, inner, p, data)
             ArtDesign.BEADS -> beads(canvas, inner, p, data)
             ArtDesign.WORDS -> words(canvas, inner, p, data)
-            else -> design.clock?.let { clock -> // The real widget puts a ticking clock here.
-                text(canvas, "%d:%02d".format(Locale.ENGLISH, data.now.hour, data.now.minute), clock.font, inner, p.primary)
+            else -> design.clock?.let { clock ->
+                val hour = if (data.is24) data.now.hour else (data.now.hour + 11) % 12 + 1
+                text(canvas, "%d:%02d".format(Locale.ENGLISH, hour, data.now.minute), clock, inner, p.primary)
             }
         }
     }
@@ -197,9 +200,16 @@ class WidgetArt(private val context: Context) {
         }
     }
 
-    private fun prayerBar(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
+    private fun prayerBar(canvas: Canvas, w: Float, h: Float, radius: Float, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
         val local = data.now.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneId.of(data.city.zone)).toLocalDateTime()
         val next = PrayerTimes.next(local, data.city)
+        // The capsule fills up from the right while the next prayer comes closer.
+        canvas.save()
+        canvas.clipPath(Path().apply { addRoundRect(RectF(1f, 1f, w - 1f, h - 1f), radius, radius, Path.Direction.CW) })
+        paint.reset()
+        paint.color = withAlpha(p.primary, 0.26f)
+        canvas.drawRect(w * (1f - PrayerTimes.progress(local, data.city)), 0f, w, h, paint)
+        canvas.restore()
         text(canvas, next.prayer.arabic, R.font.ruqaa, RectF(box.centerX(), box.top, box.right, box.bottom), p.primary, At.END, fade = true, max = 46f)
         text(canvas, next.at.toLocalTime().toString(), null, RectF(box.left, box.centerY(), box.centerX(), box.bottom), p.onSurfaceMuted, At.START, max = 18f)
     }
@@ -397,14 +407,12 @@ class WidgetArt(private val context: Context) {
     }
 }
 
-class ClockFont(val font: Int, val layout: Int)
-
 /** Every lettering widget, with the shape it has in the app's list. */
-enum class ArtDesign(val columns: Int, val rows: Int, val clock: ClockFont? = null) {
+enum class ArtDesign(val columns: Int, val rows: Int, val clock: Int? = null) {
     PRAYER(4, 2), PRAYER_BAR(4, 1), VERSE(4, 2), DAY(4, 2), DATE_PAIR(4, 1), DATE_WIDE(4, 1), DAY_WIDE(4, 2),
-    CLOCK_RETRO(4, 2, ClockFont(R.font.orbitron, R.layout.clock_orbitron)),
-    CLOCK_NEON(4, 2, ClockFont(R.font.monoton, R.layout.clock_monoton)),
-    CLOCK_TALL(4, 2, ClockFont(R.font.bebas, R.layout.clock_bebas)),
-    CLOCK_DECO(4, 2, ClockFont(R.font.limelight, R.layout.clock_limelight)),
+    CLOCK_RETRO(4, 2, R.font.orbitron),
+    CLOCK_NEON(4, 2, R.font.monoton),
+    CLOCK_TALL(4, 2, R.font.bebas),
+    CLOCK_DECO(4, 2, R.font.limelight),
     GREETING(4, 2), WATER(2, 2), STEPS(2, 2), BEADS(2, 2), CALENDAR(4, 2), SYSTEM(4, 2), BATTERY_BAR(4, 1), WORDS(4, 2),
 }

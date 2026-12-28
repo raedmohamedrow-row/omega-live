@@ -1,6 +1,8 @@
 package com.omega.live.feed
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -12,7 +14,6 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.omega.live.graph
-import com.omega.live.widget.LiveNotice
 import com.omega.live.widget.WidgetKind
 import com.omega.live.widget.WidgetUpdater
 import kotlinx.coroutines.Dispatchers
@@ -74,9 +75,9 @@ class LiveData(private val context: Context) {
     }
 
     /** The next match of the user's team, or of the league when no team is set. */
-    fun nextMatch(now: Instant): Match? = matches.value
-        .filter { !it.hasScore && it.start.isAfter(now) && it.start.isBefore(now.plusSeconds(LiveNotice.WINDOW_HOURS * 3600)) }
-        .filter { team.value.isEmpty() || it.home.contains(team.value, ignoreCase = true) || it.away.contains(team.value, ignoreCase = true) }
+    fun nextMatch(now: Instant, hours: Long = 24 * 14): Match? = matches.value
+        .filter { !it.hasScore && it.start.isAfter(now) && it.start.isBefore(now.plusSeconds(hours * 3600)) }
+        .filter { team.value.isEmpty() || isTeam(it.home, team.value) || isTeam(it.away, team.value) }
         .minByOrNull { it.start }
 
     fun choose(source: NewsSource) {
@@ -103,9 +104,37 @@ class LiveData(private val context: Context) {
         val next = get("$base/eventsnextleague.php?id=${league.value.id}", 2_000_000).decodeToString()
         val past = get("$base/eventspastleague.php?id=${league.value.id}", 2_000_000).decodeToString()
         val items = LiveParser.matches(next) + LiveParser.matches(past)
+        saveBadges(items)
         store("next", next)
         store("past", past)
         _matches.value = items
+    }
+
+    /** The club badges stay on the phone, so each one is fetched only once. */
+    private fun saveBadges(items: List<Match>) {
+        for (url in items.flatMap { listOf(it.homeBadge, it.awayBadge) }.filter { it.isNotEmpty() }.distinct()) {
+            val file = badgeFile(url)
+            if (file.exists()) continue
+            try {
+                file.writeBytes(get(url, 1_500_000))
+            } catch (e: IOException) {
+                Log.i(TAG, "No badge: ${e.message}")
+            }
+        }
+    }
+
+    private fun badgeFile(url: String) = File(File(folder, "badges").apply { mkdirs() }, url.substringAfterLast('/'))
+
+    fun badge(url: String): Bitmap? {
+        if (url.isEmpty()) return null
+        val file = badgeFile(url)
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, bounds)
+        if (bounds.outWidth <= 0) return null
+        val side = 128
+        val sample = (minOf(bounds.outWidth, bounds.outHeight) / side).coerceAtLeast(1)
+        return BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
+            ?.let { Bitmap.createScaledBitmap(it, side, side * it.height / it.width, true) }
     }
 
     suspend fun refreshVideos() = withContext(Dispatchers.IO) {
@@ -214,7 +243,8 @@ class LiveDataWorker(context: Context, params: WorkerParameters) : CoroutineWork
             WidgetKind.MATCHES to live::refreshMatches,
             WidgetKind.YOUTUBE to live::refreshVideos,
         )) {
-            val notice = kind == WidgetKind.MATCHES && applicationContext.graph.notice.state.value.match
+            val notice = kind == WidgetKind.MATCHES &&
+                (applicationContext.graph.notice.state.value.match || WidgetUpdater.isPlaced(applicationContext, WidgetKind.NEXT_MATCH))
             if (!notice && !WidgetUpdater.isPlaced(applicationContext, kind)) continue
             try {
                 refresh()

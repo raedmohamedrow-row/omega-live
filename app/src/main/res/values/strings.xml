@@ -204,7 +204,10 @@
     <string name="notice_match_hint">From 24 hours before it starts.</string>
     <string name="notice_denied">Notifications are not allowed for this app.</string>
     <string name="match_starts">Starts at %1$s</string>
-    <string name="team_hint">My team in English, such as Al-Hilal</string>
+    <string name="team_hint">My team, such as Al-Hilal</string>
+    <string name="widget_next_match_name">Next match</string>
+    <string name="widget_next_match_description">Both badges and a countdown. Choose your team in Settings.</string>
+    <string name="kick_off">Kick-off</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>

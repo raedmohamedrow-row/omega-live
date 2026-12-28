@@ -55,6 +55,7 @@ object WidgetUpdater {
         _tick.update { it + 1 }
         // All lettering widgets share one class, so it is updated once.
         for (kind in placed(context).distinctBy { if (it.art != null) "art" else it.name }) kind.create().updateAll(context)
+        ClockFaces.update(context)
         val notice = context.graph.notice
         notice.refresh()
         if (notice.state.value.prayer || placed(context).any { it == WidgetKind.PRAYER || it == WidgetKind.PRAYER_BAR }) scheduleNextPrayer(context)
@@ -73,7 +74,7 @@ object WidgetUpdater {
     /** Runs only while a widget is in use. */
     fun schedule(context: Context, minutes: Int) {
         val work = WorkManager.getInstance(context)
-        val live = listOf(WidgetKind.NEWS, WidgetKind.MATCHES, WidgetKind.YOUTUBE).any { isPlaced(context, it) }
+        val live = listOf(WidgetKind.NEWS, WidgetKind.MATCHES, WidgetKind.NEXT_MATCH, WidgetKind.YOUTUBE).any { isPlaced(context, it) }
         val notice = context.graph.notice.state.value
         LiveDataWorker.schedule(context, live || notice.match)
         if (placed(context).isEmpty() && !notice.prayer && !notice.match) {

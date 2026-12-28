@@ -3,7 +3,10 @@ package com.omega.live.widget
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import android.text.format.DateFormat
+import android.util.TypedValue
+import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -16,6 +19,7 @@ import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
@@ -36,12 +40,14 @@ import androidx.glance.text.TextAlign
 import com.omega.live.R
 import com.omega.live.feed.LiveData
 import com.omega.live.feed.Match
+import com.omega.live.feed.teamName
 import com.omega.live.graph
 import com.omega.live.theme.ThemeConfig
 import com.omega.live.wallpaper.PhotoLoader
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.min
 
 private fun open(link: String) = actionStartActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -82,6 +88,59 @@ class NewsWidget : ThemedWidget() {
     }
 }
 
+/** The next match of the user's team: both badges, and a countdown to the start. */
+class NextMatchWidget : ThemedWidget() {
+    @Composable
+    override fun Content(theme: ThemeConfig, tick: Int) {
+        val context = LocalContext.current
+        val live = context.graph.live
+        val matches by live.matches.collectAsState()
+        val team by live.team.collectAsState()
+        val match = remember(matches, team, tick) { live.nextMatch(Instant.now()) }
+        val arabic = isArabic(context)
+        WidgetFrame(theme, padding = 12f, horizontal = Alignment.CenterHorizontally, onClick = actionRunCallback<RefreshLiveAction>()) {
+            if (match == null) {
+                Empty(theme, R.string.live_empty)
+                return@WidgetFrame
+            }
+            Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Side(theme, live, match.home, match.homeBadge, arabic, GlanceModifier.defaultWeight())
+                Column(GlanceModifier.width(112.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val soon = match.start.isBefore(Instant.now().plusSeconds(24 * 3600))
+                    val local = match.start.atZone(ZoneId.systemDefault())
+                    val hour = local.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm", Locale.ENGLISH))
+                    Text(context.getString(R.string.kick_off), style = theme.text(size(12f, 500)) { it.onSurfaceMuted }, maxLines = 1)
+                    if (soon) {
+                        val left = match.start.toEpochMilli() - System.currentTimeMillis()
+                        val views = RemoteViews(context.packageName, R.layout.widget_countdown_centered).apply {
+                            setChronometerCountDown(R.id.widget_countdown, true)
+                            setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime() + left, null, true)
+                            setTextColor(R.id.widget_countdown, theme.palette(isNight(context)).onSurface)
+                            setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_DIP, 24f)
+                        }
+                        AndroidRemoteViews(views, GlanceModifier.fillMaxWidth().height(32.dp))
+                        Text(hour, style = theme.text(size(12f, 500)) { it.primary }, maxLines = 1)
+                    } else {
+                        Text(hour, style = theme.text(size(24f, 700)) { it.onSurface }, maxLines = 1)
+                        val day = local.format(DateTimeFormatter.ofPattern("EEEE d/M", if (arabic) Locale.forLanguageTag("ar-u-nu-latn") else Locale.ENGLISH))
+                        Text(day, style = theme.text(size(12f, 500)) { it.primary }, maxLines = 1)
+                    }
+                }
+                Side(theme, live, match.away, match.awayBadge, arabic, GlanceModifier.defaultWeight())
+            }
+        }
+    }
+
+    @Composable
+    private fun Side(theme: ThemeConfig, live: LiveData, name: String, badge: String, arabic: Boolean, modifier: GlanceModifier) {
+        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+            val picture = remember(badge) { live.badge(badge) }
+            if (picture != null) Image(ImageProvider(picture), contentDescription = null, modifier = GlanceModifier.size(46.dp))
+            Text(teamName(name, arabic), style = theme.text(size(13f, 700)) { it.onSurface }.copy(textAlign = TextAlign.Center), maxLines = 1)
+        }
+    }
+}
+
 /** Results and the next matches of one league. */
 class MatchesWidget : ThemedWidget() {
     @Composable
@@ -108,11 +167,11 @@ class MatchesWidget : ThemedWidget() {
         val context = LocalContext.current
         val local = match.start.atZone(ZoneId.systemDefault())
         val pattern = if (DateFormat.is24HourFormat(context)) "d/M HH:mm" else "d/M h:mm"
-        val middle = if (match.hasScore) "${match.homeGoals} - ${match.awayGoals}" else local.format(DateTimeFormatter.ofPattern(pattern, java.util.Locale.ENGLISH))
+        val middle = if (match.hasScore) "${match.homeGoals} - ${match.awayGoals}" else local.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH))
         Row(GlanceModifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(match.home, style = theme.text(size(13f, 500)) { it.onSurface }.copy(textAlign = TextAlign.End), maxLines = 1, modifier = GlanceModifier.defaultWeight())
+            Text(teamName(match.home, isArabic(context)), style = theme.text(size(13f, 500)) { it.onSurface }.copy(textAlign = TextAlign.End), maxLines = 1, modifier = GlanceModifier.defaultWeight())
             Text(middle, style = theme.text(size(12f, 700)) { if (match.hasScore) it.primary else it.onSurfaceMuted }.copy(textAlign = TextAlign.Center), maxLines = 1, modifier = GlanceModifier.width(82.dp))
-            Text(match.away, style = theme.text(size(13f, 500)) { it.onSurface }, maxLines = 1, modifier = GlanceModifier.defaultWeight())
+            Text(teamName(match.away, isArabic(context)), style = theme.text(size(13f, 500)) { it.onSurface }, maxLines = 1, modifier = GlanceModifier.defaultWeight())
         }
     }
 }

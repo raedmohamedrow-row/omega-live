@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -167,7 +168,8 @@ private fun Tile(modifier: Modifier, content: @Composable androidx.compose.found
 private fun Photo(source: Any, title: String?, modifier: Modifier = Modifier.fillMaxSize()) {
     AsyncImage(
         // Wikimedia asks every app to say who it is.
-        model = ImageRequest.Builder(LocalContext.current).data(source).addHeader("User-Agent", FeedRepository.USER_AGENT).crossfade(true).build(),
+        model = ImageRequest.Builder(LocalContext.current).data(source).addHeader("User-Agent", FeedRepository.USER_AGENT).crossfade(true)
+            .listener(onError = { _, result -> Log.w("OmegaWalls", "No picture: ${result.throwable}") }).build(),
         contentDescription = title, contentScale = ContentScale.Crop, modifier = modifier,
     )
 }

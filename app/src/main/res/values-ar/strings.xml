@@ -204,7 +204,10 @@
     <string name="notice_match_hint">تظهر قبل البداية بـ 24 ساعة.</string>
     <string name="notice_denied">الإشعارات غير مسموحة لهذا التطبيق.</string>
     <string name="match_starts">بداية المباراة %1$s</string>
-    <string name="team_hint">فريقي بالإنجليزية، مثل Al-Hilal</string>
+    <string name="team_hint">فريقي، مثل الهلال</string>
+    <string name="widget_next_match_name">عدّاد المباراة</string>
+    <string name="widget_next_match_description">شعار الفريقين وعدّاد للبداية. اختر فريقك من الإعدادات.</string>
+    <string name="kick_off">بداية المباراة</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

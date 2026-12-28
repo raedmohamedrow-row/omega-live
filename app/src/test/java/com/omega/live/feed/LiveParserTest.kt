@@ -46,6 +46,15 @@ class LiveParserTest {
     }
 
     @Test
+    fun teamsHaveTwoNames() {
+        assertEquals("الهلال", teamName("Al-Hilal Saudi FC", arabic = true))
+        assertEquals("Some Club", teamName("Some Club", arabic = true))
+        assertTrue(isTeam("Al-Hilal", "الهلال"))
+        assertTrue(isTeam("Al-Hilal", "al hilal"))
+        assertFalse(isTeam("Al-Nassr", "الهلال"))
+    }
+
+    @Test
     fun matchesWithAndWithoutScore() {
         val json = """{"events":[
             {"strHomeTeam":"A","strAwayTeam":"B","strTimestamp":"2026-12-28T17:00:00","intHomeScore":null,"intAwayScore":null},

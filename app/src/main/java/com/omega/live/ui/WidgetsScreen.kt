@@ -63,7 +63,7 @@ import java.time.LocalTime
 
 private enum class Group(val title: Int, val kinds: Set<WidgetKind>) {
     ALL(R.string.kind_all, WidgetKind.entries.toSet()),
-    LIVE(R.string.kind_live, setOf(WidgetKind.NEWS, WidgetKind.MATCHES, WidgetKind.YOUTUBE, WidgetKind.SOCIAL)),
+    LIVE(R.string.kind_live, setOf(WidgetKind.NEWS, WidgetKind.NEXT_MATCH, WidgetKind.MATCHES, WidgetKind.YOUTUBE, WidgetKind.SOCIAL)),
     HEALTH(R.string.kind_health, setOf(WidgetKind.WATER, WidgetKind.STEPS)),
     ISLAMIC(R.string.kind_islamic, setOf(WidgetKind.GREETING, WidgetKind.BEADS, WidgetKind.PRAYER, WidgetKind.PRAYER_BAR, WidgetKind.VERSE, WidgetKind.DATE_PAIR, WidgetKind.HIJRI)),
     CLOCK(R.string.kind_clock, setOf(WidgetKind.CLOCK_RETRO, WidgetKind.CLOCK_NEON, WidgetKind.CLOCK_TALL, WidgetKind.CLOCK_DECO, WidgetKind.CLOCK, WidgetKind.TODAY)),

@@ -234,7 +234,7 @@ private fun NoticeSection(graph: Graph, jobs: Jobs) {
     Section(stringResource(R.string.notice_title)) {
         Toggle(stringResource(R.string.notice_prayer), stringResource(R.string.notice_prayer_hint), settings.prayer) { change(settings.copy(prayer = it)) }
         Toggle(stringResource(R.string.notice_match), stringResource(R.string.notice_match_hint), settings.match) { change(settings.copy(match = it)) }
-        if (settings.match) {
+        run {
             var text by rememberSaveable(team) { mutableStateOf(team) }
             OutlinedTextField(
                 value = text, onValueChange = { text = it.take(40) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
