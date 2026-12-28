@@ -1,7 +1,12 @@
 name: Screenshots
 
 # Runs the app on an emulator and saves pictures of it. By hand only.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: One part only, such as blur
+        default: ""
 
 permissions:
   contents: write
