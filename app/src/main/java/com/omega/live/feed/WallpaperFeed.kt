@@ -1,5 +1,6 @@
 package com.omega.live.feed
 
+import com.omega.live.BuildConfig
 import org.json.JSONObject
 import java.net.URI
 import java.net.URISyntaxException
@@ -7,6 +8,7 @@ import java.net.URISyntaxException
 /** One entry of data/wallpapers.json. */
 data class WallpaperItem(
     val id: String,
+    val category: String,
     val title: String,
     val author: String,
     val licenseName: String,
@@ -31,6 +33,7 @@ object FeedParser {
             val item = array.optJSONObject(index) ?: return@mapNotNull null
             WallpaperItem(
                 id = item.optString("id"),
+                category = item.optString("category"),
                 title = item.optString("title"),
                 author = item.optString("author"),
                 licenseName = item.optJSONObject("license")?.optString("name").orEmpty(),
@@ -55,10 +58,14 @@ object FeedParser {
 
     fun isTrustedImage(url: String): Boolean = try {
         val uri = URI(url)
-        uri.scheme == "https" && uri.host in imageHosts
+        uri.scheme == "https" && (uri.host in imageHosts || isOwnRender(uri))
     } catch (e: URISyntaxException) {
         false
     }
+
+    /** The project's own 3D pictures come from the renders folder of the repository that built the app. */
+    private fun isOwnRender(uri: URI) = uri.host == "raw.githubusercontent.com" && BuildConfig.REPOSITORY.isNotEmpty() &&
+        uri.path.startsWith("/${BuildConfig.REPOSITORY}/main/renders/") && ".." !in uri.path
 
     private fun root(text: String): JSONObject {
         val json = JSONObject(text)

@@ -12,14 +12,13 @@ import androidx.work.WorkerParameters
 import com.omega.live.graph
 import java.util.concurrent.TimeUnit
 
-/** Picks up the new feed every 48 hours, the same rhythm as the workflow. Changes the photo if the user asked for that. */
+/** Picks up the new feed every 48 hours, the same rhythm as the workflow. */
 class FeedSyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val graph = applicationContext.graph
         if (!graph.feed.isConfigured) return Result.success()
         return try {
             graph.feed.sync()
-            if (graph.wallpaper.state.value.autoRotate) graph.feed.applyNext()
             Result.success()
         } catch (e: Exception) {
             Log.w("FeedSyncWorker", "Sync failed", e)

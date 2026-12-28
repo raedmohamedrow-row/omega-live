@@ -21,6 +21,7 @@ import android.view.Display
 import android.view.MotionEvent
 import android.view.SurfaceHolder
 import androidx.core.content.ContextCompat
+import com.omega.live.OmegaApp
 import com.omega.live.graph
 import com.omega.live.theme.ThemeConfig
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +35,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.abs
 
 /**
  * The live wallpaper.
@@ -67,6 +69,7 @@ class ClockWallpaperService : WallpaperService() {
         private var receiverOn = false
         private var touchStartX = 0f
         private var touchStartY = 0f
+        private var lastTapTime = 0L
 
         /** One receiver for everything outside the scene that can change it. */
         private val receiver = object : BroadcastReceiver() {
@@ -95,8 +98,10 @@ class ClockWallpaperService : WallpaperService() {
             val file = settings.photo.takeIf { settings.usePhoto } ?: return drawnScene(theme, clock)
             val metrics = resources.displayMetrics
             return withContext(Dispatchers.IO) {
-                val longSide = maxOf(metrics.widthPixels, metrics.heightPixels)
-                val shortSide = minOf(metrics.widthPixels, metrics.heightPixels)
+                // A little more than the screen, for the movement at the edges.
+                val spare = 1f + 2.2f * MAX_SHIFT
+                val longSide = (maxOf(metrics.widthPixels, metrics.heightPixels) * spare).toInt()
+                val shortSide = (minOf(metrics.widthPixels, metrics.heightPixels) * spare).toInt()
                 val photo = PhotoLoader.decode(file, shortSide, longSide)
                 val cutout = settings.cutout?.let { PhotoLoader.decode(it, shortSide, longSide) }
                 if (photo == null) drawnScene(theme, clock) else PhotoScene(photo, cutout, clock)
@@ -213,6 +218,13 @@ class ClockWallpaperService : WallpaperService() {
             if (width == 0) return
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
+                    val near = abs(event.x - touchStartX) < width * 0.08f && abs(event.y - touchStartY) < width * 0.08f
+                    if (near && event.eventTime - lastTapTime < DOUBLE_TAP_MILLIS && scene != null && settings.doubleTap && !locked) {
+                        lastTapTime = 0L
+                        nextPicture()
+                    } else {
+                        lastTapTime = event.eventTime
+                    }
                     touchStartX = event.x
                     touchStartY = event.y
                 }
@@ -220,6 +232,16 @@ class ClockWallpaperService : WallpaperService() {
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> parallax.onTouch(0f, 0f)
             }
             requestFrame()
+        }
+
+        private fun nextPicture() {
+            (application as OmegaApp).scope.launch {
+                try {
+                    graph.rotator.next()
+                } catch (e: Exception) {
+                    Log.i(TAG, "Kept the current picture: ${e.message}")
+                }
+            }
         }
 
         // --- drawing ---
@@ -282,6 +304,7 @@ class ClockWallpaperService : WallpaperService() {
 
     private companion object {
         const val TAG = "ClockWallpaper"
+        const val DOUBLE_TAP_MILLIS = 300L
         const val MIN_FRAME_NANOS = 15_600_000L
         val watched = IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)

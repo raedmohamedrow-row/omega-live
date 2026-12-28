@@ -18,7 +18,6 @@
     <string name="clock_outline">مفرغة</string>
     <string name="clock_analog">عقارب</string>
     <string name="depth">حركة العمق</string>
-    <string name="auto_rotate">صورة جديدة مع كل تحديث</string>
     <string name="section_themes">الثيمات</string>
     <string name="import_theme">استيراد ملف ثيم</string>
     <string name="theme_imported">تمت إضافة الثيم.</string>
@@ -26,7 +25,6 @@
     <string name="note_hint">تظهر في ويدجت اليوم</string>
     <string name="save">حفظ</string>
     <string name="section_photos">الصور</string>
-    <string name="own_photo">اختر صورة من المعرض</string>
     <string name="refresh">تحديث</string>
     <string name="photos_empty">لا توجد صور بعد. شغّل Refresh assets ثم اضغط تحديث.</string>
     <string name="photo_applied">الصورة جاهزة. عيّن الخلفية لتراها.</string>
@@ -43,4 +41,69 @@
     <string name="phase_evening">مساء</string>
     <string name="battery">البطارية %1$s%%</string>
     <string name="next_alarm">المنبه %1$s</string>
+
+    <string name="section_rotation">التغيير التلقائي</string>
+    <string name="rotation_off">متوقف</string>
+    <string name="rotation_hourly">كل ساعة</string>
+    <string name="rotation_daily">كل يوم</string>
+    <string name="rotation_from">الصورة التالية من</string>
+    <string name="double_tap">ضغطتان للصورة التالية</string>
+    <string name="double_tap_hint">على مكان فارغ في الشاشة الرئيسية.</string>
+    <string name="next_now">الصورة التالية الآن</string>
+    <string name="section_album">ألبومي</string>
+    <string name="album_hint">صورك الخاصة، مثل الأنمي المفضل لديك. تبقى على هذا الهاتف فقط.</string>
+    <string name="album_add">إضافة صور</string>
+    <string name="album_added">تمت إضافة %1$d صورة.</string>
+    <string name="album_remove_question">هل تريد إزالة الصورة من الألبوم؟ الأصل يبقى في المعرض.</string>
+    <string name="remove">إزالة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="add">إضافة</string>
+    <string name="category_all">الكل</string>
+    <string name="category_nature">طبيعة</string>
+    <string name="category_3d">3D</string>
+    <string name="category_sea">بحر</string>
+    <string name="category_islamic">إسلامي</string>
+    <string name="category_space">فضاء</string>
+    <string name="category_city">مدن</string>
+    <string name="category_animals">حيوانات</string>
+    <string name="section_widgets">الويدجت</string>
+    <string name="pin_not_supported">تطبيق الشاشة الرئيسية لا يسمح بذلك. اضغط مطولًا على مكان فارغ واختر الأدوات.</string>
+    <string name="tile_next">الخلفية التالية</string>
+    <string name="tile_description">زر في لوحة الإعدادات السريعة.</string>
+    <string name="lock_screen_title">على شاشة قفل Samsung</string>
+    <string name="lock_screen_steps">1. ثبّت Good Lock من Galaxy Store.\n2. من داخله ثبّت LockStar.\n3. افتح LockStar وشغّله.\n4. اضغط على معاينة شاشة القفل ثم Add widget.\n5. اختر ويدجت OMEGA Live واحفظ.</string>
+    <string name="widget_clock_name">ساعة كبيرة</string>
+    <string name="widget_clock_description">الساعات فوق الدقائق بأكبر حجم ممكن.</string>
+    <string name="widget_month_name">الشهر</string>
+    <string name="widget_month_description">الشهر كاملًا مع تمييز اليوم.</string>
+    <string name="widget_hijri_name">التاريخ الهجري</string>
+    <string name="widget_hijri_description">تقويم أم القرى مع التاريخ الميلادي.</string>
+    <string name="widget_photo_name">صورة</string>
+    <string name="widget_photo_description">صور من ألبومك. اضغط للصورة التالية.</string>
+    <string name="widget_photo_empty">أضف صورًا إلى ألبومك من التطبيق.</string>
+    <string name="widget_battery_name">البطارية</string>
+    <string name="widget_battery_description">حلقة البطارية. اضغط للتحديث.</string>
+    <string name="charging">يشحن</string>
+    <string name="widget_countdown_name">عد تنازلي</string>
+    <string name="widget_countdown_description">الأيام المتبقية حتى تاريخ تختاره.</string>
+    <string name="widget_countdown_empty">حدد التاريخ من التطبيق.</string>
+    <string name="countdown_title_hint">الاسم، مثل الإجازة</string>
+    <string name="countdown_pick">اختر التاريخ</string>
+    <string name="days_left">يوم متبقٍ</string>
+    <string name="days_today">اليوم</string>
+    <string name="days_since">يوم مضى</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
 </resources>

@@ -11,7 +11,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -34,6 +33,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -77,6 +77,7 @@ import com.omega.live.feed.FeedRepository
 import com.omega.live.feed.WallpaperItem
 import com.omega.live.graph
 import com.omega.live.theme.ThemeConfig
+import com.omega.live.wallpaper.ALL
 import com.omega.live.wallpaper.ClockLayer
 import com.omega.live.wallpaper.ClockWallpaperService
 import com.omega.live.wallpaper.DayCycle
@@ -113,6 +114,8 @@ private fun HomeScreen(graph: Graph) {
     val settings by graph.wallpaper.state.collectAsStateWithLifecycle()
     val photos by graph.feed.items.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    var category by rememberSaveable { mutableStateOf(CATEGORIES.first().first) }
+    val rows = remember(photos, category) { photos.filter { category == ALL || it.category == category }.chunked(2) }
     var status by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
 
@@ -140,10 +143,6 @@ private fun HomeScreen(graph: Graph) {
             val added = withContext(Dispatchers.IO) { graph.themes.add(readText(context, uri)) }
             select(graph, added)
         }
-    }
-
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        if (uri != null) run({ context.getString(R.string.photo_applied) }) { graph.feed.applyOwn(uri) }
     }
 
     val insets = WindowInsets.safeDrawing.asPaddingValues()
@@ -182,13 +181,14 @@ private fun HomeScreen(graph: Graph) {
                 }
             }
         }
+        item { RotationSection(graph, settings, busy, ::run) }
+        item { AlbumSection(graph, settings, busy, ::run) }
+        item { WidgetSection { status = it } }
+        item { CountdownSection(graph) }
         item { NoteSection(graph) }
         item {
             Section(stringResource(R.string.section_photos)) {
-                TextButton(
-                    enabled = !busy,
-                    onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                ) { Text(stringResource(R.string.own_photo)) }
+                Choices(listOf(ALL to R.string.category_all) + CATEGORIES, category) { category = it }
                 TextButton(
                     enabled = !busy,
                     onClick = {
@@ -196,12 +196,12 @@ private fun HomeScreen(graph: Graph) {
                         else run({ context.getString(R.string.feed_updated, graph.feed.items.value.size) }) { graph.feed.sync() }
                     },
                 ) { Text(stringResource(R.string.refresh)) }
+                if (status.isNotEmpty()) Muted(status)
                 if (photos.isEmpty()) Muted(stringResource(R.string.photos_empty))
             }
         }
-        items(photos.chunked(2).size) { index ->
+        items(rows, key = { it.first().id }) { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(side)) {
-                val pair = photos.chunked(2)[index]
                 for (item in pair) {
                     PhotoTile(item, item.id == settings.photoId && settings.usePhoto, Modifier.weight(1f)) {
                         run({ context.getString(R.string.photo_applied) }) { graph.feed.apply(item) }
@@ -220,7 +220,7 @@ private fun select(graph: Graph, theme: ThemeConfig) {
 }
 
 @Composable
-private fun Muted(text: String) {
+fun Muted(text: String) {
     Text(text, style = textStyle(LocalTheme.current.typography.caption), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
@@ -288,9 +288,6 @@ private fun WallpaperSection(graph: Graph, settings: WallpaperSettings) {
                 onValueChangeFinished = { graph.wallpaper.update { it.copy(strength = strength) } },
             )
         }
-        Toggle(stringResource(R.string.auto_rotate), null, settings.autoRotate) { on ->
-            graph.wallpaper.update { it.copy(autoRotate = on) }
-        }
     }
 }
 
@@ -302,7 +299,7 @@ private fun ThemeConfig.ClockStyle.label() = when (this) {
 }
 
 @Composable
-private fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,

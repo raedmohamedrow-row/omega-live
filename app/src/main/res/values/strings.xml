@@ -18,7 +18,6 @@
     <string name="clock_outline">Outline</string>
     <string name="clock_analog">Hands</string>
     <string name="depth">Depth movement</string>
-    <string name="auto_rotate">New photo with every feed update</string>
     <string name="section_themes">Themes</string>
     <string name="import_theme">Import a theme file</string>
     <string name="theme_imported">Theme added.</string>
@@ -26,7 +25,6 @@
     <string name="note_hint">Shown on the Today widget</string>
     <string name="save">Save</string>
     <string name="section_photos">Photos</string>
-    <string name="own_photo">Use a picture from my gallery</string>
     <string name="refresh">Refresh</string>
     <string name="photos_empty">No photos yet. Run the Refresh assets workflow, then tap Refresh.</string>
     <string name="photo_applied">Photo ready. Set the wallpaper to see it.</string>
@@ -43,4 +41,69 @@
     <string name="phase_evening">Evening</string>
     <string name="battery">Battery %1$s%%</string>
     <string name="next_alarm">Alarm %1$s</string>
+
+    <string name="section_rotation">Automatic change</string>
+    <string name="rotation_off">Off</string>
+    <string name="rotation_hourly">Every hour</string>
+    <string name="rotation_daily">Every day</string>
+    <string name="rotation_from">Take the next picture from</string>
+    <string name="double_tap">Double tap for the next picture</string>
+    <string name="double_tap_hint">On an empty place of the home screen.</string>
+    <string name="next_now">Next picture now</string>
+    <string name="section_album">My album</string>
+    <string name="album_hint">Your own pictures, such as your favorite anime. They stay on this phone.</string>
+    <string name="album_add">Add pictures</string>
+    <string name="album_added">Pictures added: %1$d.</string>
+    <string name="album_remove_question">Remove this picture from the album? The original stays in your gallery.</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="category_all">All</string>
+    <string name="category_nature">Nature</string>
+    <string name="category_3d">3D</string>
+    <string name="category_sea">Sea</string>
+    <string name="category_islamic">Islamic</string>
+    <string name="category_space">Space</string>
+    <string name="category_city">Cities</string>
+    <string name="category_animals">Animals</string>
+    <string name="section_widgets">Widgets</string>
+    <string name="pin_not_supported">Your home screen app does not allow this. Hold an empty place on it and choose Widgets.</string>
+    <string name="tile_next">Next wallpaper</string>
+    <string name="tile_description">A button in the Quick Settings panel.</string>
+    <string name="lock_screen_title">On the Samsung lock screen</string>
+    <string name="lock_screen_steps">1. Install Good Lock from the Galaxy Store.\n2. In it, install LockStar.\n3. Open LockStar and turn it on.\n4. Tap the lock screen preview, then Add widget.\n5. Choose an OMEGA Live widget and save.</string>
+    <string name="widget_clock_name">Big clock</string>
+    <string name="widget_clock_description">Hours above minutes, as large as the space allows.</string>
+    <string name="widget_month_name">Month</string>
+    <string name="widget_month_description">The whole month, with today marked.</string>
+    <string name="widget_hijri_name">Hijri date</string>
+    <string name="widget_hijri_description">Umm al-Qura date with the Gregorian date.</string>
+    <string name="widget_photo_name">Photo</string>
+    <string name="widget_photo_description">Pictures from your album. Tap for the next one.</string>
+    <string name="widget_photo_empty">Add pictures to your album in the app.</string>
+    <string name="widget_battery_name">Battery</string>
+    <string name="widget_battery_description">A battery ring. Tap to refresh.</string>
+    <string name="charging">Charging</string>
+    <string name="widget_countdown_name">Countdown</string>
+    <string name="widget_countdown_description">Days until a date you choose.</string>
+    <string name="widget_countdown_empty">Set a date in the app.</string>
+    <string name="countdown_title_hint">Name, such as Vacation</string>
+    <string name="countdown_pick">Choose the date</string>
+    <string name="days_left">days left</string>
+    <string name="days_today">Today</string>
+    <string name="days_since">days ago</string>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Akhirah</item>
+        <item>Rajab</item>
+        <item>Shaban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qidah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
 </resources>

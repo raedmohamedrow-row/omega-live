@@ -1,7 +1,6 @@
 package com.omega.live.feed
 
 import android.content.Context
-import android.net.Uri
 import android.util.Log
 import com.omega.live.BuildConfig
 import com.omega.live.theme.ThemeStore
@@ -83,35 +82,6 @@ class FeedRepository(
             // Keep only the photo in use, so the app does not grow with every update.
             photos.listFiles().orEmpty().filterNot { it.name.startsWith(item.id) }.forEach { it.delete() }
         }
-    }
-
-    /**
-     * Uses a picture from the phone. It is copied into the app and never uploaded.
-     * Automatic changes go off, so that the next feed update does not replace it.
-     */
-    suspend fun applyOwn(uri: Uri) = lock.withLock {
-        withContext(Dispatchers.IO) {
-            photos.mkdirs()
-            val file = File(photos, "own-${System.currentTimeMillis()}.jpg")
-            try {
-                val input = context.contentResolver.openInputStream(uri) ?: throw IOException("cannot open the picture")
-                input.use { from -> file.outputStream().use { from.copyTo(it) } }
-                if (PhotoLoader.size(file) == null) throw IOException("this file is not a picture")
-            } catch (e: Exception) {
-                file.delete()
-                throw e
-            }
-            wallpaper.update { it.copy(usePhoto = true, photo = file, photoId = null, autoRotate = false) }
-            photos.listFiles().orEmpty().filter { it != file }.forEach { it.delete() }
-        }
-    }
-
-    /** The next photo in the feed after the current one. */
-    suspend fun applyNext() {
-        val items = items.value
-        if (items.isEmpty()) return
-        val current = items.indexOfFirst { it.id == wallpaper.state.value.photoId }
-        apply(items[(current + 1) % items.size])
     }
 
     private fun loadCached(): List<WallpaperItem> {
