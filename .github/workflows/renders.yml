@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       matrix:
-        scene: [0, 1, 2, 3, 4, 5, 7]
+        scene: [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14]
     steps:
       - uses: actions/checkout@v5
       - run: pip install "Pillow>=11,<14"

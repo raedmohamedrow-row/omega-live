@@ -28,6 +28,12 @@ SCENES = {
     3: ("city-of-columns", 0.7, "ocean sunset mono forest candy gold"),
     4: ("floating-spheres", 1.0, "royal candy sky gold lava mint"),
     5: ("mandelbulb", 0.5, "lava ocean gold royal forest mono"),
+    8: ("night-flower", 0.8, "royal sunset ocean gold mint candy mono lava forest sky"),
+    10: ("eclipse", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
+    11: ("glass-discs", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
+    12: ("light-ribbons", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
+    13: ("folded-silk", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
+    14: ("marble", 1.0, "royal sunset ocean gold mint candy mono lava forest sky"),
     7: ("orbit-rings", 1.0, "sky gold royal sunset mono mint"),
 }
 
@@ -58,7 +64,7 @@ def main() -> None:
                 file = f"{name}-{palette}.jpg"
                 if (out / file).exists():
                     continue
-                image = render(binary, scene, round(0.13 + 0.17 * index + 0.03 * scene, 3), gloss, palette)
+                image = render(binary, scene, round((0.13 + 0.17 * index + 0.03 * scene) % 2, 3), gloss, palette)
                 image.save(out / file, quality=93, subsampling=0)
                 image.resize((500, 1083), Image.Resampling.LANCZOS).save(out / "thumbs" / file, quality=85)
                 print(file, flush=True)
