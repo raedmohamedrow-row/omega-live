@@ -6,6 +6,7 @@ import com.omega.live.feed.FeedRepository
 import com.omega.live.feed.FeedSyncWorker
 import com.omega.live.feed.LiveData
 import com.omega.live.theme.ThemeStore
+import com.omega.live.update.Updater
 import com.omega.live.wallpaper.Album
 import com.omega.live.wallpaper.RotationWorker
 import com.omega.live.wallpaper.Rotator
@@ -38,6 +39,7 @@ class Graph(context: Context) {
     val countdown = CountdownStore(context)
     val look = WidgetLookStore(context)
     val styles = StyleStore(context)
+    val updater = Updater(context)
     val city = CityStore(context)
     val apps = AppsStore(context)
     val habits = Habits(context)

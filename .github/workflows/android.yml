@@ -89,6 +89,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
           name: omega-live-apk
@@ -99,5 +100,6 @@ jobs:
         run: |
           set -euo pipefail
           mv ./*.apk omega-live.apk
+          # The app shows these notes in its update window.
           gh release create "$TAG" omega-live.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "OMEGA Live $TAG" --notes "Install omega-live.apk on Android 8 or newer."
+            --title "OMEGA Live $TAG" --notes-file release-notes.txt

@@ -22,7 +22,20 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --no-daemon assembleRelease
+      - if: inputs.only != 'update'
+        run: ./gradlew --no-daemon assembleRelease
+      # Two versions with the same key, and a small server that offers the second one.
+      - if: inputs.only == 'update'
+        run: |
+          export OMEGA_UPDATE_TEST=http://10.0.2.2:8099
+          mkdir -p site/releases
+          GITHUB_RUN_NUMBER=9001 ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk site/omega-live.apk
+          GITHUB_RUN_NUMBER=9000 ./gradlew --no-daemon assembleRelease
+          sum=$(sha256sum site/omega-live.apk | cut -d' ' -f1)
+          size=$(stat -c %s site/omega-live.apk)
+          printf '{"tag_name":"v1.0.9001","body":"Test notes","assets":[{"name":"omega-live.apk","size":%s,"digest":"sha256:%s","browser_download_url":"http://10.0.2.2:8099/omega-live.apk"}]}' "$size" "$sum" > site/releases/latest
+          (cd site && nohup python3 -m http.server 8099 > /dev/null 2>&1 &)
       - name: Allow hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

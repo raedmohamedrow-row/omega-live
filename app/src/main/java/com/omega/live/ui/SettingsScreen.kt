@@ -92,6 +92,7 @@ fun SettingsScreen(graph: Graph, jobs: Jobs, padding: PaddingValues) {
     val city by graph.city.state.collectAsStateWithLifecycle()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(22.dp)) {
         item { Text(stringResource(R.string.tab_settings), style = textStyle(LocalTheme.current.typography.display)) }
+        item { UpdateSection(graph) }
         item { ScenePreview(LocalTheme.current, settings) }
         item {
             Button(

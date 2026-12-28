@@ -255,6 +255,21 @@
     <string name="widget_year_description">Every day is a dot, and how long until the new year.</string>
     <string name="widget_blur_test_name">Blur test</string>
     <string name="widget_blur_test_description">Shows whether One UI blurs the wallpaper behind this widget. Tap for the next way.</string>
+    <string name="update_section">App update</string>
+    <string name="update_version">Version %1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_latest">You have the latest version.</string>
+    <string name="update_title">New version %1$s</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_allow">Allow installing</string>
+    <string name="update_size">Size: %1$.1f MB</string>
+    <string name="update_downloading">Downloading: %1$d%%</string>
+    <string name="update_installing">Waiting for Android to install it.</string>
+    <string name="update_offline">GitHub did not answer. Try again later.</string>
+    <string name="update_unreadable">This release cannot be used for an update.</string>
+    <string name="update_download_failed">The download failed. Try again.</string>
+    <string name="update_other_key">This version is signed with another key. Remove the app once, then install it from GitHub.</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>

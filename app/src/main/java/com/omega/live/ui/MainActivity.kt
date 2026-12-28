@@ -122,6 +122,7 @@ private fun App(graph: Graph) {
         say = ::say,
     )
 
+    UpdatePrompt(graph)
     BackHandler(tab != Tab.WALLS) { tab = Tab.WALLS }
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val padding = PaddingValues(16.dp, insets.calculateTopPadding() + 12.dp, 16.dp, insets.calculateBottomPadding() + 108.dp)
@@ -152,6 +153,7 @@ private fun App(graph: Graph) {
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = insets.calculateBottomPadding() + 12.dp)) {
             SnackbarHost(messages)
+            UpdateProgress(graph)
             if (editing == null) GlassBar(tab) { tab = it }
         }
     }

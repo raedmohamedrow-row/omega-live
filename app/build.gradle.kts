@@ -7,6 +7,7 @@ plugins {
 val repository: String = providers.environmentVariable("GITHUB_REPOSITORY").orNull
     ?: providers.gradleProperty("omega.repository").getOrElse("")
 val keystorePath: String? = providers.environmentVariable("OMEGA_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+val updateTest: String? = providers.environmentVariable("OMEGA_UPDATE_TEST").orNull?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.omega.live"
@@ -19,6 +20,10 @@ android {
         versionCode = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toInt() ?: 1
         versionName = "1.0.$versionCode"
         buildConfigField("String", "REPOSITORY", "\"$repository\"")
+        // Where updates come from. Only the emulator test points this at a server of its own.
+        buildConfigField("String", "UPDATE_API", "\"${updateTest ?: "https://api.github.com/repos/$repository"}\"")
+        buildConfigField("String", "UPDATE_DOWNLOADS", "\"${updateTest ?: "https://github.com/$repository/releases/download"}/\"")
+        manifestPlaceholders["cleartext"] = updateTest != null
     }
 
     signingConfigs {

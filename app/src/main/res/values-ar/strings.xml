@@ -255,6 +255,21 @@
     <string name="widget_year_description">كل يوم نقطة، وكم بقي على السنة الجديدة.</string>
     <string name="widget_blur_test_name">اختبار الضبابية</string>
     <string name="widget_blur_test_description">يوضح هل تضبّب One UI الخلفية خلف الودجت. اضغط للطريقة التالية.</string>
+    <string name="update_section">تحديث التطبيق</string>
+    <string name="update_version">الإصدار %1$s</string>
+    <string name="update_check">البحث عن تحديث</string>
+    <string name="update_latest">عندك أحدث إصدار.</string>
+    <string name="update_title">إصدار جديد %1$s</string>
+    <string name="update_now">تحديث</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_allow">السماح بالتثبيت</string>
+    <string name="update_size">الحجم: %1$.1f ميجابايت</string>
+    <string name="update_downloading">جارٍ التحميل: %1$d%%</string>
+    <string name="update_installing">في انتظار تثبيت أندرويد.</string>
+    <string name="update_offline">لم يرد GitHub. حاول مرة أخرى لاحقًا.</string>
+    <string name="update_unreadable">لا يمكن استخدام هذا الإصدار للتحديث.</string>
+    <string name="update_download_failed">فشل التحميل. حاول مرة أخرى.</string>
+    <string name="update_other_key">هذا الإصدار موقّع بمفتاح مختلف. احذف التطبيق مرة واحدة ثم ثبّته من GitHub.</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

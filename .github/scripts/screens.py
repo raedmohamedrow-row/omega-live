@@ -76,6 +76,41 @@ def tab(name):
 
 
 
+if os.environ.get("ONLY") == "update":
+    def installed():
+        return re.search(r"versionCode=(\d+)", shell(f"dumpsys package {APP}")).group(1)
+
+    print("before", installed())
+    open_app()
+    tab("Widgets")
+    tap("Prayer ring") if scroll_to("Prayer ring") else None
+    tap("Save")
+    time.sleep(2)
+    tap("Add to home screen", "Add automatically")
+    open_app()
+    shot("40-update-offer", 6)
+    tap("Allow installing", "Update")
+    shot("41-update-permission", 3)
+    shell(f"appops set {APP} REQUEST_INSTALL_PACKAGES allow")
+    open_app()
+    shell("true")
+    tap("Update")
+    shot("42-update-download", 1)
+    shot("43-update-confirm", 12)
+    tap("Update", "Install")
+    time.sleep(20)
+    print("after", installed())
+    shot("44-update-done", 2)
+    open_app()
+    tab("Settings")
+    tap("Check for updates")
+    shot("45-update-latest", 5)
+    shell("input keyevent KEYCODE_HOME")
+    shot("46-update-widget", 3)
+    (OUT / "crash.txt").write_text(shell("logcat -d -b crash"))
+    (OUT / "log.txt").write_text(shell("logcat -d | grep -E 'Updater|PackageInstaller' | tail -60"))
+    sys.exit()
+
 if os.environ.get("ONLY") == "blur":
     open_app()
     tab("Widgets")
