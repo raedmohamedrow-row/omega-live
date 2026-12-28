@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:55:45Z",
+  "generatedAt": "2026-12-28T10:57:43Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -8,6 +8,34 @@
       "version": 1,
       "file": "anime-sky.json",
       "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
+    },
+    {
+      "id": "auto-nasa-9f3d670beecd",
+      "name": "Hubble Sees Spiral Bridge of Young Star…",
+      "version": 1,
+      "file": "auto-nasa-9f3d670beecd.json",
+      "sha256": "c0842a32d828e5f98a48e7e4f2ea63887ce4d8a54a4c6eb3b561e444bd3aa6f3"
+    },
+    {
+      "id": "auto-nasa-b4ddda3d725e",
+      "name": "Hubble's Hockey Stick Galaxy",
+      "version": 1,
+      "file": "auto-nasa-b4ddda3d725e.json",
+      "sha256": "1202d55a750fbf596e6711739722f6126e698a289a7cf4b4e4dae222b092d16f"
+    },
+    {
+      "id": "auto-nasa-eb5c592ee565",
+      "name": "JWST’s First Full-Color Images",
+      "version": 1,
+      "file": "auto-nasa-eb5c592ee565.json",
+      "sha256": "4c6dbbad44d74da73667060900b7aa51857c6ed95c7a83c8d6658464fc27c41e"
+    },
+    {
+      "id": "auto-nasa-fedc984ee3d9",
+      "name": "Hubble Spies Spiral Galaxy",
+      "version": 1,
+      "file": "auto-nasa-fedc984ee3d9.json",
+      "sha256": "fcdbeca7f7ee181389f72973b570b86b107a0094afeca9bb519904ac65f2be91"
     },
     {
       "id": "ios-inspired",

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "auto-nasa-9f3d670beecd",
+  "name": "Hubble Sees Spiral Bridge of Young Star…",
+  "version": 1,
+  "author": "From a photo by NASA GSFC",
+  "colors": {
+    "light": {
+      "background": "#E6E7EC",
+      "surface": "#FAFAFA",
+      "primary": "#0A1314",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#66666E",
+      "accent": "#081011",
+      "outline": "#D5D5D5"
+    },
+    "dark": {
+      "background": "#000101",
+      "surface": "#101014",
+      "primary": "#787D7E",
+      "onPrimary": "#000000",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A1A1AA",
+      "accent": "#848888",
+      "outline": "#353538"
+    }
+  },
+  "shape": {
+    "small": 10,
+    "medium": 16,
+    "large": 24,
+    "widget": 26
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24
+  },
+  "typography": {
+    "family": "sans",
+    "display": {
+      "size": 34,
+      "weight": 700
+    },
+    "title": {
+      "size": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 16,
+      "weight": 400
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400
+    }
+  },
+  "icon": {
+    "container": "rounded",
+    "size": 30,
+    "tint": "primary"
+  },
+  "card": {
+    "style": "solid",
+    "alpha": 1,
+    "elevation": 0,
+    "borderWidth": 0
+  },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "parallaxStrength": 0.6,
+    "showClock": true,
+    "keyframes": [
+      {
+        "hour": 0,
+        "skyTop": "#04060F",
+        "skyMid": "#0A0F25",
+        "skyBottom": "#1A213F",
+        "glow": "#B9C8FF"
+      },
+      {
+        "hour": 4.5,
+        "skyTop": "#080B20",
+        "skyMid": "#1D1D42",
+        "skyBottom": "#51365A",
+        "glow": "#D9C2FF"
+      },
+      {
+        "hour": 6,
+        "skyTop": "#1E2A53",
+        "skyMid": "#7F485E",
+        "skyBottom": "#A98361",
+        "glow": "#FFE1B0"
+      },
+      {
+        "hour": 8.5,
+        "skyTop": "#20538F",
+        "skyMid": "#557FA4",
+        "skyBottom": "#97A3AD",
+        "glow": "#FFF4D1"
+      },
+      {
+        "hour": 13,
+        "skyTop": "#154B95",
+        "skyMid": "#4174A6",
+        "skyBottom": "#8A9DAD",
+        "glow": "#FFFDF0"
+      },
+      {
+        "hour": 16.5,
+        "skyTop": "#1D4983",
+        "skyMid": "#5C7495",
+        "skyBottom": "#A9987D",
+        "glow": "#FFE7A8"
+      },
+      {
+        "hour": 18,
+        "skyTop": "#221C3F",
+        "skyMid": "#7F3749",
+        "skyBottom": "#A96D44",
+        "glow": "#FFD08A"
+      },
+      {
+        "hour": 19.5,
+        "skyTop": "#0C0E27",
+        "skyMid": "#2A244A",
+        "skyBottom": "#6A3D56",
+        "glow": "#F0C5E0"
+      },
+      {
+        "hour": 22,
+        "skyTop": "#050814",
+        "skyMid": "#0C132E",
+        "skyBottom": "#1F274B",
+        "glow": "#C3D0FF"
+      }
+    ]
+  },
+  "generated": true
+}

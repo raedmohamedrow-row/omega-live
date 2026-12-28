@@ -1,5 +1,3426 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:48:57Z",
-  "items": []
+  "generatedAt": "2026-12-28T10:57:43Z",
+  "items": [
+    {
+      "id": "nasa-fedc984ee3d9",
+      "source": "nasa",
+      "category": "space",
+      "title": "Hubble Spies Spiral Galaxy",
+      "author": "NASA GSFC",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000158",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000158/GSFC_20171208_Archive_e000158~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000158/GSFC_20171208_Archive_e000158~small.jpg",
+      "width": 3995,
+      "height": 3483,
+      "bytes": 4306438,
+      "sha256": "fedc984ee3d96f3ca0aee8ad6f38496f274c1e624b9e5ff9b812b8cf9725d730",
+      "dhash": "0400070f0f1f0f07",
+      "palette": [
+        "#0F0F10",
+        "#0C0C0C",
+        "#090909",
+        "#151717",
+        "#4A4D4D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-eb5c592ee565",
+      "source": "nasa",
+      "category": "space",
+      "title": "JWST’s First Full-Color Images",
+      "author": "NASA/Taylor Mickal",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/NHQ202207120012",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/NHQ202207120012/NHQ202207120012~small.jpg",
+      "width": 5944,
+      "height": 3409,
+      "bytes": 10738865,
+      "sha256": "eb5c592ee5659396b308d3b11affd318428e79b8e90b81bcb7bfa692b5f6d5f2",
+      "dhash": "0f0f1b24256b9d93",
+      "palette": [
+        "#1F150F",
+        "#070505",
+        "#4F3E30",
+        "#382B20",
+        "#67584B"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-b4ddda3d725e",
+      "source": "nasa",
+      "category": "space",
+      "title": "Hubble's Hockey Stick Galaxy",
+      "author": "NASA GSFC",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000012",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000012/GSFC_20171208_Archive_e000012~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000012/GSFC_20171208_Archive_e000012~small.jpg",
+      "width": 4169,
+      "height": 3909,
+      "bytes": 9844458,
+      "sha256": "b4ddda3d725ee99b6f44043f45d34beff477a7b3404993bc93ffd46b562b2202",
+      "dhash": "000003070f7ffffb",
+      "palette": [
+        "#222323",
+        "#0D0E0E",
+        "#5A585C",
+        "#141414",
+        "#101111"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-9f3d670beecd",
+      "source": "nasa",
+      "category": "space",
+      "title": "Hubble Sees Spiral Bridge of Young Stars Between Two Ancient Galaxies",
+      "author": "NASA GSFC",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001033",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001033/GSFC_20171208_Archive_e001033~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001033/GSFC_20171208_Archive_e001033~small.jpg",
+      "width": 4510,
+      "height": 3097,
+      "bytes": 12096733,
+      "sha256": "9f3d670beecde70038a3fc9cf75a251b214cbcb3eb0004717646729417e4ef5f",
+      "dhash": "4d922b0d66a4a524",
+      "palette": [
+        "#0A1314",
+        "#0A1212",
+        "#091111",
+        "#081011",
+        "#222322"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-9765af4394e6",
+      "source": "nasa",
+      "category": "space",
+      "title": "spiral galaxy M83",
+      "author": "NASA GSFC",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001262",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001262/GSFC_20171208_Archive_e001262~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001262/GSFC_20171208_Archive_e001262~small.jpg",
+      "width": 2844,
+      "height": 2844,
+      "bytes": 7669303,
+      "sha256": "9765af4394e676bd2226b6923199e34da906f46b3becf09c906f798b94ac5aeb",
+      "dhash": "0f0f1f0f0f0f1f07",
+      "palette": [
+        "#03120B",
+        "#000C05",
+        "#0E1C1C",
+        "#31363D",
+        "#83737F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-8f645467c687",
+      "source": "nasa",
+      "category": "space",
+      "title": "The Eagle Nebula Observed by WISE",
+      "author": "NASA/JPL-Caltech",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/PIA25433",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA25433/PIA25433~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/PIA25433/PIA25433~small.jpg",
+      "width": 3400,
+      "height": 3400,
+      "bytes": 1009737,
+      "sha256": "8f645467c687f1fa965ea28b24a0081669f2003d4317bbf01702f164857ca5dc",
+      "dhash": "bf2f0f8f8f0fecff",
+      "palette": [
+        "#24564A",
+        "#081A25",
+        "#638C53",
+        "#08333E",
+        "#223635"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-7e40d6858869",
+      "source": "nasa",
+      "category": "space",
+      "title": "Jupiter's Northern Circumpolar Cyclones",
+      "author": "NASA JPL",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/PIA22932",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22932/PIA22932~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/PIA22932/PIA22932~small.jpg",
+      "width": 1800,
+      "height": 5399,
+      "bytes": 396755,
+      "sha256": "7e40d6858869e08950f18253bf3fa2d11562aa1d72474acae7cfaa583b285bd6",
+      "dhash": "402070787c7c1cc0",
+      "palette": [
+        "#000000",
+        "#5F655A",
+        "#151C20",
+        "#000001",
+        "#010000"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-59ecc1850c9b",
+      "source": "nasa",
+      "category": "space",
+      "title": "JWST’s First Full-Color Images",
+      "author": "NASA/Taylor Mickal",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/NHQ202207120010",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~small.jpg",
+      "width": 5745,
+      "height": 3830,
+      "bytes": 10850362,
+      "sha256": "59ecc1850c9b724ee950168a747b367f5a96a66e64d56b624b028e4ecf160b20",
+      "dhash": "c8070387878f5617",
+      "palette": [
+        "#938A84",
+        "#493322",
+        "#160001",
+        "#180806",
+        "#0C0604"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "nasa-44efd79e934f",
+      "source": "nasa",
+      "category": "space",
+      "title": "The Galaxy Menagerie from WISE",
+      "author": "NASA/JPL-Caltech/UCLA",
+      "license": {
+        "name": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "sourcePage": "https://images.nasa.gov/details/PIA14098",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA14098/PIA14098~orig.jpg",
+      "thumbUrl": "https://images-assets.nasa.gov/image/PIA14098/PIA14098~small.jpg",
+      "width": 3600,
+      "height": 3600,
+      "bytes": 1511193,
+      "sha256": "44efd79e934fe51a053450310073ea48f677221f8a7326ec63d32ccb2fe6475a",
+      "dhash": "6d49596969b44949",
+      "palette": [
+        "#040308",
+        "#040718",
+        "#0B1122",
+        "#0F274C",
+        "#327393"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-fd761f372850",
+      "source": "commons",
+      "category": "nature",
+      "title": "S-charl richting Alp Sesvenna. 12-10-2024. (d.j.b) 04",
+      "author": "Dominicus Johannes Bergsma",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:S-charl_richting_Alp_Sesvenna._12-10-2024._(d.j.b)_04.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/S-charl_richting_Alp_Sesvenna._12-10-2024._%28d.j.b%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/S-charl_richting_Alp_Sesvenna._12-10-2024._%28d.j.b%29_04.jpg/500px-S-charl_richting_Alp_Sesvenna._12-10-2024._%28d.j.b%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5184,
+      "height": 3456,
+      "bytes": 21242422,
+      "sha256": "fd761f37285075788e04ab48453af7f1ffbaeaaea0cbf027eafdb84f9508682c",
+      "dhash": "86f3138f87870f3e",
+      "palette": [
+        "#6C5E3E",
+        "#453B27",
+        "#9F8B86",
+        "#BAB0BD",
+        "#D3CBD5"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-f62518ef5a10",
+      "source": "commons",
+      "category": "nature",
+      "title": "Skazsky gorge near the alpine camp. View in the north-west direction",
+      "author": "Александр Байдуков",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Skazsky_gorge_near_the_alpine_camp._View_in_the_north-west_direction.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Skazsky_gorge_near_the_alpine_camp._View_in_the_north-west_direction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Skazsky_gorge_near_the_alpine_camp._View_in_the_north-west_direction.jpg/500px-Skazsky_gorge_near_the_alpine_camp._View_in_the_north-west_direction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6016,
+      "height": 4016,
+      "bytes": 20042589,
+      "sha256": "f62518ef5a10c17797b72897a025335be3b7975ed60134e7bdae092869e18760",
+      "dhash": "623b180c1e370fc3",
+      "palette": [
+        "#81836C",
+        "#4B5037",
+        "#9AA3B1",
+        "#A5B6D3",
+        "#D5DCF0"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-f592831f9222",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Kirchspiel, Börnste, Felder und Bäume -- 2017 -- 3238",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Felder_und_B%C3%A4ume_--_2017_--_3238.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3238.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3238.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3238.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5076,
+      "height": 3384,
+      "bytes": 7338913,
+      "sha256": "f592831f92229330af0ceec491dbc0dfe0459d36d57e3bfbfadb120d79de48e7",
+      "dhash": "fffdf7edecbcbcdb",
+      "palette": [
+        "#E5E1DA",
+        "#614D32",
+        "#DDD2C7",
+        "#F1EADE",
+        "#FAF1E1"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-f45063387af5",
+      "source": "commons",
+      "category": "nature",
+      "title": "Ferlach Bodental Märchenwiese 24102017 1736",
+      "author": "Johann Jaritz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ferlach_Bodental_M%C3%A4rchenwiese_24102017_1736.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ferlach_Bodental_M%C3%A4rchenwiese_24102017_1736.jpg/3840px-Ferlach_Bodental_M%C3%A4rchenwiese_24102017_1736.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ferlach_Bodental_M%C3%A4rchenwiese_24102017_1736.jpg/500px-Ferlach_Bodental_M%C3%A4rchenwiese_24102017_1736.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2563,
+      "bytes": 4913620,
+      "sha256": "f45063387af50b7503091574507a2144825b5fc7425068d25f892c54a8ac2ba8",
+      "dhash": "c7138ff548c8ca0b",
+      "palette": [
+        "#2D2C27",
+        "#787A75",
+        "#565549",
+        "#C2C6C2",
+        "#ACA47F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-f1028d115bab",
+      "source": "commons",
+      "category": "nature",
+      "title": "Sainte-Enimie-Gorges du Tarn-Frankreich",
+      "author": "Tobi 87",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sainte-Enimie-Gorges_du_Tarn-Frankreich.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Sainte-Enimie-Gorges_du_Tarn-Frankreich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sainte-Enimie-Gorges_du_Tarn-Frankreich.jpg/500px-Sainte-Enimie-Gorges_du_Tarn-Frankreich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 8620,
+      "height": 4039,
+      "bytes": 13864876,
+      "sha256": "f1028d115bab337c0a14c1c593c4e381e8384e8cd9a0a6fcb5749633b115b4c3",
+      "dhash": "6923071b0b9997a7",
+      "palette": [
+        "#637339",
+        "#374622",
+        "#9FAFB2",
+        "#D4D4D6",
+        "#7B9172"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-ef877418e163",
+      "source": "commons",
+      "category": "nature",
+      "title": "Bontecou Lake Milky Way panorama",
+      "author": "Juliancolton",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bontecou_Lake_Milky_Way_panorama.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Bontecou_Lake_Milky_Way_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bontecou_Lake_Milky_Way_panorama.jpg/500px-Bontecou_Lake_Milky_Way_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 9640,
+      "height": 3949,
+      "bytes": 23378554,
+      "sha256": "ef877418e163712b755d6baa7b7cf77ab760c41077265b85b9c994b9e0cc23b1",
+      "dhash": "0e1e0c020903430b",
+      "palette": [
+        "#4A454C",
+        "#635B61",
+        "#22211B",
+        "#7F7374",
+        "#AF9F97"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-ea9465492949",
+      "source": "commons",
+      "category": "nature",
+      "title": "Baboon @ Steenbras River Gorge 5",
+      "author": "kallerna",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baboon_@_Steenbras_River_Gorge_5.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Baboon_%40_Steenbras_River_Gorge_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Baboon_%40_Steenbras_River_Gorge_5.jpg/500px-Baboon_%40_Steenbras_River_Gorge_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5000,
+      "height": 3165,
+      "bytes": 3608987,
+      "sha256": "ea9465492949090f1581da3bb9c449b8a22ba09de0719af11b36eecc086e82b9",
+      "dhash": "0d631e9cd23e3c1e",
+      "palette": [
+        "#766D5F",
+        "#79A8DF",
+        "#2E323B",
+        "#B5C1C9",
+        "#7399CD"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e9bc3ac57f42",
+      "source": "commons",
+      "category": "nature",
+      "title": "MTAB IORE Søsterbekk - Norddalen",
+      "author": "Kabelleger / David Gubler",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:MTAB_IORE_S%C3%B8sterbekk_-_Norddalen.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/MTAB_IORE_S%C3%B8sterbekk_-_Norddalen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/MTAB_IORE_S%C3%B8sterbekk_-_Norddalen.jpg/500px-MTAB_IORE_S%C3%B8sterbekk_-_Norddalen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6094,
+      "height": 3762,
+      "bytes": 6332698,
+      "sha256": "e9bc3ac57f42ece3197832085ad8d8d7d026c66b698780e027dbcf7bfce3d378",
+      "dhash": "83870c3c3490302a",
+      "palette": [
+        "#815C31",
+        "#85BFF2",
+        "#513D2A",
+        "#B4D0EB",
+        "#8E8B84"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e971b9181bdc",
+      "source": "commons",
+      "category": "nature",
+      "title": "Karawanks from Lake Bled (2)",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Karawanks_from_Lake_Bled_(2).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Karawanks_from_Lake_Bled_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Karawanks_from_Lake_Bled_%282%29.jpg/500px-Karawanks_from_Lake_Bled_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 7215,
+      "height": 2673,
+      "bytes": 12651506,
+      "sha256": "e971b9181bdcd4703572475cb9871a046ea83ec8cbfc5bf670b3036c719e0d2e",
+      "dhash": "b010053938334309",
+      "palette": [
+        "#93A9BD",
+        "#BCC7D2",
+        "#42492C",
+        "#808157",
+        "#557881"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e670af87d5ae",
+      "source": "commons",
+      "category": "nature",
+      "title": "Baboon @ Steenbras River Gorge 1",
+      "author": "kallerna",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baboon_@_Steenbras_River_Gorge_1.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Baboon_%40_Steenbras_River_Gorge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Baboon_%40_Steenbras_River_Gorge_1.jpg/500px-Baboon_%40_Steenbras_River_Gorge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4800,
+      "height": 3200,
+      "bytes": 4286260,
+      "sha256": "e670af87d5ae820607803679fa5e8e1f5e42e22d12ca9ee331d6fcaae69695d2",
+      "dhash": "2dd6cc29999b1b0b",
+      "palette": [
+        "#6A6965",
+        "#293138",
+        "#598BC7",
+        "#AFBBC2",
+        "#6C9CCD"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e34b7351748b",
+      "source": "commons",
+      "category": "nature",
+      "title": "Vy BM 69 Hjuksa bru",
+      "author": "Kabelleger / David Gubler",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Vy_BM_69_Hjuksa_bru.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Vy_BM_69_Hjuksa_bru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Vy_BM_69_Hjuksa_bru.jpg/500px-Vy_BM_69_Hjuksa_bru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4968,
+      "height": 3312,
+      "bytes": 6581454,
+      "sha256": "e34b7351748b1435e361ee8685b38c64d835aa02d5f0dd4680071b124020c40b",
+      "dhash": "190f79f99b5ad9db",
+      "palette": [
+        "#4A4F21",
+        "#5B652B",
+        "#222B11",
+        "#76B2E2",
+        "#637E4F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e1f04e067aac",
+      "source": "commons",
+      "category": "nature",
+      "title": "360-degree Panorama of the Southern Sky",
+      "author": "ESO/H.H. Heyer",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:360-degree_Panorama_of_the_Southern_Sky.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/360-degree_Panorama_of_the_Southern_Sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/360-degree_Panorama_of_the_Southern_Sky.jpg/500px-360-degree_Panorama_of_the_Southern_Sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 15204,
+      "height": 4620,
+      "bytes": 18891119,
+      "sha256": "e1f04e067aacf56fcb5b6a024dbfcd01cb99ef59b81cbceda8b6fa44f9be2258",
+      "dhash": "634745c4c6c6d400",
+      "palette": [
+        "#343438",
+        "#5A5B5F",
+        "#040405",
+        "#26252D",
+        "#201F28"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-e0b3297194c9",
+      "source": "commons",
+      "category": "nature",
+      "title": "ESO - Milky Way",
+      "author": "ESO/ S. Brunier",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/ESO_-_Milky_Way.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/ESO_-_Milky_Way.jpg/500px-ESO_-_Milky_Way.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6000,
+      "height": 3000,
+      "bytes": 7585150,
+      "sha256": "e0b3297194c948cef4ab4a574193103bfcf2a5342207a4e7a3cf8921233c4b87",
+      "dhash": "8120408d0f128101",
+      "palette": [
+        "#0D0D0D",
+        "#0A0909",
+        "#050505",
+        "#232123",
+        "#070707"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-d97fde4dfb57",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Wildpark -- 2015 -- 8871-7",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wildpark_--_2015_--_8871-7.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/D%C3%BClmen%2C_Wildpark_--_2015_--_8871-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/D%C3%BClmen%2C_Wildpark_--_2015_--_8871-7.jpg/500px-D%C3%BClmen%2C_Wildpark_--_2015_--_8871-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4116,
+      "height": 2749,
+      "bytes": 9883452,
+      "sha256": "d97fde4dfb579fffe7c3fe88380170084c1d653870cb69414023271111238b20",
+      "dhash": "938fcaca8a130373",
+      "palette": [
+        "#5D511E",
+        "#211C06",
+        "#37380D",
+        "#9B8853",
+        "#503E12"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-d664dc99d6b7",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Wildpark -- 2015 -- 8894-8",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wildpark_--_2015_--_8894-8.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/D%C3%BClmen%2C_Wildpark_--_2015_--_8894-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/D%C3%BClmen%2C_Wildpark_--_2015_--_8894-8.jpg/500px-D%C3%BClmen%2C_Wildpark_--_2015_--_8894-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5495,
+      "height": 3670,
+      "bytes": 20652986,
+      "sha256": "d664dc99d6b7fab95d0616a731cfc0fe2ea0f3115a3b666a509e20b240ba37cb",
+      "dhash": "6d6d4d475a8a826f",
+      "palette": [
+        "#50694E",
+        "#82956A",
+        "#1C2B23",
+        "#284A38",
+        "#434F3E"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-d538a0484c46",
+      "source": "commons",
+      "category": "nature",
+      "title": "Gorges Areuse wooden bridge 20200529",
+      "author": "Daniel Kraft",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gorges_Areuse_wooden_bridge_20200529.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gorges_Areuse_wooden_bridge_20200529.jpg/1920px-Gorges_Areuse_wooden_bridge_20200529.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gorges_Areuse_wooden_bridge_20200529.jpg/500px-Gorges_Areuse_wooden_bridge_20200529.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 3064,
+      "bytes": 2046222,
+      "sha256": "d538a0484c46a2bbf4f1f1874a3de3c832f978fa793f0df5778f293c596c10a1",
+      "dhash": "e73f0f66326d746a",
+      "palette": [
+        "#4F3619",
+        "#2F260D",
+        "#A18136",
+        "#6F5A24",
+        "#A0A16F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-d1783cee2e97",
+      "source": "commons",
+      "category": "nature",
+      "title": "Riverbank of the Kali Gandaki River in Tukuche, Mustang District, Nepal",
+      "author": "Saddam19",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Riverbank_of_the_Kali_Gandaki_River_in_Tukuche,_Mustang_District,_Nepal.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Riverbank_of_the_Kali_Gandaki_River_in_Tukuche%2C_Mustang_District%2C_Nepal.jpg/3840px-Riverbank_of_the_Kali_Gandaki_River_in_Tukuche%2C_Mustang_District%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Riverbank_of_the_Kali_Gandaki_River_in_Tukuche%2C_Mustang_District%2C_Nepal.jpg/500px-Riverbank_of_the_Kali_Gandaki_River_in_Tukuche%2C_Mustang_District%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2880,
+      "bytes": 2413394,
+      "sha256": "d1783cee2e97d3d86b2b080b62732b659ee9736bbea37fb0cd1ea67f8a538348",
+      "dhash": "fefefd731e955913",
+      "palette": [
+        "#4D658D",
+        "#637795",
+        "#344256",
+        "#77879A",
+        "#99A0A4"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-cf0f9e7d4f6b",
+      "source": "commons",
+      "category": "nature",
+      "title": "NSG Rotwildpark Stuttgart 2015 01 Waldweg Neuer See",
+      "author": "Julian Herzog ( Website )",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:NSG_Rotwildpark_Stuttgart_2015_01_Waldweg_Neuer_See.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/NSG_Rotwildpark_Stuttgart_2015_01_Waldweg_Neuer_See.jpg/3840px-NSG_Rotwildpark_Stuttgart_2015_01_Waldweg_Neuer_See.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/NSG_Rotwildpark_Stuttgart_2015_01_Waldweg_Neuer_See.jpg/500px-NSG_Rotwildpark_Stuttgart_2015_01_Waldweg_Neuer_See.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2865,
+      "bytes": 6266246,
+      "sha256": "cf0f9e7d4f6b5f6c003b86dc643aebaa4eb8b0770cae8839d80324051002f2b1",
+      "dhash": "6727273737271f0f",
+      "palette": [
+        "#7B5F48",
+        "#51492C",
+        "#8A8625",
+        "#A69E29",
+        "#C0B543"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-cb83db373278",
+      "source": "commons",
+      "category": "nature",
+      "title": "Chegem gorge IMG 5997",
+      "author": "AlixSaz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chegem_gorge_IMG_5997.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chegem_gorge_IMG_5997.jpg/1920px-Chegem_gorge_IMG_5997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chegem_gorge_IMG_5997.jpg/500px-Chegem_gorge_IMG_5997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 2880,
+      "bytes": 2705426,
+      "sha256": "cb83db373278d183bfc366958689946e2ff747e53b6245f6a094351c6627b5c5",
+      "dhash": "ae8cd9db73bbcd85",
+      "palette": [
+        "#665B4B",
+        "#3B3A26",
+        "#897D67",
+        "#A4A08D",
+        "#B4B7B9"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c9aeede07ec3",
+      "source": "commons",
+      "category": "nature",
+      "title": "Rhone River near La Balme 04",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhone_River_near_La_Balme_04.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Rhone_River_near_La_Balme_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rhone_River_near_La_Balme_04.jpg/500px-Rhone_River_near_La_Balme_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6574,
+      "height": 3225,
+      "bytes": 15161430,
+      "sha256": "c9aeede07ec39c7a7966cc446be233ffb91f36a253417bfdcdfb7c5d3b96b2a9",
+      "dhash": "0d0f07271e070bc7",
+      "palette": [
+        "#71714E",
+        "#3A442B",
+        "#A7A18B",
+        "#AFC8E1",
+        "#C6D0D7"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c88d0db2fabe",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dürnstein Burgruine 20211024 02",
+      "author": "Uoaei1",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BCrnstein_Burgruine_20211024_02.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/D%C3%BCrnstein_Burgruine_20211024_02.jpg/3840px-D%C3%BCrnstein_Burgruine_20211024_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/D%C3%BCrnstein_Burgruine_20211024_02.jpg/500px-D%C3%BCrnstein_Burgruine_20211024_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5120,
+      "bytes": 5179361,
+      "sha256": "c88d0db2fabe978ee8e698f4b93be3aed1743a768cb27c3065230b11d48358c0",
+      "dhash": "c83760c83b3a969c",
+      "palette": [
+        "#6B5F2F",
+        "#93B8ED",
+        "#403C1F",
+        "#918964",
+        "#9CBFEC"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c61fd37bd43c",
+      "source": "commons",
+      "category": "nature",
+      "title": "Taroko-Gorge Hualien Taiwan Swallow-Grotto-01",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-01.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-01.jpg/500px-Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5760,
+      "bytes": 19074413,
+      "sha256": "c61fd37bd43c715b3a07560dd075c49bba21e52c10782bb387a4b776f195e6f5",
+      "dhash": "87d6272b9a022333",
+      "palette": [
+        "#42554B",
+        "#263534",
+        "#637879",
+        "#859EA8",
+        "#B9C0B2"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c4e8b6444179",
+      "source": "commons",
+      "category": "nature",
+      "title": "Saint Chely Tarn",
+      "author": "Benh LIEU SONG",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Saint_Chely_Tarn.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Saint_Chely_Tarn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Saint_Chely_Tarn.jpg/500px-Saint_Chely_Tarn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6609,
+      "height": 2977,
+      "bytes": 14011908,
+      "sha256": "c4e8b64441792dab862ecdc5908bea93c9c2bfa792c21cea4c2443cb1171a75d",
+      "dhash": "8c79592dc342b5d3",
+      "palette": [
+        "#5B5E3F",
+        "#7B7A5B",
+        "#40462E",
+        "#CCD3D2",
+        "#A3A48B"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c4d4bb110c55",
+      "source": "commons",
+      "category": "nature",
+      "title": "SNCF TGV Duplex Cize-Bolozon",
+      "author": "Kabelleger / David Gubler",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:SNCF_TGV_Duplex_Cize-Bolozon.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/SNCF_TGV_Duplex_Cize-Bolozon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/SNCF_TGV_Duplex_Cize-Bolozon.jpg/500px-SNCF_TGV_Duplex_Cize-Bolozon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5062,
+      "height": 3125,
+      "bytes": 3681811,
+      "sha256": "c4d4bb110c55d1b6a9a7c2966870ef643326285ae26abc94e0ad717d3c14529f",
+      "dhash": "3e03070ecfc71738",
+      "palette": [
+        "#9AB1CF",
+        "#5D4B29",
+        "#29271D",
+        "#2B475F",
+        "#69685C"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c47eccf03d7d",
+      "source": "commons",
+      "category": "nature",
+      "title": "01 Gorges du Tarn Roc des Hourtous",
+      "author": "Myrabella",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:01_Gorges_du_Tarn_Roc_des_Hourtous.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/01_Gorges_du_Tarn_Roc_des_Hourtous.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/01_Gorges_du_Tarn_Roc_des_Hourtous.jpg/500px-01_Gorges_du_Tarn_Roc_des_Hourtous.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4288,
+      "height": 2848,
+      "bytes": 7568232,
+      "sha256": "c47eccf03d7dc8ba7a8385b9fcdd79674f7fffd86904258dc20474cccb8e6b3c",
+      "dhash": "b7c0fa7c7c2a2034",
+      "palette": [
+        "#C4C3C7",
+        "#323530",
+        "#61614F",
+        "#4D4F44",
+        "#8A8A7E"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c360140d1281",
+      "source": "commons",
+      "category": "nature",
+      "title": "Ramsauer Dolomiten II",
+      "author": "Jörg Braukmann",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ramsauer_Dolomiten_II.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ramsauer_Dolomiten_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Ramsauer_Dolomiten_II.jpg/500px-Ramsauer_Dolomiten_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 7300,
+      "height": 5195,
+      "bytes": 22881011,
+      "sha256": "c360140d12819a718e97677bbe088020339d1538aa0c2ce3d5954f9d2bed050c",
+      "dhash": "15064b450c9a3b0d",
+      "palette": [
+        "#54513E",
+        "#738DAC",
+        "#6D7675",
+        "#B2AFAB",
+        "#D4CCC1"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c2fb101c6feb",
+      "source": "commons",
+      "category": "nature",
+      "title": "Assy-Turgen Observatory against the backdrop of the center of the Milky Way and the star-forming region around Antares",
+      "author": "Astrobond",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Assy-Turgen_Observatory_against_the_backdrop_of_the_center_of_the_Milky_Way_and_the_star-forming_region_around_Antares.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Assy-Turgen_Observatory_against_the_backdrop_of_the_center_of_the_Milky_Way_and_the_star-forming_region_around_Antares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Assy-Turgen_Observatory_against_the_backdrop_of_the_center_of_the_Milky_Way_and_the_star-forming_region_around_Antares.jpg/500px-Assy-Turgen_Observatory_against_the_backdrop_of_the_center_of_the_Milky_Way_and_the_star-forming_region_around_Antares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6472,
+      "height": 4000,
+      "bytes": 22577126,
+      "sha256": "c2fb101c6febee8380d74a74cca20ba782aa408275333e013810eecb0fcf31eb",
+      "dhash": "8694a82f2124c6c8",
+      "palette": [
+        "#4F4F50",
+        "#151807",
+        "#565657",
+        "#383C38",
+        "#686665"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c2601304ae0b",
+      "source": "commons",
+      "category": "nature",
+      "title": "Tsarap Gorge Phuktal Zanskar Oct22 A7C 04413",
+      "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04413.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04413.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04413.jpg/500px-Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04413.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6000,
+      "height": 4000,
+      "bytes": 23097762,
+      "sha256": "c2601304ae0bd53b7bf030292b7c1f37cb82dfecf48e23e71f8b3df29fce78fc",
+      "dhash": "c2944c2d9bd9da7e",
+      "palette": [
+        "#7E706A",
+        "#B9B2AC",
+        "#28689B",
+        "#314055",
+        "#7B90A3"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-c0fbb2912c1a",
+      "source": "commons",
+      "category": "nature",
+      "title": "The star cluster NGC 6604 and its surroundings",
+      "author": "ESO",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_star_cluster_NGC_6604_and_its_surroundings.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_star_cluster_NGC_6604_and_its_surroundings.jpg/3840px-The_star_cluster_NGC_6604_and_its_surroundings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_star_cluster_NGC_6604_and_its_surroundings.jpg/500px-The_star_cluster_NGC_6604_and_its_surroundings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3722,
+      "bytes": 4936971,
+      "sha256": "c0fbb2912c1aae58b0e58ff4e8008ed7a322c2871af11966bd282bbc1b5c246e",
+      "dhash": "153939bb394f0787",
+      "palette": [
+        "#2D2C2A",
+        "#782D2A",
+        "#62423B",
+        "#6D4E45",
+        "#7B6B66"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-bf3395a0bec4",
+      "source": "commons",
+      "category": "nature",
+      "title": "Sitno nov 2023",
+      "author": "Michalsmr",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sitno_nov_2023.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sitno_nov_2023.jpg/3840px-Sitno_nov_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sitno_nov_2023.jpg/500px-Sitno_nov_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2561,
+      "bytes": 3053457,
+      "sha256": "bf3395a0bec4f609ba99270151c430c42046aa0d4b99072b58601cc641cf82f3",
+      "dhash": "fffffef99a470d1f",
+      "palette": [
+        "#57595A",
+        "#3C332E",
+        "#868C8D",
+        "#D1BEA9",
+        "#EADFCA"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-b7748b462ae8",
+      "source": "commons",
+      "category": "nature",
+      "title": "Bashil River Gorge",
+      "author": "Александр Байдуков",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bashil_River_Gorge.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bashil_River_Gorge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bashil_River_Gorge.jpg/500px-Bashil_River_Gorge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6016,
+      "height": 4016,
+      "bytes": 18468223,
+      "sha256": "b7748b462ae82e31d34b48c9896e6956ae39125a9bd720a8a5cc6044f50a7b27",
+      "dhash": "351b1b0f989c1e17",
+      "palette": [
+        "#516365",
+        "#2B3C3D",
+        "#9DB3E4",
+        "#879BBE",
+        "#C9D4E9"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-b49cd70d6429",
+      "source": "commons",
+      "category": "nature",
+      "title": "Milky way in Elbrus",
+      "author": "oliwok",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Milky_way_in_Elbrus.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Milky_way_in_Elbrus.jpg/1920px-Milky_way_in_Elbrus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Milky_way_in_Elbrus.jpg/500px-Milky_way_in_Elbrus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 2880,
+      "bytes": 2382487,
+      "sha256": "b49cd70d64296075f3d53ff5a648951edf33e52a2e8efc0536d35c46db1d3210",
+      "dhash": "8d9b8f67e3ebdc90",
+      "palette": [
+        "#1F212B",
+        "#272933",
+        "#16161D",
+        "#36323B",
+        "#4B4045"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-b2d9509eb881",
+      "source": "commons",
+      "category": "nature",
+      "title": "Chegem gorge IMG 6048",
+      "author": "AlixSaz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chegem_gorge_IMG_6048.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Chegem_gorge_IMG_6048.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Chegem_gorge_IMG_6048.jpg/500px-Chegem_gorge_IMG_6048.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4961,
+      "height": 3307,
+      "bytes": 16133392,
+      "sha256": "b2d9509eb881826426dec0f77fdfb1fc2c040b3c585049f00ac763067ab16609",
+      "dhash": "868ee567f3e7274f",
+      "palette": [
+        "#717373",
+        "#615641",
+        "#45341F",
+        "#8F8D7C",
+        "#BBBDB4"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-b0f2d4ccdde8",
+      "source": "commons",
+      "category": "nature",
+      "title": "Widok z Sokolicy w Pieninach, 20231014 1132 2410",
+      "author": "Jakub Hałun",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Widok_z_Sokolicy_w_Pieninach,_20231014_1132_2410.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Widok_z_Sokolicy_w_Pieninach%2C_20231014_1132_2410.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Widok_z_Sokolicy_w_Pieninach%2C_20231014_1132_2410.jpg/500px-Widok_z_Sokolicy_w_Pieninach%2C_20231014_1132_2410.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3718,
+      "height": 5570,
+      "bytes": 20292555,
+      "sha256": "b0f2d4ccdde826e9016b42c20da1d6e5cd0ad6f95703e0bd26ff5b47e1e35e1c",
+      "dhash": "000091cfaeb7c3c1",
+      "palette": [
+        "#69694D",
+        "#2F3126",
+        "#BFE2FB",
+        "#E7F5FC",
+        "#9AA086"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-ab1feb1ef1af",
+      "source": "commons",
+      "category": "nature",
+      "title": "Ramsau bei Berchtesgaden (DE), Milchstraße über Hochkalter & Hintersee -- 2024 -- 1018-50",
+      "author": "Anil Öztas",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ramsau_bei_Berchtesgaden_(DE),_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ramsau_bei_Berchtesgaden_%28DE%29%2C_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg/3840px-Ramsau_bei_Berchtesgaden_%28DE%29%2C_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ramsau_bei_Berchtesgaden_%28DE%29%2C_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg/500px-Ramsau_bei_Berchtesgaden_%28DE%29%2C_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5760,
+      "bytes": 6060110,
+      "sha256": "ab1feb1ef1afebc5329b91e62a360d88c188c9a704152e5fe16466b0a5b3d9af",
+      "dhash": "0703131f0f3c3c1f",
+      "palette": [
+        "#435271",
+        "#5A6B91",
+        "#34425C",
+        "#3B4660",
+        "#1D2433"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a802a84d3f9d",
+      "source": "commons",
+      "category": "nature",
+      "title": "Albeck Seebachern Fahrweg zum Weissen Kreuz 22112017 2052",
+      "author": "Johann Jaritz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Albeck_Seebachern_Fahrweg_zum_Weissen_Kreuz_22112017_2052.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Albeck_Seebachern_Fahrweg_zum_Weissen_Kreuz_22112017_2052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Albeck_Seebachern_Fahrweg_zum_Weissen_Kreuz_22112017_2052.jpg/500px-Albeck_Seebachern_Fahrweg_zum_Weissen_Kreuz_22112017_2052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 7360,
+      "height": 4912,
+      "bytes": 20739247,
+      "sha256": "a802a84d3f9dc0fccfdd994af74fee179bbbca0c24f7dafdf2a78e7798bacc54",
+      "dhash": "963809086ce91d4e",
+      "palette": [
+        "#D5D3D6",
+        "#66665F",
+        "#419ED9",
+        "#9BA7B1",
+        "#9BBCD4"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a63c53fefad7",
+      "source": "commons",
+      "category": "nature",
+      "title": "Fallätsche South Moss in Autumn",
+      "author": "Daniel Kraft",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Fall%C3%A4tsche_South_Moss_in_Autumn.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Fall%C3%A4tsche_South_Moss_in_Autumn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fall%C3%A4tsche_South_Moss_in_Autumn.jpg/500px-Fall%C3%A4tsche_South_Moss_in_Autumn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3456,
+      "height": 4600,
+      "bytes": 15181906,
+      "sha256": "a63c53fefad7e7a78544d6a0d8a3abddd25cc51a3cb93964b7ccab891f0d3667",
+      "dhash": "9a1b5bfbfc6671f5",
+      "palette": [
+        "#4D4F3C",
+        "#353226",
+        "#7D7557",
+        "#646446",
+        "#B6978E"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a5245b7052e8",
+      "source": "commons",
+      "category": "nature",
+      "title": "Chegem gorge IMG 6235",
+      "author": "AlixSaz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chegem_gorge_IMG_6235.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Chegem_gorge_IMG_6235.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Chegem_gorge_IMG_6235.jpg/500px-Chegem_gorge_IMG_6235.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4961,
+      "height": 3307,
+      "bytes": 23840662,
+      "sha256": "a5245b7052e8f38ce56b11d877566401af99c3f295b536ae1ded354446826039",
+      "dhash": "0f8f7f3f6fcec3e3",
+      "palette": [
+        "#5E5E49",
+        "#272C1F",
+        "#958C78",
+        "#BEB7AE",
+        "#D8D9DC"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a41d13f66cc1",
+      "source": "commons",
+      "category": "nature",
+      "title": "Korfu (GR), Agii Douli, Olivenhain -- 2018 -- 1284-8",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Korfu_(GR),_Agii_Douli,_Olivenhain_--_2018_--_1284-8.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Korfu_%28GR%29%2C_Agii_Douli%2C_Olivenhain_--_2018_--_1284-8.jpg/3840px-Korfu_%28GR%29%2C_Agii_Douli%2C_Olivenhain_--_2018_--_1284-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Korfu_%28GR%29%2C_Agii_Douli%2C_Olivenhain_--_2018_--_1284-8.jpg/500px-Korfu_%28GR%29%2C_Agii_Douli%2C_Olivenhain_--_2018_--_1284-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2562,
+      "bytes": 5036491,
+      "sha256": "a41d13f66cc1fb25ca2f76b2f1db16b1ff30aa7acfcb1d6bbe939daa5751d2d4",
+      "dhash": "18d968d2d8586c36",
+      "palette": [
+        "#565F57",
+        "#3D3D35",
+        "#707A6E",
+        "#8A9182",
+        "#ACB09D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a3195a0ea7bd",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Kirchspiel, Börnste, Felder und Bäume -- 2017 -- 3160-6",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Felder_und_B%C3%A4ume_--_2017_--_3160-6.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3160-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3160-6.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3160-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5470,
+      "height": 3646,
+      "bytes": 9639801,
+      "sha256": "a3195a0ea7bda103f7aeafa698c8e9cefce9f44f10b63addf9cdac93bfecfd8b",
+      "dhash": "fff7c9b8b8d9d96c",
+      "palette": [
+        "#F5C28E",
+        "#FFD980",
+        "#473C2F",
+        "#8F7261",
+        "#C2A388"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a2f6679ef13e",
+      "source": "commons",
+      "category": "nature",
+      "title": "Болотные Кипарисы",
+      "author": "HoroshilovAleksandr",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B5_%D0%9A%D0%B8%D0%BF%D0%B0%D1%80%D0%B8%D1%81%D1%8B.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B5_%D0%9A%D0%B8%D0%BF%D0%B0%D1%80%D0%B8%D1%81%D1%8B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B5_%D0%9A%D0%B8%D0%BF%D0%B0%D1%80%D0%B8%D1%81%D1%8B.jpg/500px-%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B5_%D0%9A%D0%B8%D0%BF%D0%B0%D1%80%D0%B8%D1%81%D1%8B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4500,
+      "height": 3004,
+      "bytes": 18641448,
+      "sha256": "a2f6679ef13ee23b40ed46ff90997c0ae0f4f7cfa68a63b26668cca86e7cf88a",
+      "dhash": "e56cec6fcbabbbbe",
+      "palette": [
+        "#251B18",
+        "#552818",
+        "#6F3D25",
+        "#8D532F",
+        "#B07647"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-a0ad8b5ddb6a",
+      "source": "commons",
+      "category": "nature",
+      "title": "Lauenstein Burg 9302266-Pano",
+      "author": "Ermell",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Lauenstein_Burg_9302266-Pano.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Lauenstein_Burg_9302266-Pano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lauenstein_Burg_9302266-Pano.jpg/500px-Lauenstein_Burg_9302266-Pano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 7428,
+      "height": 4470,
+      "bytes": 21918101,
+      "sha256": "a0ad8b5ddb6a261b0dc2dce33408da6d785d86c097fdca930d82889a169246fa",
+      "dhash": "665426470647738e",
+      "palette": [
+        "#413A23",
+        "#594C2B",
+        "#22221C",
+        "#75623C",
+        "#A68C6D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-9f0fb9528fb2",
+      "source": "commons",
+      "category": "nature",
+      "title": "The star formation region Messier 17",
+      "author": "ESO",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_star_formation_region_Messier_17.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/The_star_formation_region_Messier_17.jpg/3840px-The_star_formation_region_Messier_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/The_star_formation_region_Messier_17.jpg/500px-The_star_formation_region_Messier_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3588,
+      "bytes": 2675513,
+      "sha256": "9f0fb9528fb2ee72a71f0aa9983cbc76b78ef5409b59ac42ba1e63ddaef85cce",
+      "dhash": "1c8e0f0727377637",
+      "palette": [
+        "#3D2C2B",
+        "#1F1A1B",
+        "#885D69",
+        "#131214",
+        "#2D1D18"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-9f0c4bf3ba6d",
+      "source": "commons",
+      "category": "nature",
+      "title": "Gorges de Areuse 20200529 1",
+      "author": "Daniel Kraft",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gorges_de_Areuse_20200529_1.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Gorges_de_Areuse_20200529_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Gorges_de_Areuse_20200529_1.jpg/500px-Gorges_de_Areuse_20200529_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4498,
+      "height": 3007,
+      "bytes": 14989198,
+      "sha256": "9f0c4bf3ba6d73621eff6fd1011a782a269bd142f9aaf10badd5a9f2ba4df770",
+      "dhash": "bdbcb77fff399e9e",
+      "palette": [
+        "#192113",
+        "#3C3F23",
+        "#756D2F",
+        "#979437",
+        "#B5B144"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-9cc172ed4210",
+      "source": "commons",
+      "category": "nature",
+      "title": "Carretera al monasterio Noravank, Armenia, 2016-10-01, DD 55-59 PAN",
+      "author": "Diego Delso",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carretera_al_monasterio_Noravank,_Armenia,_2016-10-01,_DD_55-59_PAN.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Carretera_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_55-59_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Carretera_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_55-59_PAN.jpg/500px-Carretera_al_monasterio_Noravank%2C_Armenia%2C_2016-10-01%2C_DD_55-59_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 16083,
+      "height": 5037,
+      "bytes": 17888139,
+      "sha256": "9cc172ed4210c876d3494ef12f92c6e03e0e7895ed879f5118bacd23403c6ecb",
+      "dhash": "f0e989830f8f8e87",
+      "palette": [
+        "#2D5F8F",
+        "#38362B",
+        "#C1A992",
+        "#4A7592",
+        "#6A91A3"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-9c4251673f86",
+      "source": "commons",
+      "category": "nature",
+      "title": "Hinterstoder Schiederweiher-3187",
+      "author": "Isiwal",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hinterstoder_Schiederweiher-3187.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Hinterstoder_Schiederweiher-3187.jpg/3840px-Hinterstoder_Schiederweiher-3187.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Hinterstoder_Schiederweiher-3187.jpg/500px-Hinterstoder_Schiederweiher-3187.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2880,
+      "bytes": 5045898,
+      "sha256": "9c4251673f86caa2d864f56b55230342fa3c980e5c2a1a6084fcf775ddb9611d",
+      "dhash": "3b0f0e2b22020404",
+      "palette": [
+        "#626157",
+        "#38372B",
+        "#7C7E7C",
+        "#BBD0E5",
+        "#9AA6B6"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-98b1397498ea",
+      "source": "commons",
+      "category": "nature",
+      "title": "Gorges de Areuse 20200529 3",
+      "author": "Daniel Kraft",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gorges_de_Areuse_20200529_3.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Gorges_de_Areuse_20200529_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Gorges_de_Areuse_20200529_3.jpg/500px-Gorges_de_Areuse_20200529_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4600,
+      "height": 3124,
+      "bytes": 14171718,
+      "sha256": "98b1397498eaa5f3643ed273ccd1a7f96c078d2107270d0d779220d3617125a8",
+      "dhash": "c9c9c1afcf2c6c4a",
+      "palette": [
+        "#1C2608",
+        "#465015",
+        "#7A771C",
+        "#938B21",
+        "#ADA236"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-97092b1d85de",
+      "source": "commons",
+      "category": "nature",
+      "title": "Graddiselva river in Junkerdalen, Saltdal, Nordland, Norway, 2018 September",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Graddiselva_river_in_Junkerdalen,_Saltdal,_Nordland,_Norway,_2018_September.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Graddiselva_river_in_Junkerdalen%2C_Saltdal%2C_Nordland%2C_Norway%2C_2018_September.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Graddiselva_river_in_Junkerdalen%2C_Saltdal%2C_Nordland%2C_Norway%2C_2018_September.jpg/500px-Graddiselva_river_in_Junkerdalen%2C_Saltdal%2C_Nordland%2C_Norway%2C_2018_September.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4600,
+      "height": 2851,
+      "bytes": 16250275,
+      "sha256": "97092b1d85de4e00fad5c7f9946fa466671547a6a9507fea105190947055271f",
+      "dhash": "a4879a369ecee4b2",
+      "palette": [
+        "#876C2D",
+        "#4A3915",
+        "#ADA995",
+        "#75551A",
+        "#594F26"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-96de9e77db4e",
+      "source": "commons",
+      "category": "nature",
+      "title": "Niagara River at Niagara Glen",
+      "author": "The Cosmonaut",
+      "license": {
+        "name": "CC BY-SA 2.5 ca",
+        "url": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Niagara_River_at_Niagara_Glen.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Niagara_River_at_Niagara_Glen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Niagara_River_at_Niagara_Glen.jpg/500px-Niagara_River_at_Niagara_Glen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5010,
+      "height": 3340,
+      "bytes": 9321987,
+      "sha256": "96de9e77db4e1a99b1a2c2de5a46cbaa1e09c58532f8d2e2049a656c5e599966",
+      "dhash": "1f07670e470f3f76",
+      "palette": [
+        "#6A6D65",
+        "#343728",
+        "#A0A4AC",
+        "#5D5438",
+        "#3F4E3E"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-95e4191ec38d",
+      "source": "commons",
+      "category": "nature",
+      "title": "Gorges de Areuse 20200529 2",
+      "author": "Daniel Kraft",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gorges_de_Areuse_20200529_2.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Gorges_de_Areuse_20200529_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Gorges_de_Areuse_20200529_2.jpg/500px-Gorges_de_Areuse_20200529_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4497,
+      "height": 3232,
+      "bytes": 13492312,
+      "sha256": "95e4191ec38dfc323ccc301bfd648767ed4c608edb86b83d9e6252a8219046b8",
+      "dhash": "0b04030104138383",
+      "palette": [
+        "#112108",
+        "#293C14",
+        "#526435",
+        "#A09066",
+        "#D5B58D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-8d79939928dc",
+      "source": "commons",
+      "category": "nature",
+      "title": "Kawarau Gorge and Roaring Meg",
+      "author": "Avenue",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kawarau_Gorge_and_Roaring_Meg.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Kawarau_Gorge_and_Roaring_Meg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kawarau_Gorge_and_Roaring_Meg.jpg/500px-Kawarau_Gorge_and_Roaring_Meg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2146,
+      "height": 2866,
+      "bytes": 2011177,
+      "sha256": "8d79939928dc2b4c3176930236cee74167f2b7d0aeb47cfc0ba77f537287be4b",
+      "dhash": "7f7f3c86273f5fdd",
+      "palette": [
+        "#42442F",
+        "#1F221C",
+        "#85A6AA",
+        "#B9CAC7",
+        "#647B7D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-89a98dc36657",
+      "source": "commons",
+      "category": "nature",
+      "title": "DRS Class 66 Culloden Viaduct",
+      "author": "Kabelleger",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:DRS_Class_66_Culloden_Viaduct.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/DRS_Class_66_Culloden_Viaduct.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/DRS_Class_66_Culloden_Viaduct.jpg/500px-DRS_Class_66_Culloden_Viaduct.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4936,
+      "height": 3047,
+      "bytes": 20033950,
+      "sha256": "89a98dc36657862364303064122b25e74c7b9c1477e660cc96ebdb8765039c14",
+      "dhash": "eafb906d99c651c3",
+      "palette": [
+        "#454C35",
+        "#1A1F19",
+        "#86875E",
+        "#88B6D1",
+        "#BBD6E6"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-89095ffe9d88",
+      "source": "commons",
+      "category": "nature",
+      "title": "Moosheide im herbstlichen Morgenlicht (1)",
+      "author": "GZagatta",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Moosheide_im_herbstlichen_Morgenlicht_(1).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Moosheide_im_herbstlichen_Morgenlicht_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Moosheide_im_herbstlichen_Morgenlicht_%281%29.jpg/500px-Moosheide_im_herbstlichen_Morgenlicht_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4920,
+      "height": 3277,
+      "bytes": 11794240,
+      "sha256": "89095ffe9d88724603f9556c0c882be4deb6713b6f8d74bcbbd8c5d79b9ae8c6",
+      "dhash": "0f1717373333c185",
+      "palette": [
+        "#7B8183",
+        "#A6B2C0",
+        "#2E2A25",
+        "#6D6351",
+        "#515655"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-8568b7e709b0",
+      "source": "commons",
+      "category": "nature",
+      "title": "Rhone River near La Balme 01",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhone_River_near_La_Balme_01.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rhone_River_near_La_Balme_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Rhone_River_near_La_Balme_01.jpg/500px-Rhone_River_near_La_Balme_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5197,
+      "height": 3810,
+      "bytes": 16795509,
+      "sha256": "8568b7e709b023940e34c071ff10bf3b8777e2ba26429c5db9c489ae219a0d07",
+      "dhash": "871e4783e1092404",
+      "palette": [
+        "#42694B",
+        "#2B4422",
+        "#517E68",
+        "#899478",
+        "#BDBFBA"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-855d33d7bd13",
+      "source": "commons",
+      "category": "nature",
+      "title": "Brúarhlöð, Iceland, 20230501 1041 3844",
+      "author": "Jakub Hałun",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Br%C3%BAarhl%C3%B6%C3%B0,_Iceland,_20230501_1041_3844.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Br%C3%BAarhl%C3%B6%C3%B0%2C_Iceland%2C_20230501_1041_3844.jpg/3840px-Br%C3%BAarhl%C3%B6%C3%B0%2C_Iceland%2C_20230501_1041_3844.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Br%C3%BAarhl%C3%B6%C3%B0%2C_Iceland%2C_20230501_1041_3844.jpg/500px-Br%C3%BAarhl%C3%B6%C3%B0%2C_Iceland%2C_20230501_1041_3844.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2564,
+      "bytes": 3141360,
+      "sha256": "855d33d7bd137e3d2db09e793aa870dea86de8840e9d5a0123d2c5831d7b2512",
+      "dhash": "f36fcfc284884042",
+      "palette": [
+        "#B1CEED",
+        "#6E6A59",
+        "#9D9379",
+        "#3E372D",
+        "#8D7359"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-8464c5dbdea7",
+      "source": "commons",
+      "category": "nature",
+      "title": "Skazsky gorge near the alpine camp",
+      "author": "Александр Байдуков",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Skazsky_gorge_near_the_alpine_camp.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Skazsky_gorge_near_the_alpine_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Skazsky_gorge_near_the_alpine_camp.jpg/500px-Skazsky_gorge_near_the_alpine_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6016,
+      "height": 4016,
+      "bytes": 22111476,
+      "sha256": "8464c5dbdea7d806c37f6c60f6c637e847bf25dfd4ef620a2f62772535fcbf2f",
+      "dhash": "4b261e9c8f8c1cb3",
+      "palette": [
+        "#E0EEFB",
+        "#34462A",
+        "#7E8062",
+        "#A3A9A7",
+        "#5B7346"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-814946f17c13",
+      "source": "commons",
+      "category": "nature",
+      "title": "Spiti Gorge Kaza Losar Jun18 D72 7818",
+      "author": "Timothy A. Gonsalves",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg/500px-Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6000,
+      "height": 4000,
+      "bytes": 14145963,
+      "sha256": "814946f17c13da07a2c0ce7da09754a3787a996592195dc98751bb848197cef5",
+      "dhash": "4f1b030441b0e003",
+      "palette": [
+        "#989390",
+        "#7D756E",
+        "#393637",
+        "#99A3B3",
+        "#BAB9B9"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-7f3d71af2a4f",
+      "source": "commons",
+      "category": "nature",
+      "title": "Watzmann (Westseite)",
+      "author": "Jörg Braukmann",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Watzmann_(Westseite).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Watzmann_%28Westseite%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Watzmann_%28Westseite%29.jpg/500px-Watzmann_%28Westseite%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 7754,
+      "height": 5000,
+      "bytes": 14194471,
+      "sha256": "7f3d71af2a4f8bf698e9bea9853d60edcc73326d0b30cefffa1a4d04d6deb1af",
+      "dhash": "000048c19654d1d4",
+      "palette": [
+        "#16180C",
+        "#8BBDEC",
+        "#7CA8D6",
+        "#434E43",
+        "#A0CCF2"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-7e2b819fe4d9",
+      "source": "commons",
+      "category": "nature",
+      "title": "Rhone River near La Balme 05",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhone_River_near_La_Balme_05.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rhone_River_near_La_Balme_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Rhone_River_near_La_Balme_05.jpg/500px-Rhone_River_near_La_Balme_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5560,
+      "height": 2647,
+      "bytes": 12849471,
+      "sha256": "7e2b819fe4d917ebfb7ce9b3a7d7a1ab3a3a248b59b4813f9a679ed5df355caf",
+      "dhash": "1224411b91079302",
+      "palette": [
+        "#7F8256",
+        "#445234",
+        "#B3B39A",
+        "#BDCFDB",
+        "#CADAE8"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-7bdb5e8c7f92",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Wildpark -- 2018 -- 1417-21",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wildpark_--_2018_--_1417-21.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/D%C3%BClmen%2C_Wildpark_--_2018_--_1417-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/D%C3%BClmen%2C_Wildpark_--_2018_--_1417-21.jpg/500px-D%C3%BClmen%2C_Wildpark_--_2018_--_1417-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6718,
+      "height": 4477,
+      "bytes": 22444442,
+      "sha256": "7bdb5e8c7f920b384e420d4459934617d6b76d50ad8e47cee207dcdf81c47704",
+      "dhash": "1b1b17ab4a4bda39",
+      "palette": [
+        "#664B27",
+        "#32210B",
+        "#907147",
+        "#A9926F",
+        "#CBC1AC"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-7aa8a2e3f836",
+      "source": "commons",
+      "category": "nature",
+      "title": "NH505 Spiti Kaza Losar Jun18 D72 7797",
+      "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg/500px-NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5698,
+      "height": 3561,
+      "bytes": 15097607,
+      "sha256": "7aa8a2e3f836dab8a0571d754b35b8c9bb13c06b028c8fdd4da926828eb1538f",
+      "dhash": "c35f2f1d7f6ad20e",
+      "palette": [
+        "#978778",
+        "#726963",
+        "#A69D96",
+        "#B4B0AD",
+        "#CBC6C0"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-73b660ffbdf5",
+      "source": "commons",
+      "category": "nature",
+      "title": "Baboon @ Steenbras River Gorge 8",
+      "author": "kallerna",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baboon_@_Steenbras_River_Gorge_8.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Baboon_%40_Steenbras_River_Gorge_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Baboon_%40_Steenbras_River_Gorge_8.jpg/500px-Baboon_%40_Steenbras_River_Gorge_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4000,
+      "height": 2795,
+      "bytes": 4018849,
+      "sha256": "73b660ffbdf5768e942ebcb6ad4185f72c17e6ee940bdce570cdbc09e45fe3ab",
+      "dhash": "71c59353767256c6",
+      "palette": [
+        "#78786B",
+        "#A7ABAA",
+        "#2D343B",
+        "#444E4B",
+        "#5A5B4D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-6d134e336a02",
+      "source": "commons",
+      "category": "nature",
+      "title": "Yunnan China Tiger-Leaping-Gorge-07",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-07.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Yunnan_China_Tiger-Leaping-Gorge-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Yunnan_China_Tiger-Leaping-Gorge-07.jpg/500px-Yunnan_China_Tiger-Leaping-Gorge-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4181,
+      "height": 2787,
+      "bytes": 7121748,
+      "sha256": "6d134e336a02b7cb8d0732064a02c2080c060bbf6ee8cd815aa62ec8a98502e3",
+      "dhash": "e70f1f1ecf67c787",
+      "palette": [
+        "#716B65",
+        "#46423F",
+        "#928D86",
+        "#CECECE",
+        "#BABBB7"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-698dd58900b1",
+      "source": "commons",
+      "category": "nature",
+      "title": "Castelbouc gorges du Tarn",
+      "author": "Myrabella",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Castelbouc_gorges_du_Tarn.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Castelbouc_gorges_du_Tarn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Castelbouc_gorges_du_Tarn.jpg/500px-Castelbouc_gorges_du_Tarn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2726,
+      "height": 4105,
+      "bytes": 9385695,
+      "sha256": "698dd58900b143f013dd3b083674b3ea947f23e5e09151261391a49123339ba6",
+      "dhash": "4961613159cf8d4f",
+      "palette": [
+        "#504C3D",
+        "#1D2019",
+        "#756C59",
+        "#928676",
+        "#BAACA2"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-69770f9c837f",
+      "source": "commons",
+      "category": "nature",
+      "title": "Yunnan China Tiger-Leaping-Gorge-04",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-04.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Yunnan_China_Tiger-Leaping-Gorge-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Yunnan_China_Tiger-Leaping-Gorge-04.jpg/500px-Yunnan_China_Tiger-Leaping-Gorge-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4133,
+      "height": 2755,
+      "bytes": 8267443,
+      "sha256": "69770f9c837f6f04f1dd56033d4846096848b0248ac7d4479764bb0ddb12f41e",
+      "dhash": "0fcecdefc58d9d6f",
+      "palette": [
+        "#5B5149",
+        "#39332E",
+        "#7F7166",
+        "#969593",
+        "#B9B7B5"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-68bf9ffc47d5",
+      "source": "commons",
+      "category": "nature",
+      "title": "Darby Creek-Mixed Fall Forest Trees Competing for Light 1",
+      "author": "Sixflashphoto",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Darby_Creek-Mixed_Fall_Forest_Trees_Competing_for_Light_1.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Darby_Creek-Mixed_Fall_Forest_Trees_Competing_for_Light_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Darby_Creek-Mixed_Fall_Forest_Trees_Competing_for_Light_1.jpg/500px-Darby_Creek-Mixed_Fall_Forest_Trees_Competing_for_Light_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2848,
+      "height": 4288,
+      "bytes": 12846222,
+      "sha256": "68bf9ffc47d5d293060a3cfbf92655e0a2f07b59c37a806080fbb93b36e863ff",
+      "dhash": "78534b4336064cd8",
+      "palette": [
+        "#4A3E27",
+        "#302412",
+        "#535A60",
+        "#534F43",
+        "#626868"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-6785f6fd387c",
+      "source": "commons",
+      "category": "nature",
+      "title": "Building Up the Yellow River Delta",
+      "author": "NASA Earth Observatory images by Lauren Dauphin, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Building_Up_the_Yellow_River_Delta.jpeg"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Building_Up_the_Yellow_River_Delta.jpeg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Building_Up_the_Yellow_River_Delta.jpeg/3840px-Building_Up_the_Yellow_River_Delta.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Building_Up_the_Yellow_River_Delta.jpeg/500px-Building_Up_the_Yellow_River_Delta.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 4267,
+      "bytes": 4797089,
+      "sha256": "6785f6fd387caeffd4a1f30ae11bbdbb134be12234ab805a98e86fc220364458",
+      "dhash": "0f566869b7be3fd3",
+      "palette": [
+        "#2A5457",
+        "#828E88",
+        "#5D7975",
+        "#979C94",
+        "#A9ADA1"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-677f952f81ed",
+      "source": "commons",
+      "category": "nature",
+      "title": "NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image",
+      "author": "NASA , ESA , the Hubble Heritage Team ( STScI / AURA ), A. Nota ( ESA / STScI ), and the Westerlund 2 Science Team",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg/3840px-NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg/500px-NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2877,
+      "bytes": 2284811,
+      "sha256": "677f952f81ed35e253cdabf6df0f4fdc503e5a43f64e53ef961288e207089e93",
+      "dhash": "b13e37373f0d2b32",
+      "palette": [
+        "#312121",
+        "#121417",
+        "#533737",
+        "#825F6C",
+        "#B8A5B7"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-6767495a8ee8",
+      "source": "commons",
+      "category": "nature",
+      "title": "Chegem gorge IMG 5988",
+      "author": "AlixSaz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chegem_gorge_IMG_5988.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Chegem_gorge_IMG_5988.jpg/1920px-Chegem_gorge_IMG_5988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Chegem_gorge_IMG_5988.jpg/500px-Chegem_gorge_IMG_5988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 1920,
+      "height": 2880,
+      "bytes": 2637790,
+      "sha256": "6767495a8ee83c87435200e32786aad5f206dba047d4f8052455bc53af8cc6dd",
+      "dhash": "3b070f1bdbcf8323",
+      "palette": [
+        "#27251A",
+        "#81817C",
+        "#515343",
+        "#AEA8A3",
+        "#D5D2CF"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-65b4727b4854",
+      "source": "commons",
+      "category": "nature",
+      "title": "NSB El 18 2252 with Regiontog between Brøttum and Ring",
+      "author": "Kabelleger / David Gubler",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:NSB_El_18_2252_with_Regiontog_between_Br%C3%B8ttum_and_Ring.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/NSB_El_18_2252_with_Regiontog_between_Br%C3%B8ttum_and_Ring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/NSB_El_18_2252_with_Regiontog_between_Br%C3%B8ttum_and_Ring.jpg/500px-NSB_El_18_2252_with_Regiontog_between_Br%C3%B8ttum_and_Ring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6311,
+      "height": 3896,
+      "bytes": 7490202,
+      "sha256": "65b4727b4854df9f5ab57f69caef9a7a719672decf8f5ec6c93ba0d90293c862",
+      "dhash": "c3ceba66e2c2c3e3",
+      "palette": [
+        "#257DC9",
+        "#6B522E",
+        "#393A2D",
+        "#837C63",
+        "#7CA4C7"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-63d3ecbec634",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Kirchspiel, Börnste, Felder und Bäume -- 2017 -- 3220-6",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Felder_und_B%C3%A4ume_--_2017_--_3220-6.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3220-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3220-6.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Felder_und_B%C3%A4ume_--_2017_--_3220-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5469,
+      "height": 3647,
+      "bytes": 10211000,
+      "sha256": "63d3ecbec634e439d8af6f546643564b429ed755983d63ed97303de1f990e1a5",
+      "dhash": "ffffcfcbe4f6e9f9",
+      "palette": [
+        "#441C01",
+        "#E7C089",
+        "#DAAC74",
+        "#A16521",
+        "#FAD18F"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-63153efdacf0",
+      "source": "commons",
+      "category": "nature",
+      "title": "30 Doradus, Tarantula Nebula",
+      "author": "NASA, ESA, ESO, D. Lennon and E. Sabbi (ESA/STScI), J. Anderson, S. E. de Mink, R. van der Marel, T. Sohn, and N. Walborn (STScI), N. Bastian (Excellence Cluste",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:30_Doradus,_Tarantula_Nebula.jpg"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:30_Doradus,_Tarantula_Nebula.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/30_Doradus%2C_Tarantula_Nebula.jpg/3840px-30_Doradus%2C_Tarantula_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/30_Doradus%2C_Tarantula_Nebula.jpg/500px-30_Doradus%2C_Tarantula_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3072,
+      "bytes": 4835857,
+      "sha256": "63153efdacf09904a313e7af6129475307032f241662865d5f58be8a787376cb",
+      "dhash": "bb32263d19ad8f5b",
+      "palette": [
+        "#3B3535",
+        "#222D3C",
+        "#514D49",
+        "#736B60",
+        "#ADA699"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-629f9e577f99",
+      "source": "commons",
+      "category": "nature",
+      "title": "Brackenheim - Stockheim - Schloss Stocksberg - Ansicht von Süden im Herbst (1)",
+      "author": "Roman Eisele",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Brackenheim_-_Stockheim_-_Schloss_Stocksberg_-_Ansicht_von_S%C3%BCden_im_Herbst_(1).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Brackenheim_-_Stockheim_-_Schloss_Stocksberg_-_Ansicht_von_S%C3%BCden_im_Herbst_%281%29.jpg/3840px-Brackenheim_-_Stockheim_-_Schloss_Stocksberg_-_Ansicht_von_S%C3%BCden_im_Herbst_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Brackenheim_-_Stockheim_-_Schloss_Stocksberg_-_Ansicht_von_S%C3%BCden_im_Herbst_%281%29.jpg/500px-Brackenheim_-_Stockheim_-_Schloss_Stocksberg_-_Ansicht_von_S%C3%BCden_im_Herbst_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2666,
+      "bytes": 4203098,
+      "sha256": "629f9e577f99a06c8318ddc6f49bdcf6e0b0cee8666267490f025d001e765e42",
+      "dhash": "4b123140ac270584",
+      "palette": [
+        "#675120",
+        "#403619",
+        "#7DBBE5",
+        "#AFC5DA",
+        "#858873"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-60ff6cc4e057",
+      "source": "commons",
+      "category": "nature",
+      "title": "Sawpit Gorge, Ord River 2",
+      "author": "Joshua Tagicakibau",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sawpit_Gorge,_Ord_River_2.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Sawpit_Gorge%2C_Ord_River_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sawpit_Gorge%2C_Ord_River_2.jpg/500px-Sawpit_Gorge%2C_Ord_River_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5464,
+      "height": 3640,
+      "bytes": 5872385,
+      "sha256": "60ff6cc4e05712bcc0d05691bf7f082707ec05deca39f44103d4a050f657d48b",
+      "dhash": "6664ca0c12150c08",
+      "palette": [
+        "#856E3A",
+        "#A0A6B4",
+        "#465C66",
+        "#908562",
+        "#C4C5CA"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-5fc343560193",
+      "source": "commons",
+      "category": "nature",
+      "title": "Clay Tsarap Gorge Phuktal Zanskar Oct22 A7C 04415",
+      "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Clay_Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04415.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Clay_Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04415.jpg/3840px-Clay_Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04415.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Clay_Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04415.jpg/500px-Clay_Tsarap_Gorge_Phuktal_Zanskar_Oct22_A7C_04415.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5760,
+      "bytes": 6615365,
+      "sha256": "5fc343560193701306d2ff82c27a834d13cd406793762dedc69053d0aeeb195e",
+      "dhash": "01962c99f9666a77",
+      "palette": [
+        "#3F648A",
+        "#888C91",
+        "#223955",
+        "#B1B0AF",
+        "#DAD5CE"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-5c47a494fbcf",
+      "source": "commons",
+      "category": "nature",
+      "title": "Yunnan China Tiger-Leaping-Gorge-08",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-08.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Yunnan_China_Tiger-Leaping-Gorge-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yunnan_China_Tiger-Leaping-Gorge-08.jpg/500px-Yunnan_China_Tiger-Leaping-Gorge-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2779,
+      "height": 4169,
+      "bytes": 5658198,
+      "sha256": "5c47a494fbcfaf890646899002ccf0ee5a033b7776aef6a0ae6ad36f0f063b29",
+      "dhash": "3371b0b23330f0c0",
+      "palette": [
+        "#69696B",
+        "#BEB8B0",
+        "#4D4342",
+        "#999491",
+        "#D9D8D4"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-5ba372528d78",
+      "source": "commons",
+      "category": "nature",
+      "title": "Weg auf der Ostseite des Galgenfeldsees bei Haßfurt",
+      "author": "Stephan van Helden",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Weg_auf_der_Ostseite_des_Galgenfeldsees_bei_Ha%C3%9Ffurt.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Weg_auf_der_Ostseite_des_Galgenfeldsees_bei_Ha%C3%9Ffurt.jpg/3840px-Weg_auf_der_Ostseite_des_Galgenfeldsees_bei_Ha%C3%9Ffurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Weg_auf_der_Ostseite_des_Galgenfeldsees_bei_Ha%C3%9Ffurt.jpg/500px-Weg_auf_der_Ostseite_des_Galgenfeldsees_bei_Ha%C3%9Ffurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5760,
+      "bytes": 8328526,
+      "sha256": "5ba372528d782f430be811496ea4243376d9eee509e36207262859df7d4aaf77",
+      "dhash": "8f0e4e6fa6868f4f",
+      "palette": [
+        "#81858B",
+        "#3E2712",
+        "#62481E",
+        "#6D5D3E",
+        "#50422A"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-59bd400f3cea",
+      "source": "commons",
+      "category": "nature",
+      "title": "Glade Creek New River Gorge WV railroad bridge LR",
+      "author": "PumpkinSky",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Glade_Creek_New_River_Gorge_WV_railroad_bridge_LR.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Glade_Creek_New_River_Gorge_WV_railroad_bridge_LR.jpg/3840px-Glade_Creek_New_River_Gorge_WV_railroad_bridge_LR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Glade_Creek_New_River_Gorge_WV_railroad_bridge_LR.jpg/500px-Glade_Creek_New_River_Gorge_WV_railroad_bridge_LR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2560,
+      "bytes": 3441163,
+      "sha256": "59bd400f3ceab22f7b8d86df164549246fb503d12fb47842dc364c4532f304d0",
+      "dhash": "67317139b83a4a18",
+      "palette": [
+        "#383633",
+        "#21201E",
+        "#474443",
+        "#52504E",
+        "#63615F"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-5892761eba10",
+      "source": "commons",
+      "category": "nature",
+      "title": "Sulfide disaster in Levikha Village",
+      "author": "Vasily Iakovlev",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sulfide_disaster_in_Levikha_Village.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Sulfide_disaster_in_Levikha_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sulfide_disaster_in_Levikha_Village.jpg/500px-Sulfide_disaster_in_Levikha_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3992,
+      "height": 2992,
+      "bytes": 16342514,
+      "sha256": "5892761eba1080f363e57673591697ec483ff8b7f4c305c72171e50bc2d089fd",
+      "dhash": "83c3c7e3230351d1",
+      "palette": [
+        "#79582F",
+        "#383620",
+        "#A27630",
+        "#CA8E25",
+        "#E6A827"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-58825bfa3024",
+      "source": "commons",
+      "category": "nature",
+      "title": "WLE - 2022 - Parque nacional de Ordesa y Monte Perdido - 01",
+      "author": "Moahim",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:WLE_-_2022_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/WLE_-_2022_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg/3840px-WLE_-_2022_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/WLE_-_2022_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg/500px-WLE_-_2022_-_Parque_nacional_de_Ordesa_y_Monte_Perdido_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3526,
+      "bytes": 4143406,
+      "sha256": "58825bfa30249fdd9d063d14382b144454b1aae1e944c3d400c9f24635800cc3",
+      "dhash": "0787839bd3a60f09",
+      "palette": [
+        "#413B2B",
+        "#1F1E16",
+        "#A0A8BB",
+        "#656258",
+        "#C4CAD6"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-5799830890fa",
+      "source": "commons",
+      "category": "nature",
+      "title": "Baboon @ Steenbras River Gorge 3",
+      "author": "kallerna",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baboon_@_Steenbras_River_Gorge_3.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Baboon_%40_Steenbras_River_Gorge_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Baboon_%40_Steenbras_River_Gorge_3.jpg/500px-Baboon_%40_Steenbras_River_Gorge_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4800,
+      "height": 3200,
+      "bytes": 4643170,
+      "sha256": "5799830890fa3ab50a72ed46febb1f6d4f2ccaf9aa8071786b3a5bb39fa7e252",
+      "dhash": "0bb4a43f3f3f2f27",
+      "palette": [
+        "#5A5545",
+        "#26252B",
+        "#83A4CB",
+        "#79899F",
+        "#BDC7C8"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-56f60fd9b469",
+      "source": "commons",
+      "category": "nature",
+      "title": "2025-09-20 D500-0782 Achim-Lammerts Rechtenbach-Protestantische-Pfarrkirche",
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2025-09-20_D500-0782_Achim-Lammerts_Rechtenbach-Protestantische-Pfarrkirche.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/2025-09-20_D500-0782_Achim-Lammerts_Rechtenbach-Protestantische-Pfarrkirche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2025-09-20_D500-0782_Achim-Lammerts_Rechtenbach-Protestantische-Pfarrkirche.jpg/500px-2025-09-20_D500-0782_Achim-Lammerts_Rechtenbach-Protestantische-Pfarrkirche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5549,
+      "height": 3121,
+      "bytes": 17599980,
+      "sha256": "56f60fd9b46926e78939f7421c4db9a22264771c53ce4eb43c4e0ee57a9afbe9",
+      "dhash": "173d65e7d6f6a103",
+      "palette": [
+        "#75815D",
+        "#3A4431",
+        "#AAC4D4",
+        "#96B0AC",
+        "#CCD6DE"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-564f1d3d553b",
+      "source": "commons",
+      "category": "nature",
+      "title": "Darby Creek-Mixed Fall Forest near the Bison Range 1",
+      "author": "Sixflashphoto",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Darby_Creek-Mixed_Fall_Forest_near_the_Bison_Range_1.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Darby_Creek-Mixed_Fall_Forest_near_the_Bison_Range_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Darby_Creek-Mixed_Fall_Forest_near_the_Bison_Range_1.jpg/500px-Darby_Creek-Mixed_Fall_Forest_near_the_Bison_Range_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4288,
+      "height": 2848,
+      "bytes": 8418294,
+      "sha256": "564f1d3d553b6ce1deec5c4fb72b22fc74d23541d4962bfaaa2f309ccaaabefa",
+      "dhash": "ffff34bc6c664208",
+      "palette": [
+        "#44331C",
+        "#2D2514",
+        "#8F9297",
+        "#AFA6A0",
+        "#666237"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-559fabf31b83",
+      "source": "commons",
+      "category": "nature",
+      "title": "New River Gorge Bridge",
+      "author": "JaGa",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/New_River_Gorge_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/New_River_Gorge_Bridge.jpg/500px-New_River_Gorge_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6000,
+      "height": 2844,
+      "bytes": 8459539,
+      "sha256": "559fabf31b8342eb4cb9625574a750a71c8f29cb0ed868a86d13d72ff3ecf8c5",
+      "dhash": "93f70f86460e0d86",
+      "palette": [
+        "#684B28",
+        "#3C2B14",
+        "#6193C7",
+        "#8FB2DC",
+        "#6D6B62"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-53732e112b65",
+      "source": "commons",
+      "category": "nature",
+      "title": "S-charl, Clemgia zijrivier van de Inn. 12-10-2024. (d.j.b) 03",
+      "author": "Dominicus Johannes Bergsma",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:S-charl,_Clemgia_zijrivier_van_de_Inn._12-10-2024._(d.j.b)_03.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/S-charl%2C_Clemgia_zijrivier_van_de_Inn._12-10-2024._%28d.j.b%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/S-charl%2C_Clemgia_zijrivier_van_de_Inn._12-10-2024._%28d.j.b%29_03.jpg/500px-S-charl%2C_Clemgia_zijrivier_van_de_Inn._12-10-2024._%28d.j.b%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5184,
+      "height": 3456,
+      "bytes": 16238177,
+      "sha256": "53732e112b65aff9abbf81aba916ce75426a3cbb26841e78376fc6cacdcbb915",
+      "dhash": "6040030b6378181b",
+      "palette": [
+        "#79634A",
+        "#3D3224",
+        "#C6C6D2",
+        "#AB9E97",
+        "#DADAE4"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-503690788ed0",
+      "source": "commons",
+      "category": "nature",
+      "title": "Rhone River near La Balme 07",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhone_River_near_La_Balme_07.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Rhone_River_near_La_Balme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Rhone_River_near_La_Balme_07.jpg/500px-Rhone_River_near_La_Balme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3710,
+      "height": 4200,
+      "bytes": 9532942,
+      "sha256": "503690788ed03ef7e0711d81351aaa1a1b7e1f1e141bf064909a9daa893c32db",
+      "dhash": "07231b1922061f0f",
+      "palette": [
+        "#757253",
+        "#908C6C",
+        "#54553E",
+        "#B3C3CD",
+        "#A4AAA3"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-502905cd1201",
+      "source": "commons",
+      "category": "nature",
+      "title": "Sawpit Gorge, Ord River",
+      "author": "Joshua Tagicakibau",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sawpit_Gorge,_Ord_River.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sawpit_Gorge%2C_Ord_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sawpit_Gorge%2C_Ord_River.jpg/500px-Sawpit_Gorge%2C_Ord_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5464,
+      "height": 3640,
+      "bytes": 6474458,
+      "sha256": "502905cd120145237b7e818a0f08271bdef909b48b3f4657a6e14a5ae1fc54f3",
+      "dhash": "99b2471819185830",
+      "palette": [
+        "#927C47",
+        "#786A42",
+        "#999DA8",
+        "#60522E",
+        "#BEBFC4"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-4cb5f80c02f7",
+      "source": "commons",
+      "category": "nature",
+      "title": "Marshfield Pond October 2021 003",
+      "author": "King of Hearts",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marshfield_Pond_October_2021_003.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Marshfield_Pond_October_2021_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Marshfield_Pond_October_2021_003.jpg/500px-Marshfield_Pond_October_2021_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5600,
+      "height": 4000,
+      "bytes": 9281592,
+      "sha256": "4cb5f80c02f7ead142f08345296c7f9d3f994d72391f3efdd2c8987c77ad1a00",
+      "dhash": "000001272e278224",
+      "palette": [
+        "#8B7A64",
+        "#A99482",
+        "#675D4B",
+        "#EFF0F4",
+        "#D2C8C5"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-304fa4bfe5c5",
+      "source": "commons",
+      "category": "nature",
+      "title": "Iceberg in North Star Bay, Greenland",
+      "author": "Jeremy Harbeck",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Iceberg_in_North_Star_Bay,_Greenland.jpg"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Iceberg_in_North_Star_Bay,_Greenland.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Iceberg_in_North_Star_Bay%2C_Greenland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Iceberg_in_North_Star_Bay%2C_Greenland.jpg/500px-Iceberg_in_North_Star_Bay%2C_Greenland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3747,
+      "height": 3178,
+      "bytes": 6248844,
+      "sha256": "304fa4bfe5c558f66bce4d6f0d445662bf4ea5fe97421221ab0809738883c14a",
+      "dhash": "73f1f9f9f3f9917b",
+      "palette": [
+        "#21274A",
+        "#2E3259",
+        "#131835",
+        "#3F406A",
+        "#61608E"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-2cab18f4505f",
+      "source": "commons",
+      "category": "nature",
+      "title": "Chegem gorge IMG 6002",
+      "author": "AlixSaz",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chegem_gorge_IMG_6002.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Chegem_gorge_IMG_6002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Chegem_gorge_IMG_6002.jpg/500px-Chegem_gorge_IMG_6002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5490,
+      "height": 3674,
+      "bytes": 18955796,
+      "sha256": "2cab18f4505f688141ec18bbf1e136bd0ee95499f0b4561b5b254cfb0d5fa690",
+      "dhash": "305432b3930d4c07",
+      "palette": [
+        "#5A5348",
+        "#373229",
+        "#796F61",
+        "#8E8676",
+        "#A4AC8A"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-2b55b11c05d6",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Kirchspiel, Börnste, Feld -- 2017 -- 3171",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Feld_--_2017_--_3171.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5472,
+      "height": 3648,
+      "bytes": 6835105,
+      "sha256": "2b55b11c05d69c755d4a07c212e2b576d907f99d28595f40cb03032c52db1b0e",
+      "dhash": "efef6f6f4c1c1c94",
+      "palette": [
+        "#F3BF86",
+        "#3C2A19",
+        "#F7CD9A",
+        "#F4C690",
+        "#C58E5D"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-29f5504fbbd8",
+      "source": "commons",
+      "category": "nature",
+      "title": "Taroko-Gorge Hualien Taiwan Swallow-Grotto-04",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-04.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-04.jpg/500px-Taroko-Gorge_Hualien_Taiwan_Swallow-Grotto-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3735,
+      "height": 5602,
+      "bytes": 17431419,
+      "sha256": "29f5504fbbd8db91bd2580902fcee93ab39ab1a9607126eb9302351098c98323",
+      "dhash": "0d41e3a40f171958",
+      "palette": [
+        "#465147",
+        "#272C28",
+        "#757C75",
+        "#98A0A6",
+        "#B6BCC3"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-228661889912",
+      "source": "commons",
+      "category": "nature",
+      "title": "Mauritius Black-River-Gorges-National-Park-01",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mauritius_Black-River-Gorges-National-Park-01.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mauritius_Black-River-Gorges-National-Park-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mauritius_Black-River-Gorges-National-Park-01.jpg/500px-Mauritius_Black-River-Gorges-National-Park-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4870,
+      "height": 3247,
+      "bytes": 14818490,
+      "sha256": "228661889912c3e85f7cf33291ca9356157168c404c49d3657a4dbab55be6004",
+      "dhash": "bf6a7c376226312d",
+      "palette": [
+        "#79846E",
+        "#686D49",
+        "#3D4332",
+        "#B3C1C6",
+        "#546252"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-215694518caa",
+      "source": "commons",
+      "category": "nature",
+      "title": "In the photo there is one Perseid, Milky Way and Andromega galaxy and light pollution on the horizon - Luhasoo bog in Estonia",
+      "author": "Martin Mark",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:In_the_photo_there_is_one_Perseid,_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg/3840px-In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg/500px-In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2563,
+      "bytes": 3615579,
+      "sha256": "215694518caaf3c486e2b14638318512994e54a37d379b101961e861bfe67be3",
+      "dhash": "4f59c9d1d3e7c6f0",
+      "palette": [
+        "#24251F",
+        "#1C1A16",
+        "#0A0505",
+        "#2E2E20",
+        "#534228"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-1f6daf7b9693",
+      "source": "commons",
+      "category": "nature",
+      "title": "Dülmen, Börnste, Middlers Heide -- 2021 -- 6907-9",
+      "author": "Dietmar Rabich",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Middlers_Heide_--_2021_--_6907-9.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/D%C3%BClmen%2C_B%C3%B6rnste%2C_Middlers_Heide_--_2021_--_6907-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/D%C3%BClmen%2C_B%C3%B6rnste%2C_Middlers_Heide_--_2021_--_6907-9.jpg/500px-D%C3%BClmen%2C_B%C3%B6rnste%2C_Middlers_Heide_--_2021_--_6907-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6691,
+      "height": 4461,
+      "bytes": 21533025,
+      "sha256": "1f6daf7b96932b72d39c1d5608af25e6b0f2dcb38ea416b94250be4355eed8b1",
+      "dhash": "4c4d4d4c9c1c962a",
+      "palette": [
+        "#774A28",
+        "#3B2C19",
+        "#906D40",
+        "#A88751",
+        "#C5AA6D"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-1ee8d4ef5e0f",
+      "source": "commons",
+      "category": "nature",
+      "title": "Cosmic ‘Winter’ Wonderland",
+      "author": "NASA",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Cosmic_%E2%80%98Winter%E2%80%99_Wonderland.jpg"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cosmic_%E2%80%98Winter%E2%80%99_Wonderland.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_%E2%80%98Winter%E2%80%99_Wonderland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cosmic_%E2%80%98Winter%E2%80%99_Wonderland.jpg/500px-Cosmic_%E2%80%98Winter%E2%80%99_Wonderland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3600,
+      "height": 2850,
+      "bytes": 8887277,
+      "sha256": "1ee8d4ef5e0fd65769633cea609741429231c5cc1a5d5fa618de8448bb8f0811",
+      "dhash": "290f17391b1e1a4e",
+      "palette": [
+        "#382530",
+        "#1B141A",
+        "#564656",
+        "#7C7283",
+        "#A2ADC8"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-1c8977862967",
+      "source": "commons",
+      "category": "nature",
+      "title": "Yunnan China Tiger-Leaping-Gorge-12",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-12.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Yunnan_China_Tiger-Leaping-Gorge-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Yunnan_China_Tiger-Leaping-Gorge-12.jpg/500px-Yunnan_China_Tiger-Leaping-Gorge-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2467,
+      "height": 3193,
+      "bytes": 5536680,
+      "sha256": "1c89778629677cbcd49e1d6aaa98f5b4e0ca25c14b5ebb676cc68d26e1f639b8",
+      "dhash": "e0d0423e76f61919",
+      "palette": [
+        "#6E6863",
+        "#4E453C",
+        "#748090",
+        "#838D9B",
+        "#B5B4B6"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-1a35b03f296d",
+      "source": "commons",
+      "category": "nature",
+      "title": "Rhone River near La Balme 08",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhone_River_near_La_Balme_08.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Rhone_River_near_La_Balme_08.jpg/3840px-Rhone_River_near_La_Balme_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Rhone_River_near_La_Balme_08.jpg/500px-Rhone_River_near_La_Balme_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3840,
+      "bytes": 3991061,
+      "sha256": "1a35b03f296d7241073b36f5b4d4feb6cb53d642da8fb4354279b982f5583ab1",
+      "dhash": "07393703c11d1907",
+      "palette": [
+        "#46765C",
+        "#3E5334",
+        "#66896A",
+        "#A2A686",
+        "#CACCC8"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-19dde983c0c5",
+      "source": "commons",
+      "category": "nature",
+      "title": "Soca river near Kamno (8)",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Soca_river_near_Kamno_(8).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Soca_river_near_Kamno_%288%29.jpg/3840px-Soca_river_near_Kamno_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Soca_river_near_Kamno_%288%29.jpg/500px-Soca_river_near_Kamno_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 3126,
+      "bytes": 4888045,
+      "sha256": "19dde983c0c5ab3e7add94f96bc08720aa7e1862cd14fe63e640faa85b91d1d9",
+      "dhash": "9fd3f39236323233",
+      "palette": [
+        "#C0D0E3",
+        "#444A2E",
+        "#7A7960",
+        "#5F6C4E",
+        "#9BA49F"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-101b4ddcfa8f",
+      "source": "commons",
+      "category": "nature",
+      "title": "Ruine Aggstein 20211024",
+      "author": "Uoaei1",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ruine_Aggstein_20211024.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Ruine_Aggstein_20211024.jpg/3840px-Ruine_Aggstein_20211024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Ruine_Aggstein_20211024.jpg/500px-Ruine_Aggstein_20211024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 2760,
+      "bytes": 3264140,
+      "sha256": "101b4ddcfa8fde6410d6183dfdef6be780bad59ef41b339c99161617eccf69f7",
+      "dhash": "f0ae2459586c8ae7",
+      "palette": [
+        "#736E66",
+        "#D3DDE4",
+        "#161B15",
+        "#353227",
+        "#524739"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-0561f047dd76",
+      "source": "commons",
+      "category": "nature",
+      "title": "Kandalaksha Bay",
+      "author": "Dmitry A. Mottl",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kandalaksha_Bay.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Kandalaksha_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kandalaksha_Bay.jpg/500px-Kandalaksha_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 5251,
+      "height": 3501,
+      "bytes": 2872893,
+      "sha256": "0561f047dd7688410186eb41af85cd47ec9330e6367e98f993c2c9ce132af895",
+      "dhash": "0f030d0331b9a7c5",
+      "palette": [
+        "#CEB0A5",
+        "#433719",
+        "#E7B9A5",
+        "#FBC4A8",
+        "#947C67"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-0466133ef444",
+      "source": "commons",
+      "category": "nature",
+      "title": "2014 Park w Kłodzku",
+      "author": "Jacek Halicki",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2014_Park_w_K%C5%82odzku.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/2014_Park_w_K%C5%82odzku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2014_Park_w_K%C5%82odzku.jpg/500px-2014_Park_w_K%C5%82odzku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 4001,
+      "height": 2619,
+      "bytes": 11611949,
+      "sha256": "0466133ef4448dc80c6449f5bb699a293782589a033dd8ba9050012925b3f073",
+      "dhash": "dada1e1b1b1d8720",
+      "palette": [
+        "#605F4C",
+        "#92917A",
+        "#27251C",
+        "#474231",
+        "#37372C"
+      ],
+      "tone": "dark",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-039c31f1d50e",
+      "source": "commons",
+      "category": "nature",
+      "title": "Yunnan China Tiger-Leaping-Gorge-02",
+      "author": "CEphoto, Uwe Aranas",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yunnan_China_Tiger-Leaping-Gorge-02.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Yunnan_China_Tiger-Leaping-Gorge-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Yunnan_China_Tiger-Leaping-Gorge-02.jpg/500px-Yunnan_China_Tiger-Leaping-Gorge-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 2425,
+      "height": 3383,
+      "bytes": 6412795,
+      "sha256": "039c31f1d50e0d5c18b00c555f08b4ccacfc712b66b67d8bdb62c759c9f5d349",
+      "dhash": "fbb64ddcd95e0e21",
+      "palette": [
+        "#67594C",
+        "#352D28",
+        "#86ABCE",
+        "#8C9499",
+        "#AFB7C1"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-02dd560d9db2",
+      "source": "commons",
+      "category": "nature",
+      "title": "Spiti Gorge Upstream Kinnaur Jun18 D72 6777",
+      "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Spiti_Gorge_Upstream_Kinnaur_Jun18_D72_6777.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Spiti_Gorge_Upstream_Kinnaur_Jun18_D72_6777.jpg/3840px-Spiti_Gorge_Upstream_Kinnaur_Jun18_D72_6777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Spiti_Gorge_Upstream_Kinnaur_Jun18_D72_6777.jpg/500px-Spiti_Gorge_Upstream_Kinnaur_Jun18_D72_6777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 3840,
+      "height": 5760,
+      "bytes": 4854368,
+      "sha256": "02dd560d9db298c8838c1c7ba71721ec63ab2c87e769960bb4ceb3cdcaf7077c",
+      "dhash": "fe5ecac499c2c008",
+      "palette": [
+        "#736C6A",
+        "#8E8B8C",
+        "#564C46",
+        "#E7EAF1",
+        "#B7B6B9"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    },
+    {
+      "id": "commons-02929a535679",
+      "source": "commons",
+      "category": "nature",
+      "title": "Prisojnik from Vrsic Pass (1)",
+      "author": "Krzysztof Golik",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Prisojnik_from_Vrsic_Pass_(1).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Prisojnik_from_Vrsic_Pass_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Prisojnik_from_Vrsic_Pass_%281%29.jpg/500px-Prisojnik_from_Vrsic_Pass_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "width": 6863,
+      "height": 2777,
+      "bytes": 13001720,
+      "sha256": "02929a535679c94adf700cdd8ccd41be73392b0246344dc63d4ef85f2339711d",
+      "dhash": "3073e3e1c0246b39",
+      "palette": [
+        "#4C4D3B",
+        "#89A4BE",
+        "#67767B",
+        "#CBD3DC",
+        "#DDE2E7"
+      ],
+      "tone": "light",
+      "addedAt": "2026-12-28T10:57:43Z",
+      "checkedAt": "2026-12-28T10:57:43Z",
+      "failedChecks": 0
+    }
+  ]
 }
