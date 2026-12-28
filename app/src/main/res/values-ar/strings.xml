@@ -253,6 +253,8 @@
     <string name="widget_date_banner_description">التاريخ كاملًا في سطر بالصيغة التي تختارها.</string>
     <string name="widget_year_name">السنة بالنقاط</string>
     <string name="widget_year_description">كل يوم نقطة، وكم بقي على السنة الجديدة.</string>
+    <string name="widget_blur_test_name">اختبار الضبابية</string>
+    <string name="widget_blur_test_description">يوضح هل تضبّب One UI الخلفية خلف الودجت. اضغط للطريقة التالية.</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

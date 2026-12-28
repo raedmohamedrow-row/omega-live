@@ -1,4 +1,5 @@
 """Drives the app on an emulator and saves a screenshot of each part."""
+import os
 import re
 import subprocess
 import sys
@@ -73,6 +74,33 @@ def tab(name):
     tap(name)
     time.sleep(1.5)
 
+
+
+if os.environ.get("ONLY") == "blur":
+    open_app()
+    tab("Widgets")
+    shot("30-blur-list")
+    tap("Add to home screen")
+    time.sleep(2)
+    tap("Add to home screen", "Add automatically", "Add to Home screen", index=0)
+    time.sleep(2)
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    for page in range(2):
+        if any("1/5" in (n.get("text") or "") for n in nodes()):
+            break
+        shell(f"input swipe {W * 9 // 10} {H // 2} {W // 10} {H // 2} 250")
+        time.sleep(2)
+    for way in range(1, 6):
+        shot(f"31-blur-{way}")
+        label = next((n for n in nodes() if f"{way}/5" in (n.get("text") or "")), None)
+        print("way", way, label is not None and label.get("text"), flush=True)
+        if label is not None:
+            x0, y0, x1, y1 = map(int, re.findall(r"\d+", label.get("bounds")))
+            shell(f"input tap {(x0 + x1) // 2} {y0 - 120}")
+    (OUT / "crash.txt").write_text(shell("logcat -d -b crash"))
+    (OUT / "log.txt").write_text(shell("dumpsys appwidget | grep -A12 BlurTest | head -40"))
+    sys.exit()
 
 open_app()
 tap("Refresh")

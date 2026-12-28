@@ -2,6 +2,7 @@ package com.omega.live.ui
 
 import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
@@ -61,6 +62,7 @@ import com.omega.live.wallpaper.NextWallpaperTile
 import com.omega.live.widget.ArtData
 import com.omega.live.widget.ArtDesign
 import com.omega.live.widget.Backdrop
+import com.omega.live.widget.BlurTestReceiver
 import com.omega.live.widget.WidgetStyle
 import com.omega.live.widget.WidgetArt
 import com.omega.live.widget.WidgetKind
@@ -94,6 +96,12 @@ fun WidgetsScreen(graph: Graph, padding: PaddingValues, onEdit: (WidgetKind) -> 
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item { Text(stringResource(R.string.section_widgets), style = textStyle(LocalTheme.current.typography.display)) }
+        item {
+            Section(stringResource(R.string.widget_blur_test_name)) {
+                Muted(stringResource(R.string.widget_blur_test_description))
+                TextButton(onClick = { pin(context, BlurTestReceiver::class.java) }) { Text(stringResource(R.string.add_to_home)) }
+            }
+        }
         item { Choices(Group.entries.map { it to it.title }, group) { group = it } }
         items(WidgetKind.entries.filter { it in group.kinds }, key = { it.name }) { kind ->
             Column(
@@ -162,9 +170,11 @@ fun PicturePreview(kind: WidgetKind, style: WidgetStyle, theme: ThemeConfig, loo
     }
 }
 
-fun pin(context: Context, kind: WidgetKind): Boolean {
+fun pin(context: Context, kind: WidgetKind) = pin(context, kind.receiver)
+
+private fun pin(context: Context, receiver: Class<out AppWidgetProvider>): Boolean {
     val manager = AppWidgetManager.getInstance(context) ?: return false
-    return manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(ComponentName(context, kind.receiver), null, null)
+    return manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(ComponentName(context, receiver), null, null)
 }
 
 @RequiresApi(33)

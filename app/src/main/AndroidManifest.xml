@@ -368,6 +368,18 @@
                 android:resource="@xml/widget_next_match" />
         </receiver>
 
+        <receiver
+            android:name=".widget.BlurTestReceiver"
+            android:exported="true"
+            android:label="@string/widget_blur_test_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_blur_test" />
+        </receiver>
+
         <receiver android:name=".widget.ClockTick" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.TIME_SET" />

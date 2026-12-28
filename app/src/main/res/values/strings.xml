@@ -253,6 +253,8 @@
     <string name="widget_date_banner_description">The full date in one line, in the format you choose.</string>
     <string name="widget_year_name">Year in dots</string>
     <string name="widget_year_description">Every day is a dot, and how long until the new year.</string>
+    <string name="widget_blur_test_name">Blur test</string>
+    <string name="widget_blur_test_description">Shows whether One UI blurs the wallpaper behind this widget. Tap for the next way.</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>
