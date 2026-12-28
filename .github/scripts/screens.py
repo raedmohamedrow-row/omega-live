@@ -81,6 +81,12 @@ if os.environ.get("ONLY") == "update":
         return re.search(r"versionCode=(\d+)", shell(f"dumpsys package {APP}")).group(1)
 
     print("before", installed())
+    # A fresh emulator needs a while to come online.
+    for _ in range(60):
+        if "yes" in shell("toybox nc -z -w 2 10.0.2.2 8099 && echo yes"):
+            break
+        time.sleep(3)
+    time.sleep(10)
     open_app()
     shot("40-update-offer", 12)
     tap("Allow installing", "Update")
