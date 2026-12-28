@@ -36,6 +36,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +60,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import kotlinx.coroutines.delay
 import coil.request.ImageRequest
 import com.omega.live.Graph
 import com.omega.live.R
@@ -166,10 +169,23 @@ private fun Tile(modifier: Modifier, content: @Composable androidx.compose.found
 
 @Composable
 private fun Photo(source: Any, title: String?, modifier: Modifier = Modifier.fillMaxSize()) {
+    // A phone that has just come online fails at first, so a picture is tried again a few times.
+    var attempt by remember(source) { mutableIntStateOf(0) }
+    var failed by remember(source) { mutableStateOf(false) }
+    LaunchedEffect(source, failed) {
+        if (!failed || attempt >= 5) return@LaunchedEffect
+        delay(2_000L shl attempt)
+        attempt++
+        failed = false
+    }
     AsyncImage(
         // Wikimedia asks every app to say who it is.
-        model = ImageRequest.Builder(LocalContext.current).data(source).addHeader("User-Agent", FeedRepository.USER_AGENT).crossfade(true)
-            .listener(onError = { _, result -> Log.w("OmegaWalls", "No picture: ${result.throwable}") }).build(),
+        model = ImageRequest.Builder(LocalContext.current).data(source).setParameter("attempt", attempt, memoryCacheKey = null)
+            .addHeader("User-Agent", FeedRepository.USER_AGENT).crossfade(true)
+            .listener(onError = { _, result ->
+                Log.w("OmegaWalls", "No picture: ${result.throwable}")
+                failed = true
+            }).build(),
         contentDescription = title, contentScale = ContentScale.Crop, modifier = modifier,
     )
 }
