@@ -50,12 +50,14 @@ import com.omega.live.wallpaper.Frame
 import com.omega.live.wallpaper.drawnScene
 import com.omega.live.widget.ArtData
 import com.omega.live.widget.ArtDesign
+import com.omega.live.widget.Backdrop
+import com.omega.live.widget.WidgetStyle
 import com.omega.live.widget.Glass
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
-private val SWATCHES = listOf(
+val SWATCHES = listOf(
     0xFFFFFFFF, 0xFFDADADA, 0xFFF3DDA8, 0xFFE0CFA9, 0xFFD2AEA2, 0xFFE3A567, 0xFFD2AE35, 0xFFF5B800,
     0xFFFF6E5A, 0xFFFF9A42, 0xFFFAD013, 0xFFB9DC30, 0xFF4EDF57, 0xFF1FDBA3, 0xFF26E0E0, 0xFF66DDFF,
     0xFF5FA6FF, 0xFFA6AEFF, 0xFF9678FF, 0xFFD095FF, 0xFFEE88F5, 0xFFFF7CBF, 0xFFFF8BA3,
@@ -78,12 +80,12 @@ fun ThemesScreen(graph: Graph, jobs: Jobs, padding: PaddingValues) {
         item { Text(stringResource(R.string.section_themes), style = textStyle(theme.typography.display)) }
         item {
             val data = remember { ArtData.read(context) }
-            Showcase { ArtPreview(ArtDesign.PRAYER, look.applyTo(theme), data) }
+            WallpaperBox { ArtPreview(ArtDesign.PRAYER, look.applyTo(theme), data, WidgetStyle(), remember(look, theme) { Backdrop.of(context, WidgetStyle(), look) }) }
         }
         item {
             Section(stringResource(R.string.widget_glass)) {
                 Choices(
-                    listOf(Glass.THEME to R.string.glass_theme, Glass.FROST to R.string.glass_frost, Glass.SMOKE to R.string.glass_smoke, Glass.CLEAR to R.string.glass_clear),
+                    listOf(Glass.BLUR to R.string.glass_blur, Glass.THEME to R.string.glass_theme, Glass.FROST to R.string.glass_frost, Glass.SMOKE to R.string.glass_smoke, Glass.CLEAR to R.string.glass_clear),
                     look.glass,
                 ) { graph.look.save(look.copy(glass = it)) }
                 Text(stringResource(R.string.widget_color), style = textStyle(theme.typography.body))
@@ -118,7 +120,7 @@ private fun select(graph: Graph, theme: ThemeConfig) {
 }
 
 @Composable
-private fun Swatch(color: Int?, selected: Boolean, onClick: () -> Unit) {
+fun Swatch(color: Int?, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val fill = if (color == null) Brush.sweepGradient(listOf(Color(0xFFFF5F5F), Color(0xFFFFD84A), Color(0xFF4EDF57), Color(0xFF4AA8FF), Color(0xFFC46BFF), Color(0xFFFF5F5F)))
     else Brush.linearGradient(listOf(Color(color), Color(color)))

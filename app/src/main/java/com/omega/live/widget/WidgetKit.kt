@@ -1,7 +1,9 @@
 package com.omega.live.widget
 
+import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.graphics.Bitmap
 import android.content.res.Configuration
 import android.os.Build
 import android.util.TypedValue
@@ -9,11 +11,13 @@ import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
@@ -29,6 +33,7 @@ import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -54,15 +59,20 @@ enum class WidgetKind(
     /** The picture for the list in the app, for the other widgets. */
     @param:DrawableRes val picture: Int = 0,
 ) {
-    NEWS(NewsWidgetReceiver::class.java, R.string.widget_news_name, R.string.widget_news_description, ::NewsWidget, picture = R.drawable.preview_widget_news),
-    NEXT_MATCH(NextMatchWidgetReceiver::class.java, R.string.widget_next_match_name, R.string.widget_next_match_description, ::NextMatchWidget, picture = R.drawable.preview_widget_next_match),
-    MATCHES(MatchesWidgetReceiver::class.java, R.string.widget_matches_name, R.string.widget_matches_description, ::MatchesWidget, picture = R.drawable.preview_widget_matches),
-    YOUTUBE(YouTubeWidgetReceiver::class.java, R.string.widget_youtube_name, R.string.widget_youtube_description, ::YouTubeWidget, picture = R.drawable.preview_widget_youtube),
-    SOCIAL(SocialWidgetReceiver::class.java, R.string.widget_social_name, R.string.widget_social_description, ::SocialWidget, picture = R.drawable.preview_widget_social),
+    NEWS(NewsWidgetReceiver::class.java, R.string.widget_news_name, R.string.widget_news_description, ::NewsWidget, picture = R.drawable.glass_widget_news),
+    NEXT_MATCH(NextMatchWidgetReceiver::class.java, R.string.widget_next_match_name, R.string.widget_next_match_description, ::NextMatchWidget, picture = R.drawable.glass_widget_next_match),
+    MATCHES(MatchesWidgetReceiver::class.java, R.string.widget_matches_name, R.string.widget_matches_description, ::MatchesWidget, picture = R.drawable.glass_widget_matches),
+    YOUTUBE(YouTubeWidgetReceiver::class.java, R.string.widget_youtube_name, R.string.widget_youtube_description, ::YouTubeWidget, picture = R.drawable.glass_widget_youtube),
+    SOCIAL(SocialWidgetReceiver::class.java, R.string.widget_social_name, R.string.widget_social_description, ::SocialWidget, picture = R.drawable.glass_widget_social),
     GREETING(GreetingWidgetReceiver::class.java, R.string.widget_greeting_name, R.string.widget_greeting_description, ::ArtWidget, ArtDesign.GREETING),
     WATER(WaterWidgetReceiver::class.java, R.string.widget_water_name, R.string.widget_water_description, ::ArtWidget, ArtDesign.WATER),
     STEPS(StepsWidgetReceiver::class.java, R.string.widget_steps_name, R.string.widget_steps_description, ::ArtWidget, ArtDesign.STEPS),
     BEADS(BeadsWidgetReceiver::class.java, R.string.widget_beads_name, R.string.widget_beads_description, ::ArtWidget, ArtDesign.BEADS),
+    PRAYER_RING(PrayerRingWidgetReceiver::class.java, R.string.widget_prayer_ring_name, R.string.widget_prayer_ring_description, ::ArtWidget, ArtDesign.PRAYER_RING),
+    MONTH_ART(MonthArtWidgetReceiver::class.java, R.string.widget_month_art_name, R.string.widget_month_art_description, ::ArtWidget, ArtDesign.MONTH_ART),
+    DATE_SQUARE(DateSquareWidgetReceiver::class.java, R.string.widget_date_square_name, R.string.widget_date_square_description, ::ArtWidget, ArtDesign.DATE_SQUARE),
+    DATE_BANNER(DateBannerWidgetReceiver::class.java, R.string.widget_date_banner_name, R.string.widget_date_banner_description, ::ArtWidget, ArtDesign.DATE_BANNER),
+    YEAR(YearWidgetReceiver::class.java, R.string.widget_year_name, R.string.widget_year_description, ::ArtWidget, ArtDesign.YEAR),
     PRAYER(PrayerWidgetReceiver::class.java, R.string.widget_prayer_name, R.string.widget_prayer_description, ::ArtWidget, ArtDesign.PRAYER),
     PRAYER_BAR(PrayerBarWidgetReceiver::class.java, R.string.widget_prayer_bar_name, R.string.widget_prayer_bar_description, ::ArtWidget, ArtDesign.PRAYER_BAR),
     VERSE(VerseWidgetReceiver::class.java, R.string.widget_verse_name, R.string.widget_verse_description, ::ArtWidget, ArtDesign.VERSE),
@@ -75,19 +85,31 @@ enum class WidgetKind(
     CLOCK_TALL(ClockTallWidgetReceiver::class.java, R.string.widget_clock_tall_name, R.string.widget_clock_tall_description, ::ArtWidget, ArtDesign.CLOCK_TALL),
     CLOCK_DECO(ClockDecoWidgetReceiver::class.java, R.string.widget_clock_deco_name, R.string.widget_clock_deco_description, ::ArtWidget, ArtDesign.CLOCK_DECO),
     CALENDAR(CalendarWidgetReceiver::class.java, R.string.widget_calendar_name, R.string.widget_calendar_description, ::ArtWidget, ArtDesign.CALENDAR),
-    APPS(AppsWidgetReceiver::class.java, R.string.widget_apps_name, R.string.widget_apps_description, ::AppsWidget, picture = R.drawable.preview_widget_apps),
-    SEARCH(SearchWidgetReceiver::class.java, R.string.widget_search_name, R.string.widget_search_description, ::SearchWidget, picture = R.drawable.preview_widget_search),
+    APPS(AppsWidgetReceiver::class.java, R.string.widget_apps_name, R.string.widget_apps_description, ::AppsWidget, picture = R.drawable.glass_widget_apps),
+    SEARCH(SearchWidgetReceiver::class.java, R.string.widget_search_name, R.string.widget_search_description, ::SearchWidget, picture = R.drawable.glass_widget_search),
     SYSTEM(SystemWidgetReceiver::class.java, R.string.widget_system_name, R.string.widget_system_description, ::ArtWidget, ArtDesign.SYSTEM),
     BATTERY_BAR(BatteryBarWidgetReceiver::class.java, R.string.widget_battery_bar_name, R.string.widget_battery_bar_description, ::ArtWidget, ArtDesign.BATTERY_BAR),
     WORDS(WordsWidgetReceiver::class.java, R.string.widget_words_name, R.string.widget_words_description, ::ArtWidget, ArtDesign.WORDS),
-    TODAY(TodayWidgetReceiver::class.java, R.string.widget_name, R.string.widget_description, ::TodayWidget, picture = R.drawable.preview_today_widget),
-    CLOCK(BigClockWidgetReceiver::class.java, R.string.widget_clock_name, R.string.widget_clock_description, ::BigClockWidget, picture = R.drawable.preview_big_clock_widget),
-    MONTH(MonthWidgetReceiver::class.java, R.string.widget_month_name, R.string.widget_month_description, ::MonthWidget, picture = R.drawable.preview_month_widget),
-    HIJRI(HijriWidgetReceiver::class.java, R.string.widget_hijri_name, R.string.widget_hijri_description, ::HijriWidget, picture = R.drawable.preview_hijri_widget),
-    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget, picture = R.drawable.preview_photo_widget),
-    BATTERY(BatteryWidgetReceiver::class.java, R.string.widget_battery_name, R.string.widget_battery_description, ::BatteryWidget, picture = R.drawable.preview_battery_widget),
-    COUNTDOWN(CountdownWidgetReceiver::class.java, R.string.widget_countdown_name, R.string.widget_countdown_description, ::CountdownWidget, picture = R.drawable.preview_countdown_widget),
+    TODAY(TodayWidgetReceiver::class.java, R.string.widget_name, R.string.widget_description, ::TodayWidget, picture = R.drawable.glass_today_widget),
+    CLOCK(BigClockWidgetReceiver::class.java, R.string.widget_clock_name, R.string.widget_clock_description, ::BigClockWidget, picture = R.drawable.glass_big_clock_widget),
+    MONTH(MonthWidgetReceiver::class.java, R.string.widget_month_name, R.string.widget_month_description, ::MonthWidget, picture = R.drawable.glass_month_widget),
+    HIJRI(HijriWidgetReceiver::class.java, R.string.widget_hijri_name, R.string.widget_hijri_description, ::HijriWidget, picture = R.drawable.glass_hijri_widget),
+    PHOTO(PhotoWidgetReceiver::class.java, R.string.widget_photo_name, R.string.widget_photo_description, ::PhotoWidget, picture = R.drawable.glass_photo_widget),
+    BATTERY(BatteryWidgetReceiver::class.java, R.string.widget_battery_name, R.string.widget_battery_description, ::BatteryWidget, picture = R.drawable.glass_battery_widget),
+    COUNTDOWN(CountdownWidgetReceiver::class.java, R.string.widget_countdown_name, R.string.widget_countdown_description, ::CountdownWidget, picture = R.drawable.glass_countdown_widget),
+    ;
+
+    companion object {
+        /** The kind of a widget on the home screen. */
+        fun of(context: Context, id: Int): WidgetKind? {
+            val name = AppWidgetManager.getInstance(context)?.getAppWidgetInfo(id)?.provider?.className
+            return entries.firstOrNull { it.receiver.name == name }
+        }
+    }
 }
+
+/** The picture behind the card of the widget that is being drawn. */
+val LocalBackdrop = staticCompositionLocalOf<Bitmap?> { null }
 
 /** Starts the periodic update with the first widget, and stops it with the last. */
 abstract class OmegaWidgetReceiver : GlanceAppWidgetReceiver() {
@@ -152,6 +174,11 @@ class DayWidgetReceiver : ArtWidgetReceiver()
 class DatePairWidgetReceiver : ArtWidgetReceiver()
 class DateWideWidgetReceiver : ArtWidgetReceiver()
 class DayWideWidgetReceiver : ArtWidgetReceiver()
+class PrayerRingWidgetReceiver : ArtWidgetReceiver()
+class MonthArtWidgetReceiver : ArtWidgetReceiver()
+class DateSquareWidgetReceiver : ArtWidgetReceiver()
+class DateBannerWidgetReceiver : ArtWidgetReceiver()
+class YearWidgetReceiver : ArtWidgetReceiver()
 class CalendarWidgetReceiver : ArtWidgetReceiver()
 class SystemWidgetReceiver : ArtWidgetReceiver()
 class BatteryBarWidgetReceiver : ArtWidgetReceiver()
@@ -243,6 +270,15 @@ fun WidgetFrame(
 ) {
     // A border is an outer box in the outline color, because Glance has no border of its own.
     val border = if (theme.card.style == ThemeConfig.CardStyle.OUTLINED) theme.card.borderWidth else 0f
+    val backdrop = LocalBackdrop.current
+    if (backdrop != null) {
+        Column(
+            GlanceModifier.fillMaxSize().cornerRadius(theme.shape.widget.dp).background(ImageProvider(backdrop), ContentScale.Crop)
+                .clickable(onClick).padding(padding.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalAlignment = horizontal,
+        ) { content() }
+        return
+    }
     val alpha = theme.widget.backgroundAlpha * if (theme.card.style == ThemeConfig.CardStyle.GLASS) 0.7f else 1f
     Box(
         GlanceModifier.fillMaxSize()

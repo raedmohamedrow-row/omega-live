@@ -50,17 +50,19 @@ object ClockFaces {
             .associateWith { manager.getAppWidgetIds(ComponentName(context, it.receiver)) }.filterValues { it.isNotEmpty() }
         if (placed.isEmpty()) return
 
-        val theme = context.graph.look.state.value.applyTo(context.graph.themes.active.value)
+        val look = context.graph.look.state.value
+        val base = look.applyTo(context.graph.themes.active.value)
         val art = WidgetArt(context)
         val data = ArtData.read(context)
         val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         for ((kind, ids) in placed) for (id in ids) {
+            val style = context.graph.styles.of(kind)
             val options = manager.getAppWidgetOptions(id)
             val w = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 }?.toFloat() ?: 300f
             val h = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 }?.toFloat() ?: 140f
             val scale = min(context.resources.displayMetrics.density, 1000f / maxOf(w, h))
             val bitmap = Bitmap.createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
-            art.draw(Canvas(bitmap).apply { scale(scale, scale) }, kind.art ?: continue, w, h, theme, isNight(context), data)
+            art.draw(Canvas(bitmap).apply { scale(scale, scale) }, kind.art ?: continue, w, h, style.applyTo(base), isNight(context), data, style, Backdrop.of(context, style, look))
             val views = RemoteViews(context.packageName, R.layout.widget_picture)
             views.setImageViewBitmap(android.R.id.background, bitmap)
             views.setOnClickPendingIntent(android.R.id.background, open)

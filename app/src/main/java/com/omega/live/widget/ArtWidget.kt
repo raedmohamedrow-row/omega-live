@@ -1,6 +1,5 @@
 package com.omega.live.widget
 
-import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -48,9 +47,8 @@ class ArtWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val widgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
-        val receiver = AppWidgetManager.getInstance(context).getAppWidgetInfo(widgetId)?.provider?.className
-        val design = WidgetKind.entries.firstOrNull { it.receiver.name == receiver }?.art ?: ArtDesign.DAY
+        val kind = WidgetKind.of(context, GlanceAppWidgetManager(context).getAppWidgetId(id)) ?: WidgetKind.DAY
+        val design = kind.art ?: ArtDesign.DAY
         provideContent {
             val theme by context.graph.themes.active.collectAsState()
             val look by context.graph.look.state.collectAsState()
@@ -58,24 +56,26 @@ class ArtWidget : GlanceAppWidget() {
             val note by context.graph.note.text.collectAsState()
             val tick by WidgetUpdater.tick.collectAsState()
             val habits by context.graph.habits.state.collectAsState()
-            Content(design, look.applyTo(theme), listOf(tick, city, note, habits))
+            val styles by context.graph.styles.state.collectAsState()
+            val style = styles[kind] ?: WidgetStyle()
+            Content(design, style.applyTo(look.applyTo(theme)), style, look, listOf(tick, city, note, habits))
         }
     }
 
     @Composable
-    private fun Content(design: ArtDesign, theme: ThemeConfig, changed: List<Any>) {
+    private fun Content(design: ArtDesign, theme: ThemeConfig, style: WidgetStyle, look: WidgetLook, changed: List<Any>) {
         val context = LocalContext.current
         val size = LocalSize.current
         val w = size.width.value.coerceAtLeast(40f)
         val h = size.height.value.coerceAtLeast(30f)
         val night = isNight(context)
         val data = remember(changed) { ArtData.read(context) }
-        val picture = remember(design, theme, w, h, night, data) {
+        val picture = remember(design, theme, style, look, w, h, night, data) {
             // Sharp, but small enough for the launcher to accept.
             val scale = min(context.resources.displayMetrics.density, 1000f / maxOf(w, h))
             val bitmap = Bitmap.createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap).apply { scale(scale, scale) }
-            WidgetArt(context).draw(canvas, design, w, h, theme, night, data)
+            WidgetArt(context).draw(canvas, design, w, h, theme, night, data, style, Backdrop.of(context, style, look))
             bitmap
         }
         val tap = when (design) {
@@ -87,7 +87,27 @@ class ArtWidget : GlanceAppWidget() {
         }
         Box(GlanceModifier.fillMaxSize().cornerRadius(min(theme.shape.widget, h / 2).dp).clickable(tap), contentAlignment = Alignment.Center) {
             Image(ImageProvider(picture), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = GlanceModifier.fillMaxSize())
+            if (design == ArtDesign.PRAYER_RING) RingCountdown(w, h, theme, night, data)
             if (design == ArtDesign.PRAYER || design == ArtDesign.PRAYER_BAR) Remaining(design, w, h, theme, night, data)
+        }
+    }
+
+    /** The countdown inside the ring, above the name of the prayer. */
+    @Composable
+    private fun RingCountdown(w: Float, h: Float, theme: ThemeConfig, night: Boolean, data: ArtData) {
+        val context = LocalContext.current
+        val zone = ZoneId.of(data.city.zone)
+        val now = LocalDateTime.now(zone)
+        val left = Duration.between(now, PrayerTimes.next(now, data.city).at).toMillis()
+        val side = min(w, h) - 2 * min(h * 0.13f, 18f)
+        val views = RemoteViews(context.packageName, R.layout.widget_countdown_centered).apply {
+            setChronometerCountDown(R.id.widget_countdown, true)
+            setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime() + left, null, true)
+            setTextColor(R.id.widget_countdown, theme.palette(night).onSurface)
+            setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_DIP, min(18f, side * 0.12f))
+        }
+        Box(GlanceModifier.fillMaxSize().padding(top = (h / 2 - side * 0.29f).dp), contentAlignment = Alignment.TopCenter) {
+            AndroidRemoteViews(views, GlanceModifier.fillMaxWidth().height((side * 0.16f).dp))
         }
     }
 

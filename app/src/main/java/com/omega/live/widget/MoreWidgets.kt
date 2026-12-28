@@ -7,6 +7,8 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.os.BatteryManager
 import androidx.compose.runtime.Composable
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -54,11 +56,15 @@ abstract class ThemedWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val kind = WidgetKind.of(context, GlanceAppWidgetManager(context).getAppWidgetId(id))
         provideContent {
             val theme by context.graph.themes.active.collectAsState()
             val look by context.graph.look.state.collectAsState()
             val tick by WidgetUpdater.tick.collectAsState()
-            Content(look.applyTo(theme), tick)
+            val styles by context.graph.styles.state.collectAsState()
+            val style = styles[kind] ?: WidgetStyle()
+            val backdrop = remember(style, look, theme, tick) { Backdrop.of(context, style, look) }
+            CompositionLocalProvider(LocalBackdrop provides backdrop) { Content(style.applyTo(look.applyTo(theme)), tick) }
         }
     }
 

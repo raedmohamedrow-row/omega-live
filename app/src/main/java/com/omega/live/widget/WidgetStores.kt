@@ -61,14 +61,14 @@ class PhotoFrame(context: Context, private val album: Album, private val wallpap
 }
 
 /** What the widget's card is made of. */
-enum class Glass { THEME, FROST, SMOKE, CLEAR }
+enum class Glass { BLUR, THEME, FROST, SMOKE, CLEAR }
 
 /** The user's choice for all widgets, on top of the theme. [color] is null for the theme's own color. */
 data class WidgetLook(val glass: Glass, val color: Int?) {
     fun applyTo(theme: ThemeConfig): ThemeConfig {
         fun palette(base: ThemeConfig.Palette): ThemeConfig.Palette {
             val glassy = if (glass == Glass.THEME) base else base.copy(
-                surface = if (glass == Glass.FROST) 0xFFFFFFFF.toInt() else 0xFF000000.toInt(),
+                surface = when (glass) { Glass.FROST -> 0xFFFFFFFF.toInt(); Glass.BLUR -> 0xFF20242E.toInt(); else -> 0xFF000000.toInt() },
                 onSurface = 0xFFFFFFFF.toInt(), onSurfaceMuted = 0xFFDADAE0.toInt(),
                 primary = 0xFFFFFFFF.toInt(), onPrimary = 0xFF101014.toInt(), accent = 0xFFFFB4A8.toInt(),
             )
@@ -80,6 +80,7 @@ data class WidgetLook(val glass: Glass, val color: Int?) {
             widget = theme.widget.copy(
                 backgroundAlpha = when (glass) {
                     Glass.THEME -> theme.widget.backgroundAlpha
+                    Glass.BLUR -> 1f
                     Glass.FROST -> 0.20f
                     Glass.SMOKE -> 0.42f
                     Glass.CLEAR -> 0f
@@ -95,7 +96,7 @@ class WidgetLookStore(context: Context) {
     private val prefs = context.getSharedPreferences("look", Context.MODE_PRIVATE)
     private val _state = MutableStateFlow(
         WidgetLook(
-            Glass.entries.firstOrNull { it.name == prefs.getString("glass", null) } ?: Glass.THEME,
+            Glass.entries.firstOrNull { it.name == prefs.getString("glass", null) } ?: Glass.BLUR,
             if (prefs.contains("color")) prefs.getInt("color", 0) else null,
         ),
     )

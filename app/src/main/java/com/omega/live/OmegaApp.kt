@@ -17,6 +17,7 @@ import com.omega.live.widget.Habits
 import com.omega.live.widget.LiveNotice
 import com.omega.live.widget.NoteStore
 import com.omega.live.widget.PhotoFrame
+import com.omega.live.widget.StyleStore
 import com.omega.live.widget.WidgetLookStore
 import com.omega.live.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +37,7 @@ class Graph(context: Context) {
     val note = NoteStore(context)
     val countdown = CountdownStore(context)
     val look = WidgetLookStore(context)
+    val styles = StyleStore(context)
     val city = CityStore(context)
     val apps = AppsStore(context)
     val habits = Habits(context)
@@ -62,7 +64,7 @@ class OmegaApp : Application() {
         // A new theme or note shows on the widget at once. Everything else waits for the periodic update.
         scope.launch {
             combine(
-                graph.themes.active, merge(graph.note.text, graph.countdown.state, graph.look.state, graph.city.state, graph.apps.state, graph.notice.state),
+                graph.themes.active, merge(graph.note.text, graph.countdown.state, graph.look.state, graph.styles.state, graph.wallpaper.state.map { it.photoId to it.usePhoto }.distinctUntilChanged(), graph.city.state, graph.apps.state, graph.notice.state),
             ) { theme, _ -> theme }.collect { theme ->
                 WidgetUpdater.schedule(this@OmegaApp, theme.widget.refreshMinutes)
                 WidgetUpdater.updateNow(this@OmegaApp)

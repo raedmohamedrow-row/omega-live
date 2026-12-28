@@ -113,8 +113,15 @@ scroll_to("My apps")
 shot("09-apps")
 open_app()
 tab("Widgets")
-for name in ("Social apps", "Arabic greeting", "Water", "Steps", "Prayer beads", "Prayer bar", "Verse", "Neon clock", "Tall clock"):
-    if scroll_to(name, limit=25) and tap(name):
+for name in ("Prayer ring", "Date square", "Month in calligraphy", "Arabic day", "Verse", "Two calendars", "Year in dots", "Prayer times", "My apps", "Neon clock"):
+    if scroll_to(name, limit=30) and tap(name):
+        if name in ("Month in calligraphy", "My apps"):
+            shot(f"13-editor-{name.split()[0].lower()}", 1)
+        if name == "Month in calligraphy":
+            tap("Customize", index=1)
+            shell(f"input swipe {W // 2} {H * 8 // 10} {W // 2} {H * 4 // 10} 400")
+            shot("13-editor-more", 1)
+        tap("Save")
         time.sleep(2)
         tap("Add to home screen", "Add automatically", "Add to Home screen")
         time.sleep(1.5)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- updatePeriodMillis is 0 because WorkManager does the updates. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.omega.live.ui.EditorActivity"
     android:description="@string/widget_photo_description"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="180dp"
@@ -12,4 +13,5 @@
     android:targetCellWidth="3"
     android:targetCellHeight="3"
     android:updatePeriodMillis="0"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:widgetCategory="home_screen|keyguard" />

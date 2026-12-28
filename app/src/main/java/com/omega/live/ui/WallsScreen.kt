@@ -70,6 +70,8 @@ import com.omega.live.wallpaper.ALBUM
 import com.omega.live.wallpaper.ALL
 import com.omega.live.wallpaper.ClockWallpaperService
 import com.omega.live.wallpaper.PhotoLoader
+import com.omega.live.widget.Backdrop
+import com.omega.live.widget.WidgetUpdater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -261,6 +263,10 @@ private suspend fun setStill(context: Context, file: File, target: Int) = withCo
     val bitmap = PhotoLoader.decode(file, minOf(metrics.widthPixels, metrics.heightPixels), maxOf(metrics.widthPixels, metrics.heightPixels), software = true)
         ?: throw IOException("cannot read the picture")
     WallpaperManager.getInstance(context).setBitmap(bitmap, null, true, target)
+    if (target and WallpaperManager.FLAG_SYSTEM != 0) {
+        Backdrop.remember(context, bitmap)
+        WidgetUpdater.updateNow(context)
+    }
     Unit
 }
 

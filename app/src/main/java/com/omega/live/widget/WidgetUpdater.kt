@@ -58,7 +58,7 @@ object WidgetUpdater {
         ClockFaces.update(context)
         val notice = context.graph.notice
         notice.refresh()
-        if (notice.state.value.prayer || placed(context).any { it == WidgetKind.PRAYER || it == WidgetKind.PRAYER_BAR }) scheduleNextPrayer(context)
+        if (notice.state.value.prayer || placed(context).any { it == WidgetKind.PRAYER || it == WidgetKind.PRAYER_BAR || it == WidgetKind.PRAYER_RING }) scheduleNextPrayer(context)
     }
 
     /** When a prayer time arrives, the widget must move on to the next one. */

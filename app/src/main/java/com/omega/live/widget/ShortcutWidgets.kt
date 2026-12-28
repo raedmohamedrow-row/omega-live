@@ -32,6 +32,8 @@ import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.text.Text
 import com.omega.live.R
+import androidx.glance.layout.padding
+import com.omega.live.ui.MainActivity
 import com.omega.live.graph
 import com.omega.live.theme.ThemeConfig
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +53,7 @@ class AppsStore(context: Context) {
     }
 
     companion object {
-        const val MAX = 8
+        const val MAX = 9
     }
 }
 
@@ -62,31 +64,31 @@ class AppsWidget : ThemedWidget() {
         val context = LocalContext.current
         val chosen by context.graph.apps.state.collectAsState()
         val size = LocalSize.current
-        if (chosen.isEmpty()) {
-            WidgetFrame(theme, horizontal = Alignment.CenterHorizontally) {
-                Text(context.getString(R.string.widget_apps_empty), style = theme.text(theme.typography.body) { it.onSurfaceMuted })
-            }
-            return
-        }
-        val rows = chosen.chunked(4)
-        val tile = min((size.width.value - 24f) / 4.4f, (size.height.value - 16f) / (rows.size * 1.12f)).coerceIn(28f, 76f)
+        val title = context.graph.styles.of(WidgetKind.APPS).title
+        // Square like a folder: three in a row. Wide: up to five.
+        val columns = if (size.width < size.height * 1.4f) 3 else if (chosen.size > 8) 5 else 4
+        val places: List<String?> = chosen + List((columns - chosen.size % columns) % columns) { null }
+        val rows = (if (chosen.isEmpty()) List(columns * if (columns == 3) 3 else 2) { null } else places).chunked(columns)
+        val top = if (title.isEmpty()) 0f else 22f
+        val tile = min((size.width.value - 24f) / (columns * 1.18f), (size.height.value - 20f - top) / (rows.size * 1.16f)).coerceIn(24f, 76f)
         WidgetFrame(theme, padding = 10f, horizontal = Alignment.CenterHorizontally) {
-            for (row in rows) Row(GlanceModifier.fillMaxWidth()) {
+            if (title.isNotEmpty()) Text(title, style = theme.text(ThemeConfig.TextStyle(13f, 600)) { it.onSurface }, maxLines = 1)
+            for (row in rows) Row(GlanceModifier.fillMaxWidth().padding(vertical = (tile * 0.07f).dp)) {
                 for (name in row) {
-                    val component = ComponentName.unflattenFromString(name)
+                    val component = name?.let(ComponentName::unflattenFromString)
                     val icon = remember(name) { icon(context, component) }
+                    val open = if (component == null || icon == null) actionStartActivity(Intent(context, MainActivity::class.java))
+                    else actionStartActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     Box(GlanceModifier.defaultWeight(), contentAlignment = Alignment.Center) {
-                        if (component != null && icon != null) Box(
-                            GlanceModifier.size(tile.dp).cornerRadius((tile * 0.3f).dp)
-                                .background(theme.color(0.10f) { it.onSurface })
-                                .clickable(actionStartActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))),
+                        Box(
+                            GlanceModifier.size(tile.dp).cornerRadius((tile / 2).dp).background(theme.color(0.14f) { it.onSurface }).clickable(open),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Image(ImageProvider(icon), contentDescription = null, modifier = GlanceModifier.size((tile * 0.70f).dp))
+                            if (icon != null) Image(ImageProvider(icon), contentDescription = null, modifier = GlanceModifier.size((tile * 0.66f).dp))
+                            else Text("+", style = theme.text(ThemeConfig.TextStyle(tile * 0.42f, 500)) { it.onSurfaceMuted })
                         }
                     }
                 }
-                repeat(4 - row.size) { Spacer(GlanceModifier.defaultWeight()) }
             }
         }
     }

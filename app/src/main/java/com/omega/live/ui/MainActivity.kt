@@ -53,6 +53,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omega.live.Graph
 import com.omega.live.R
 import com.omega.live.graph
+import com.omega.live.widget.WidgetKind
+import com.omega.live.widget.WidgetUpdater
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -86,6 +88,7 @@ private fun App(graph: Graph) {
     val messages = remember { SnackbarHostState() }
     var busy by remember { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(Tab.WALLS) }
+    var editing by rememberSaveable { mutableStateOf<WidgetKind?>(null) }
     val saved = rememberSaveableStateHolder()
 
     fun say(text: String) {
@@ -126,14 +129,30 @@ private fun App(graph: Graph) {
         saved.SaveableStateProvider(tab) {
             when (tab) {
                 Tab.WALLS -> WallsScreen(graph, jobs, padding)
-                Tab.WIDGETS -> WidgetsScreen(graph, jobs, padding)
+                Tab.WIDGETS -> WidgetsScreen(graph, padding) { editing = it }
                 Tab.THEMES -> ThemesScreen(graph, jobs, padding)
                 Tab.SETTINGS -> SettingsScreen(graph, jobs, padding)
             }
         }
+        editing?.let { kind ->
+            fun add() {
+                if (!pin(context, kind)) say(context.getString(R.string.pin_not_supported))
+            }
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                // The first save also puts the widget on the home screen. Later ones change what is there.
+                EditorScreen(
+                    graph, kind, onClose = { editing = null },
+                    onSave = {
+                        editing = null
+                        if (WidgetUpdater.isPlaced(context, kind)) say(context.getString(R.string.style_saved)) else add()
+                    },
+                    onAdd = ::add,
+                )
+            }
+        }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = insets.calculateBottomPadding() + 12.dp)) {
             SnackbarHost(messages)
-            GlassBar(tab) { tab = it }
+            if (editing == null) GlassBar(tab) { tab = it }
         }
     }
 }

@@ -304,7 +304,7 @@ private fun LanguageSection() {
 private class InstalledApp(val component: String, val label: String, val icon: androidx.compose.ui.graphics.ImageBitmap)
 
 @Composable
-private fun AppsSection(graph: Graph) {
+fun AppsSection(graph: Graph) {
     val context = LocalContext.current
     val chosen by graph.apps.state.collectAsStateWithLifecycle()
     var choosing by remember { mutableStateOf(false) }
