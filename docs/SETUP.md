@@ -76,49 +76,37 @@ Keep `omega.jks` and its password somewhere safe. If you lose them, installed co
 
 ## 5. Get the app
 
-1. Open the **Actions** tab.
-2. Choose **Build app**.
-3. Press **Run workflow**, so that the APK includes the photos from step 3.
-4. Open the finished run.
-5. Download **omega-live-apk** at the bottom of the page.
-6. Unzip it and copy the APK to the phone.
-7. Open the APK on the phone, and allow the installation when Android asks.
+1. Open **Actions**, then **Build app**.
+2. Press **Run workflow**, so that the APK includes the pictures from step 3.
+3. On the phone, open `https://github.com/YOUR_USER/omega-live/releases/latest`.
+4. Download `omega-live.apk` and open it.
+5. Allow the installation when Android asks.
 
 To build on your own computer, set `omega.repository=YOUR_USER/omega-live` in `gradle.properties` and open the folder in Android Studio.
 
 ## 6. Check that it works
 
-### Feed
+### Walls
 
-1. Open OMEGA Live and scroll to **Photos**.
-2. Tap **Refresh**.
-3. The message says how many photos there are, and they appear below it.
-4. Tap the credit under a photo. Its source page opens.
+1. Tap **Refresh** and choose a category.
+2. Tap a picture. Set it as live wallpaper, home screen, lock screen or both.
+3. Tap **Your photos** to add pictures to the private album.
+4. In **Settings**, choose how often the picture changes.
 
 ### Live wallpaper
 
-1. Drag the slider under the preview. The sky, light and clock change with the hour.
+1. In **Settings**, drag the slider under the preview. The sky and clock change with the hour.
 2. Tap **Set as wallpaper** and confirm.
-3. On the home screen, tilt the phone. Near layers move more than far ones.
-4. Put the phone down. Within about ten seconds the scene stands still.
-5. Lock the phone. If the wallpaper shows there too, its own clock is hidden.
-6. Turn on battery saver. The movement stops and the clock goes on.
-7. In the app, choose another clock shape. The wallpaper changes by itself.
-8. Tap a photo, or **Use a picture from my gallery**. The wallpaper changes again.
+3. Tilt the phone. Near layers move more than far ones.
+4. Turn on battery saver. The movement stops and the clock goes on.
 
-### Themes
+### Widgets
 
-1. Tap **OMEGA Gold**. The app, the wallpaper and the widget change together.
-2. Try **Anime Sky**, **Sea Light** and **Noor (Islamic)**. Each has its own scene.
-3. Tap **Crystal (iOS-inspired)** to go back.
-4. Switch the phone between light and dark mode. The colors follow.
-
-### Widget
-
-1. Hold an empty place on the home screen.
-2. Choose **Widgets**, then **OMEGA Live**, then **Today**.
-3. Write a note in the app and tap **Save**. It appears when the widget is tall enough, about three rows.
-4. Resize the widget. It shows more or fewer lines.
+1. Open **Widgets** and tap one to add it.
+2. In **Themes**, choose the glass style and the widget color.
+3. In **Settings**, choose your city, news source, league and team, and add YouTube channels.
+4. Tap **Allow counting steps** for the steps widget.
+5. Under **On the lock screen**, turn on the next prayer or the next match.
 
 ### The 48-hour schedule
 
@@ -131,5 +119,5 @@ The workflow starts once a day at 03:17 UTC and stops within seconds unless the 
 | "This build has no feed address" | The APK was built on your computer without `omega.repository`. |
 | "HTTP 404" on Refresh | The repository is private, or its branch is not `main`. |
 | "App not installed" on update | The signature is different. Do step 4, uninstall the old app, and install again. |
-| Refresh workflow: "Not published" | Too few good photos were found. The old feed stays live. Read the log, then widen the search words in `data/sources.json`. |
+| Refresh workflow: "Not published" | Too few good photos were found. The old feed stays live. Read the log, then add albums in `data/sources.json`. |
 | Scheduled runs stop | GitHub pauses schedules in a repository without activity for 60 days. The feed commits normally prevent this. Turn it on again in **Actions**. |
