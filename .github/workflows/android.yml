@@ -3,7 +3,7 @@ name: Build app
 on:
   push:
     branches: [main]
-    paths-ignore: ["data/wallpapers.json", "data/themes/auto-*.json", "data/themes/index.json", "**.md"]
+    paths-ignore: ["data/wallpapers.json", "data/themes/auto-*.json", "data/themes/index.json", "renders/**", "tools/**", ".github/scripts/**", ".github/workflows/re*.yml", ".github/workflows/screens.yml", "**.md"]
   pull_request:
   workflow_dispatch:
 
@@ -80,3 +80,24 @@ jobs:
         with:
           name: reports
           path: app/build/reports
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [scripts, app]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: omega-live-apk
+      - name: Publish the APK as the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          mv ./*.apk omega-live.apk
+          gh release create "$TAG" omega-live.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "OMEGA Live $TAG" --notes "Install omega-live.apk on Android 8 or newer."
