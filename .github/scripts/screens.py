@@ -150,7 +150,7 @@ if os.environ.get("ONLY") == "verse":
     shot("52-verse-before-dhuhr", 1)
     for _ in range(26):
         time.sleep(30)
-        if "origWhen=2026-12-29 12:26:02" not in shell("dumpsys alarm | grep com.omega.live/.widget.MomentReceiver"):
+        if "origWhen=2026-12-29 12:26:02" not in shell("dumpsys alarm | grep -A2 com.omega.live/.widget.MomentReceiver"):
             break
     print("changed at", shell("date"), flush=True)
     time.sleep(5)
