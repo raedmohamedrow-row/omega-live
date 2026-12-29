@@ -38,7 +38,7 @@ data class WidgetStyle(
     val hijri: Boolean = false,
     val format: Int = 0,
     val source: Boolean = true,
-    val shuffle: Boolean = true,
+    val every: VerseEvery = VerseEvery.PRAYER,
     val date: Boolean = false,
     val title: String = "",
 ) {
@@ -72,7 +72,7 @@ data class WidgetStyle(
         .put("background", background).put("fill", fill.name).put("fillColor", fillColor)
         .putOpt("opacity", opacity?.toDouble()).putOpt("corners", corners?.toDouble()).putOpt("font", font?.name).putOpt("ink", ink?.name)
         .putOpt("color", color).put("scale", scale.toDouble()).put("marks", marks).put("swash", swash).put("hijri", hijri)
-        .put("format", format).put("source", source).put("shuffle", shuffle).put("date", date).put("title", title)
+        .put("format", format).put("source", source).put("every", every.name).put("date", date).put("title", title)
 
     companion object {
         fun fromJson(json: JSONObject): WidgetStyle {
@@ -88,7 +88,7 @@ data class WidgetStyle(
                 color = if (json.has("color")) json.getInt("color") else null,
                 scale = (number("scale") ?: 1f).coerceIn(0.5f, 1.3f),
                 marks = json.optBoolean("marks", true), swash = json.optBoolean("swash", true), hijri = json.optBoolean("hijri"),
-                format = json.optInt("format"), source = json.optBoolean("source", true), shuffle = json.optBoolean("shuffle", true),
+                format = json.optInt("format"), source = json.optBoolean("source", true), every = VerseEvery.entries.firstOrNull { it.name == json.optString("every") } ?: base.every,
                 date = json.optBoolean("date"), title = json.optString("title").take(24),
             )
         }

@@ -229,8 +229,6 @@
     <string name="gregorian">Gregorian</string>
     <string name="hijri">Hijri</string>
     <string name="edit_format">Format</string>
-    <string name="edit_shuffle">Change every hour</string>
-    <string name="edit_shuffle_hint">A tap always shows another verse.</string>
     <string name="edit_source">Show the sura</string>
     <string name="edit_date">Date below</string>
     <string name="edit_font">Font</string>
@@ -270,6 +268,12 @@
     <string name="update_unreadable">This release cannot be used for an update.</string>
     <string name="update_download_failed">The download failed. Try again.</string>
     <string name="update_other_key">This version is signed with another key. Remove the app once, then install it from GitHub.</string>
+    <string name="verse_every">New verse</string>
+    <string name="verse_every_hint">A tap always shows another verse. The phone is never woken for it.</string>
+    <string name="every_prayer">With each prayer</string>
+    <string name="every_hour">Every hour</string>
+    <string name="every_day">Every day</string>
+    <string name="every_tap">Only with a tap</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>

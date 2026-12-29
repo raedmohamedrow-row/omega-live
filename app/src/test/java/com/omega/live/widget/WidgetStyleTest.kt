@@ -12,7 +12,7 @@ class WidgetStyleTest {
         val style = WidgetStyle(
             background = false, fill = Fill.GRADIENT, fillColor = 0xFFF5B800.toInt(), opacity = 0.5f, corners = 12f, font = ArtFont.RAKKAS,
             ink = Ink.OUTLINE, color = -1, scale = 0.75f, marks = false, swash = false, hijri = true, format = 2, source = false,
-            shuffle = false, date = true, title = "Work",
+            every = VerseEvery.DAY, date = true, title = "Work",
         )
         assertEquals(style, WidgetStyle.fromJson(JSONObject(style.toJson().toString())))
         assertEquals(WidgetStyle(), WidgetStyle.fromJson(JSONObject(WidgetStyle().toJson().toString())))

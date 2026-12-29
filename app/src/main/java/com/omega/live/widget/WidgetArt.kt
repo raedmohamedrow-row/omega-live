@@ -456,10 +456,12 @@ class WidgetArt(private val context: Context) {
     }
 
     private fun verse(canvas: Canvas, box: RectF, p: ThemeConfig.Palette, data: ArtData) {
-        // A new verse every hour, and with every tap. The step of 31 mixes the suras.
-        val hour = if (style.shuffle) data.now.toLocalDate().toEpochDay() * 24 + data.now.hour else 0L
-        val verse = VERSES[((hour + data.habits.verse) * 31).mod(VERSES.size)]
-        val lines = halves("\uFD3F ${verse.text} \uFD3E", 48)
+        // The step of 31 mixes the suras.
+        val local = data.now.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneId.of(data.city.zone)).toLocalDateTime()
+        val verse = VERSES[((verseTurn(local, data.city, style.every) + data.habits.verse) * 31).mod(VERSES.size)]
+        val lines = verseLines(verse.text, 46).toMutableList()
+        lines[0] = "\uFD3F " + lines.first()
+        lines[lines.lastIndex] = lines.last() + " \uFD3E"
         val deep = if (style.source) 0.70f else 1f
         val tall = box.height() * deep / lines.size
         lines.forEachIndexed { index, line ->
@@ -685,14 +687,14 @@ fun bannerTexts(day: LocalDate, hijri: Boolean): List<String> {
 }
 
 /** What the editor offers for a design, next to the background. */
-enum class Extra { ARABIC, LATIN, INK, CALENDAR, FORMAT, SHUFFLE, SOURCE, DATE, CITY }
+enum class Extra { ARABIC, LATIN, INK, CALENDAR, FORMAT, RHYTHM, SOURCE, DATE, CITY }
 
 /** Every lettering widget, with the shape it has in the app's list. */
 enum class ArtDesign(val columns: Int, val rows: Int, val clock: ArtFont? = null, val extras: Set<Extra> = emptySet()) {
     PRAYER(4, 2, extras = setOf(Extra.CITY, Extra.ARABIC, Extra.INK)),
     PRAYER_BAR(4, 1, extras = setOf(Extra.CITY, Extra.ARABIC, Extra.INK)),
     PRAYER_RING(2, 2, extras = setOf(Extra.CITY, Extra.ARABIC, Extra.INK)),
-    VERSE(4, 2, extras = setOf(Extra.SHUFFLE, Extra.SOURCE, Extra.INK)),
+    VERSE(4, 2, extras = setOf(Extra.RHYTHM, Extra.CITY, Extra.SOURCE, Extra.INK)),
     DAY(4, 2, extras = setOf(Extra.ARABIC, Extra.INK, Extra.DATE, Extra.CALENDAR)),
     MONTH_ART(4, 2, extras = setOf(Extra.CALENDAR, Extra.ARABIC, Extra.INK)),
     DATE_SQUARE(2, 2, extras = setOf(Extra.CALENDAR, Extra.LATIN, Extra.INK)),

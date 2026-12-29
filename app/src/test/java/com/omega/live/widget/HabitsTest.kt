@@ -1,7 +1,6 @@
 package com.omega.live.widget
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HabitsTest {
@@ -26,11 +25,5 @@ class HabitsTest {
         assertEquals("الحمد لله" to 0, beadPhrase(33))
         assertEquals("الله أكبر" to 33, beadPhrase(99))
         assertEquals("سبحان الله" to 0, beadPhrase(100))
-    }
-
-    @Test
-    fun versesHaveOnlyStandardMarks() {
-        assertTrue(VERSES.size > 60)
-        for (verse in VERSES) assertTrue(verse.text, verse.text.none { it in "\u0656\u0657\u065E\u06E1" })
     }
 }

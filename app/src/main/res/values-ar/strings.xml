@@ -229,8 +229,6 @@
     <string name="gregorian">ميلادي</string>
     <string name="hijri">هجري</string>
     <string name="edit_format">الصيغة</string>
-    <string name="edit_shuffle">تغيير كل ساعة</string>
-    <string name="edit_shuffle_hint">الضغطة تعرض آية أخرى دائمًا.</string>
     <string name="edit_source">إظهار اسم السورة</string>
     <string name="edit_date">التاريخ بالأسفل</string>
     <string name="edit_font">الخط</string>
@@ -270,6 +268,12 @@
     <string name="update_unreadable">لا يمكن استخدام هذا الإصدار للتحديث.</string>
     <string name="update_download_failed">فشل التحميل. حاول مرة أخرى.</string>
     <string name="update_other_key">هذا الإصدار موقّع بمفتاح مختلف. احذف التطبيق مرة واحدة ثم ثبّته من GitHub.</string>
+    <string name="verse_every">تغيير الآية</string>
+    <string name="verse_every_hint">الضغطة تعرض آية أخرى دائمًا. ولا يوقظ التطبيق هاتفك من أجلها.</string>
+    <string name="every_prayer">مع كل صلاة</string>
+    <string name="every_hour">كل ساعة</string>
+    <string name="every_day">كل يوم</string>
+    <string name="every_tap">بالضغط فقط</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

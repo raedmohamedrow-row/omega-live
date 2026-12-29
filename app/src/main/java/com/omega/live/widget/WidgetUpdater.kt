@@ -1,22 +1,25 @@
 package com.omega.live.widget
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.omega.live.OmegaApp
 import com.omega.live.feed.LiveDataWorker
 import com.omega.live.graph
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
-import java.time.Duration
+import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.concurrent.TimeUnit
@@ -32,15 +35,30 @@ class WidgetUpdateWorker(context: Context, params: WorkerParameters) : Coroutine
     }
 }
 
-class PrayerWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
-        WidgetUpdater.updateNow(applicationContext)
-        return Result.success()
+/** Something has to look different now: a new day, prayer or verse, or the phone was restarted or its time changed. */
+class MomentReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val answer = goAsync()
+        (context.applicationContext as OmegaApp).scope.launch {
+            try {
+                context.graph.habits.refresh()
+                WidgetUpdater.updateNow(context.applicationContext)
+            } finally {
+                answer.finish()
+            }
+        }
     }
 }
 
 object WidgetUpdater {
     private const val WORK = "widget-update"
+    private val PRAYERS = setOf(WidgetKind.PRAYER, WidgetKind.PRAYER_BAR, WidgetKind.PRAYER_RING)
+
+    /** Battery, storage, steps, the next alarm, and the progress to the next prayer. */
+    private val RESTLESS = setOf(
+        WidgetKind.TODAY, WidgetKind.BATTERY, WidgetKind.BATTERY_BAR, WidgetKind.SYSTEM, WidgetKind.STEPS,
+        WidgetKind.PRAYER_BAR, WidgetKind.PRAYER_RING, WidgetKind.PHOTO,
+    )
     private val _tick = MutableStateFlow(0)
 
     /** Widgets that are being drawn right now watch this, so that they read the phone's state again. */
@@ -58,17 +76,28 @@ object WidgetUpdater {
         ClockFaces.update(context)
         val notice = context.graph.notice
         notice.refresh()
-        if (notice.state.value.prayer || placed(context).any { it == WidgetKind.PRAYER || it == WidgetKind.PRAYER_BAR || it == WidgetKind.PRAYER_RING }) scheduleNextPrayer(context)
+        scheduleMoment(context)
     }
 
-    /** When a prayer time arrives, the widget must move on to the next one. */
-    private fun scheduleNextPrayer(context: Context) {
+    /**
+     * One alarm for the next change, and none in between. RTC without WAKEUP waits until the phone is awake anyway,
+     * and "set" lets Android join it with other alarms.
+     */
+    private fun scheduleMoment(context: Context) {
+        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+        val alarm = PendingIntent.getBroadcast(context, 1, Intent(context, MomentReceiver::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val kinds = placed(context)
+        val prayerNotice = context.graph.notice.state.value.prayer
+        if (kinds.isEmpty() && !prayerNotice) return alarms.cancel(alarm)
         val city = context.graph.city.state.value
-        val now = LocalDateTime.now(ZoneId.of(city.zone))
-        val next = PrayerTimes.next(now, city)
-        val wait = Duration.between(now, next.at).toMillis() + 5_000
-        val request = OneTimeWorkRequestBuilder<PrayerWorker>().setInitialDelay(wait, TimeUnit.MILLISECONDS).build()
-        WorkManager.getInstance(context).enqueueUniqueWork("prayer-${next.prayer}", ExistingWorkPolicy.KEEP, request)
+        val zone = ZoneId.of(city.zone)
+        val every = if (WidgetKind.VERSE in kinds) context.graph.styles.of(WidgetKind.VERSE).every else VerseEvery.TAP
+        val next = nextMoment(
+            LocalDateTime.now(zone), city,
+            prayers = prayerNotice || every == VerseEvery.PRAYER || kinds.any { it in PRAYERS },
+            hours = every == VerseEvery.HOUR, greeting = WidgetKind.GREETING in kinds,
+        )
+        alarms.set(AlarmManager.RTC, next.atZone(zone).toInstant().toEpochMilli() + 2_000, alarm)
     }
 
     /** Runs only while a widget is in use. */
@@ -77,7 +106,9 @@ object WidgetUpdater {
         val live = listOf(WidgetKind.NEWS, WidgetKind.MATCHES, WidgetKind.NEXT_MATCH, WidgetKind.YOUTUBE).any { isPlaced(context, it) }
         val notice = context.graph.notice.state.value
         LiveDataWorker.schedule(context, live || notice.match)
-        if (placed(context).isEmpty() && !notice.prayer && !notice.match) {
+        scheduleMoment(context)
+        // Only what changes all the time is refreshed all the time. Dates and verses wait for their moment.
+        if (placed(context).none { it in RESTLESS } && !notice.prayer && !notice.match) {
             work.cancelUniqueWork(WORK)
             return
         }

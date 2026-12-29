@@ -9,6 +9,8 @@
     <!-- Only for the live notifications, and only after the user allows them. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- To bring the widgets up to date after a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- To install new versions of this app from inside it. Android asks the user every time. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Only for the steps widget, and only after the user allows it. -->
@@ -380,6 +382,15 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_blur_test" />
+        </receiver>
+
+        <receiver android:name=".widget.MomentReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
         </receiver>
 
         <receiver android:name=".update.InstallAnswer" android:exported="false" />

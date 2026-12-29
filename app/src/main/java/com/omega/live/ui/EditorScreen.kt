@@ -72,6 +72,7 @@ import com.omega.live.widget.City
 import com.omega.live.widget.Extra
 import com.omega.live.widget.Fill
 import com.omega.live.widget.Ink
+import com.omega.live.widget.VerseEvery
 import com.omega.live.widget.WidgetKind
 import com.omega.live.widget.WidgetStyle
 import com.omega.live.widget.bannerTexts
@@ -224,8 +225,15 @@ private fun ContentGroup(graph: Graph, extras: Set<Extra>, style: WidgetStyle, c
             Pick(R.string.edit_format, style.format.mod(texts.size), texts.mapIndexed { index, text -> index to text }) { change(style.copy(format = it)) }
             Divider()
         }
-        if (Extra.SHUFFLE in extras) {
-            Line { Toggle(stringResource(R.string.edit_shuffle), stringResource(R.string.edit_shuffle_hint), style.shuffle) { change(style.copy(shuffle = it)) } }
+        if (Extra.RHYTHM in extras) {
+            Pick(
+                R.string.verse_every, style.every,
+                listOf(
+                    VerseEvery.PRAYER to stringResource(R.string.every_prayer), VerseEvery.HOUR to stringResource(R.string.every_hour),
+                    VerseEvery.DAY to stringResource(R.string.every_day), VerseEvery.TAP to stringResource(R.string.every_tap),
+                ),
+            ) { change(style.copy(every = it)) }
+            Muted(stringResource(R.string.verse_every_hint))
             Divider()
         }
         if (Extra.SOURCE in extras) {
