@@ -112,6 +112,41 @@ if os.environ.get("ONLY") == "update":
     (OUT / "log.txt").write_text(shell("logcat -d | grep -E ' Updater |PackageInstallerSession' | tail -60"))
     sys.exit()
 
+if os.environ.get("ONLY") == "verse":
+    subprocess.run(["adb", "root"], check=False)
+    time.sleep(5)
+    shell("settings put global auto_time 0")
+    shell("cmd alarm set-timezone Asia/Riyadh")
+    shell("date 122911002026.00")
+    time.sleep(3)
+    open_app()
+    tab("Widgets")
+    scroll_to("Verse", limit=30)
+    tap("Verse")
+    shot("50-verse-editor", 2)
+    tap("Save")
+    time.sleep(2)
+    tap("Add to home screen", "Add automatically")
+    time.sleep(3)
+    shell("input keyevent KEYCODE_HOME")
+    shot("51-verse-morning", 3)
+
+    def alarm():
+        text = shell("dumpsys alarm")
+        found = [m.group(0) for m in re.finditer(r"(RTC|RTC_WAKEUP|ELAPSED\\S*) #\\d+: Alarm\\{[^\\n]*com.omega.live[^\\n]*\\n[^\\n]*\\n[^\\n]*", text)]
+        print("alarms", len(found), *found, sep="\n  ", flush=True)
+
+    alarm()
+    print("jobs", shell("dumpsys jobscheduler | grep -c 'JOB.*com.omega.live'"))
+    # Dhuhr in Jeddah is at 12:25.
+    shell("date 122912242026.40")
+    time.sleep(100)
+    shot("52-verse-after-dhuhr", 1)
+    alarm()
+    (OUT / "crash.txt").write_text(shell("logcat -d -b crash"))
+    (OUT / "log.txt").write_text(shell("dumpsys alarm | grep -A6 com.omega.live | head -80"))
+    sys.exit()
+
 if os.environ.get("ONLY") == "blur":
     open_app()
     tab("Widgets")
