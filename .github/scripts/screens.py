@@ -120,6 +120,9 @@ if os.environ.get("ONLY") == "verse":
     shell("date 122911002026.00")
     time.sleep(3)
     open_app()
+    time.sleep(15)
+    tap("Later")
+    time.sleep(2)
     tab("Widgets")
     scroll_to("Verse", limit=30)
     tap("Verse")
@@ -132,8 +135,8 @@ if os.environ.get("ONLY") == "verse":
     shot("51-verse-morning", 3)
 
     def alarm():
-        text = shell("dumpsys alarm")
-        found = [m.group(0) for m in re.finditer(r"(RTC|RTC_WAKEUP|ELAPSED\\S*) #\\d+: Alarm\\{[^\\n]*com.omega.live[^\\n]*\\n[^\\n]*\\n[^\\n]*", text)]
+        lines = shell("dumpsys alarm").splitlines()
+        found = [" ".join(x.strip() for x in lines[i:i + 4])[:330] for i, line in enumerate(lines) if re.search(r"(RTC|ELAPSED)\w* #\d+: Alarm", line) and APP in line]
         print("alarms", len(found), *found, sep="\n  ", flush=True)
 
     alarm()
