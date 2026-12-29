@@ -81,7 +81,7 @@ object WidgetUpdater {
 
     /**
      * One alarm for the next change, and none in between. RTC without WAKEUP waits until the phone is awake anyway,
-     * and "set" lets Android join it with other alarms.
+     * and the window of ten minutes lets Android join it with other alarms. With "set" it could be an hour late.
      */
     private fun scheduleMoment(context: Context) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
@@ -97,7 +97,7 @@ object WidgetUpdater {
             prayers = prayerNotice || every == VerseEvery.PRAYER || kinds.any { it in PRAYERS },
             hours = every == VerseEvery.HOUR, greeting = WidgetKind.GREETING in kinds,
         )
-        alarms.set(AlarmManager.RTC, next.atZone(zone).toInstant().toEpochMilli() + 2_000, alarm)
+        alarms.setWindow(AlarmManager.RTC, next.atZone(zone).toInstant().toEpochMilli() + 2_000, 10 * 60_000L, alarm)
     }
 
     /** Runs only while a widget is in use. */

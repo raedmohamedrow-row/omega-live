@@ -146,8 +146,15 @@ if os.environ.get("ONLY") == "verse":
     print("jobs", shell("dumpsys jobscheduler | grep -c 'JOB.*com.omega.live'"))
     # Dhuhr in Jeddah is at 12:25.
     shell("date 122912242026.40")
-    time.sleep(100)
-    shot("52-verse-after-dhuhr", 1)
+    time.sleep(45)
+    shot("52-verse-before-dhuhr", 1)
+    for _ in range(26):
+        time.sleep(30)
+        if "origWhen=2026-12-29 12:26:02" not in shell("dumpsys alarm | grep com.omega.live/.widget.MomentReceiver"):
+            break
+    print("changed at", shell("date"), flush=True)
+    time.sleep(5)
+    shot("53-verse-after-dhuhr", 1)
     alarm()
     (OUT / "crash.txt").write_text(shell("logcat -d -b crash"))
     (OUT / "log.txt").write_text(shell("dumpsys alarm | grep -A6 com.omega.live | head -80"))
