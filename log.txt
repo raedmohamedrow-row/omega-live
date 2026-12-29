@@ -1,0 +1,37 @@
+    RTC #17: Alarm{113a24e type 1 origWhen 1798547342000 whenElapsed 11265221 com.omega.live}
+      tag=*alarm*:com.omega.live/.widget.MomentReceiver
+      type=RTC origWhen=2026-12-29 15:29:02.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+3h0m57s824ms app_standby=-31s935ms device_idle=-- battery_saver=-31s935ms
+      whenElapsed=+3h0m57s824ms maxWhenElapsed=+3h10m57s824ms
+      operation=PendingIntent{7240f6f: PendingIntentRecord{988686a com.omega.live broadcastIntent}}
+    ELAPSED #18: Alarm{2c94410 type 3 origWhen 14430769 whenElapsed 14430769 android}
+      tag=*alarm*:PowerStats
+      type=ELAPSED origWhen=+3h53m43s372ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+3h53m43s372ms app_standby=-6m14s629ms device_idle=-- battery_saver=--
+      whenElapsed=+3h53m43s372ms maxWhenElapsed=+4h53m43s372ms
+      listener=android.app.AlarmManager$ListenerWrapper@6cf0b09
+--
+    com.omega.live, u0: -32s7ms, 
+    com.google.android.gms, u0: -32s7ms, -3m18s463ms, -3m39s555ms, -4m15s324ms, -4m26s465ms, -4m27s67ms, -4m35s484ms, -4m38s559ms, -5m10s825ms, -5m29s125ms, -5m30s321ms, -5m47s493ms, 
+    com.google.android.apps.wallpaper, u0: -4m38s559ms, 
+  
+  Temporary Quota Reserves:
+  
+  Past-due non-wakeup alarms: (none)
+--
+    +73ms running, 0 wakeups, 1 alarms: u0a209:com.omega.live
+      *alarm*:com.omega.live/.widget.MomentReceiver
+  
+  Alarm Stats:
+  1000:android +3s357ms running, 20 wakeups:
+    +1s821ms 1 wakes 1 alarms, last -6m5s754ms:
+      *walarm*:ScheduleConditionProvider.EVALUATE
+    +766ms 0 wakes 1 alarms, last -6m4s202ms:
+--
+  u0a209:com.omega.live +73ms running, 0 wakeups:
+    +73ms 0 wakes 1 alarms, last -32s7ms:
+      *alarm*:com.omega.live/.widget.MomentReceiver
+  
+  Alarm manager stats:
+    REORDER_ALARMS_FOR_STANDBY: count=269, total=1.6ms, avg=0.006ms, max calls/s=221 max dur/s=0.3ms max time=0.1ms
+    HAS_SCHEDULE_EXACT_ALARM: count=128, total=3.6ms, avg=0.028ms, max calls/s=18 max dur/s=3.3ms max time=3.3ms
