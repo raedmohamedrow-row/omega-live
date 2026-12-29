@@ -112,6 +112,13 @@ if os.environ.get("ONLY") == "update":
     (OUT / "log.txt").write_text(shell("logcat -d | grep -E ' Updater |PackageInstallerSession' | tail -60"))
     sys.exit()
 
+if os.environ.get("ONLY") == "pack":
+    for k in (1, 2, 3):
+        print(subprocess.run(["adb", "install", f"tools/iconpack/omega-glass-{k}.apk"], capture_output=True, text=True), flush=True)
+    print(shell("cmd package query-activities --brief -a org.adw.launcher.THEMES -c android.intent.category.DEFAULT"), flush=True)
+    print(shell("cmd package query-activities --brief -a android.intent.action.MAIN -c com.anddoes.launcher.THEME"), flush=True)
+    sys.exit()
+
 if os.environ.get("ONLY") == "verse":
     subprocess.run(["adb", "root"], check=False)
     time.sleep(5)
