@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T12:38:48Z",
+  "generatedAt": "2026-12-31T04:07:19Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -10,25 +10,32 @@
       "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
     },
     {
-      "id": "auto-nasa-7d2700004cc7",
-      "name": "Four Famous Nebulae",
+      "id": "auto-commons-a9f1e3f52eed",
+      "name": "Lifeguard stand, Miami Beach",
       "version": 1,
-      "file": "auto-nasa-7d2700004cc7.json",
-      "sha256": "afbf1396c9824bcf72fd8703676c54e0bd0e3b354d972ddc283e549383de24be"
+      "file": "auto-commons-a9f1e3f52eed.json",
+      "sha256": "38e4c0875fde5b657dd84f752d5ed77d708d54c4dd09bf2c3ae7d83f3a7ad628"
     },
     {
-      "id": "auto-nasa-c7985d702686",
-      "name": "WISE Spies the Tarantula Nebula",
+      "id": "auto-commons-e95034d6168f",
+      "name": "Minaret Old Mosque Padum Oct22 A7C 03904",
       "version": 1,
-      "file": "auto-nasa-c7985d702686.json",
-      "sha256": "fcf8fc72d3d038cf89ddab31874cb3c954b1289aaf6128fd75f7ea61a0659c5e"
+      "file": "auto-commons-e95034d6168f.json",
+      "sha256": "775768b455ff7801c4edad9229b2f422788a130179ace453f270cbaf5fe0d9b7"
     },
     {
-      "id": "auto-nasa-c9ff0251e925",
-      "name": "Most Detailed Image of the Crab Nebula",
+      "id": "auto-commons-f9972fb0d24f",
+      "name": "Delta II and NPP at dusk",
       "version": 1,
-      "file": "auto-nasa-c9ff0251e925.json",
-      "sha256": "cdba49c7daa053d0e3e1b4fa2a45fab8c20ffbda04ee8b03e36a050007317df4"
+      "file": "auto-commons-f9972fb0d24f.json",
+      "sha256": "681461eebff83535c66b3262696689543e64140f13721d43b012194722d074fe"
+    },
+    {
+      "id": "auto-nasa-59ecc1850c9b",
+      "name": "JWST’s First Full-Color Images",
+      "version": 1,
+      "file": "auto-nasa-59ecc1850c9b.json",
+      "sha256": "1c9b1b504d930fdca58428d14c1444606c12a47dd160676ddf2abbbed3a52f93"
     },
     {
       "id": "glass",

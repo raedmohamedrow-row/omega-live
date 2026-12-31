@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "auto-commons-f9972fb0d24f",
+  "name": "Delta II and NPP at dusk",
+  "version": 1,
+  "author": "From a photo by Bill Ingalls",
+  "colors": {
+    "light": {
+      "background": "#F1F0F1",
+      "surface": "#FEFEFC",
+      "primary": "#7E6B44",
+      "onPrimary": "#FFFFFF",
+      "onSurface": "#111114",
+      "onSurfaceMuted": "#66666E",
+      "accent": "#8F6945",
+      "outline": "#D8D8D7"
+    },
+    "dark": {
+      "background": "#0C0A06",
+      "surface": "#211E1C",
+      "primary": "#E6C27C",
+      "onPrimary": "#000000",
+      "onSurface": "#F5F5F7",
+      "onSurfaceMuted": "#A1A1AA",
+      "accent": "#AC835A",
+      "outline": "#43403F"
+    }
+  },
+  "shape": {
+    "small": 10,
+    "medium": 16,
+    "large": 24,
+    "widget": 26
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24
+  },
+  "typography": {
+    "family": "sans",
+    "display": {
+      "size": 34,
+      "weight": 700
+    },
+    "title": {
+      "size": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 16,
+      "weight": 400
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400
+    }
+  },
+  "icon": {
+    "container": "rounded",
+    "size": 30,
+    "tint": "primary"
+  },
+  "card": {
+    "style": "solid",
+    "alpha": 1,
+    "elevation": 0,
+    "borderWidth": 0
+  },
+  "widget": {
+    "backgroundAlpha": 0.92,
+    "padding": 16,
+    "showDate": true,
+    "showBattery": true,
+    "showNextAlarm": true,
+    "showNote": true,
+    "refreshMinutes": 30
+  },
+  "wallpaper": {
+    "parallaxStrength": 0.6,
+    "showClock": true,
+    "keyframes": [
+      {
+        "hour": 0,
+        "skyTop": "#101015",
+        "skyMid": "#171A2C",
+        "skyBottom": "#2B2E47",
+        "glow": "#B9C8FF"
+      },
+      {
+        "hour": 4.5,
+        "skyTop": "#141626",
+        "skyMid": "#2D2A49",
+        "skyBottom": "#6E4D68",
+        "glow": "#D9C2FF"
+      },
+      {
+        "hour": 6,
+        "skyTop": "#323A5C",
+        "skyMid": "#AE6E74",
+        "skyBottom": "#F6C185",
+        "glow": "#FFE1B0"
+      },
+      {
+        "hour": 8.5,
+        "skyTop": "#4A75A3",
+        "skyMid": "#A2BCC9",
+        "skyBottom": "#E4E1D1",
+        "glow": "#FFF4D1"
+      },
+      {
+        "hour": 13,
+        "skyTop": "#3B69A7",
+        "skyMid": "#87ACC6",
+        "skyBottom": "#D7DBD1",
+        "glow": "#FFFDF0"
+      },
+      {
+        "hour": 16.5,
+        "skyTop": "#406593",
+        "skyMid": "#A3ACB7",
+        "skyBottom": "#F6D6A1",
+        "glow": "#FFE7A8"
+      },
+      {
+        "hour": 18,
+        "skyTop": "#322947",
+        "skyMid": "#A6565C",
+        "skyBottom": "#F6AB68",
+        "glow": "#FFD08A"
+      },
+      {
+        "hour": 19.5,
+        "skyTop": "#19192D",
+        "skyMid": "#3E3353",
+        "skyBottom": "#8E5A67",
+        "glow": "#F0C5E0"
+      },
+      {
+        "hour": 22,
+        "skyTop": "#10111A",
+        "skyMid": "#1A1D34",
+        "skyBottom": "#323654",
+        "glow": "#C3D0FF"
+      }
+    ]
+  },
+  "generated": true
+}

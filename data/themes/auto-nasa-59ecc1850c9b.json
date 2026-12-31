@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-c9ff0251e925",
-  "name": "Most Detailed Image of the Crab Nebula",
+  "id": "auto-nasa-59ecc1850c9b",
+  "name": "JWST’s First Full-Color Images",
   "version": 1,
-  "author": "From a photo by NASA/ESA/JPL/Arizona State Univ.",
+  "author": "From a photo by NASA/Taylor Mickal",
   "colors": {
     "light": {
-      "background": "#EBEBEE",
-      "surface": "#FCFCFB",
-      "primary": "#615E40",
+      "background": "#EAE8EC",
+      "surface": "#FBFBFB",
+      "primary": "#493322",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#67746E",
+      "accent": "#160001",
       "outline": "#D6D6D6"
     },
     "dark": {
-      "background": "#050503",
-      "surface": "#161618",
-      "primary": "#888670",
+      "background": "#040302",
+      "surface": "#151315",
+      "primary": "#92857A",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#9FB3AA",
-      "outline": "#3A3A3C"
+      "accent": "#8A8080",
+      "outline": "#393739"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#080A12",
-        "skyMid": "#0F1428",
-        "skyBottom": "#212643",
+        "skyTop": "#070810",
+        "skyMid": "#0D1126",
+        "skyBottom": "#1F2340",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0D1023",
-        "skyMid": "#232245",
-        "skyBottom": "#5C4060",
+        "skyTop": "#0B0D21",
+        "skyMid": "#211F43",
+        "skyBottom": "#593A5C",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#253157",
-        "skyMid": "#915967",
-        "skyBottom": "#C89E70",
+        "skyTop": "#232D54",
+        "skyMid": "#8D4F61",
+        "skyBottom": "#BF8F66",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#306297",
-        "skyMid": "#7399B4",
-        "skyBottom": "#B6BEBC",
+        "skyTop": "#2C5A91",
+        "skyMid": "#6B8AA9",
+        "skyBottom": "#ADAEB2",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#24589C",
-        "skyMid": "#5D8CB4",
-        "skyBottom": "#A8B8BC",
+        "skyTop": "#205198",
+        "skyMid": "#557FAA",
+        "skyBottom": "#A0A9B2",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#2B558A",
-        "skyMid": "#788CA3",
-        "skyBottom": "#C8B28C",
+        "skyTop": "#274E85",
+        "skyMid": "#707E99",
+        "skyBottom": "#BFA382",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#282243",
-        "skyMid": "#8F4451",
-        "skyBottom": "#C88854",
+        "skyTop": "#261E40",
+        "skyMid": "#8A3C4C",
+        "skyBottom": "#BF7949",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#11132A",
-        "skyMid": "#322A4E",
-        "skyBottom": "#78495D",
+        "skyTop": "#0F1028",
+        "skyMid": "#30274B",
+        "skyBottom": "#744258",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#090C16",
-        "skyMid": "#121830",
-        "skyBottom": "#272E4E",
+        "skyTop": "#080915",
+        "skyMid": "#10152E",
+        "skyBottom": "#252A4C",
         "glow": "#C3D0FF"
       }
     ]

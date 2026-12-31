@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-7d2700004cc7",
-  "name": "Four Famous Nebulae",
+  "id": "auto-commons-e95034d6168f",
+  "name": "Minaret Old Mosque Padum Oct22 A7C 03904",
   "version": 1,
-  "author": "From a photo by NASA/JPL-Caltech",
+  "author": "From a photo by This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the ",
   "colors": {
     "light": {
-      "background": "#EFECF1",
-      "surface": "#FEFCFC",
-      "primary": "#996662",
+      "background": "#E8EAF1",
+      "surface": "#FBFBFC",
+      "primary": "#224C78",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#97575A",
-      "outline": "#D8D6D7"
+      "accent": "#1B3147",
+      "outline": "#D6D6D7"
     },
     "dark": {
-      "background": "#0A0606",
-      "surface": "#1E191C",
-      "primary": "#BF7F7A",
+      "background": "#020406",
+      "surface": "#11151C",
+      "primary": "#6482A0",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#AC797B",
-      "outline": "#403C3F"
+      "accent": "#768391",
+      "outline": "#35393F"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#0E0C15",
-        "skyMid": "#14162C",
-        "skyBottom": "#282947",
+        "skyTop": "#050915",
+        "skyMid": "#0B132B",
+        "skyBottom": "#1C2547",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#121226",
-        "skyMid": "#2A2549",
-        "skyBottom": "#684467",
+        "skyTop": "#090F26",
+        "skyMid": "#1E2149",
+        "skyBottom": "#543E67",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#2E345C",
-        "skyMid": "#A66074",
-        "skyBottom": "#E9A984",
+        "skyTop": "#202F5C",
+        "skyMid": "#845574",
+        "skyBottom": "#B29784",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#4268A2",
-        "skyMid": "#94A5C8",
-        "skyBottom": "#D6C9D0",
+        "skyTop": "#245EA2",
+        "skyMid": "#5D93C7",
+        "skyBottom": "#9FB7D0",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#345EA7",
-        "skyMid": "#7A97C6",
-        "skyBottom": "#C9C3D0",
+        "skyTop": "#1955A6",
+        "skyMid": "#4987C5",
+        "skyBottom": "#92B1D0",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#3A5A93",
-        "skyMid": "#9697B6",
-        "skyBottom": "#E9BEA0",
+        "skyTop": "#215292",
+        "skyMid": "#6386B5",
+        "skyBottom": "#B2ACA0",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#302447",
-        "skyMid": "#9F4A5B",
-        "skyBottom": "#E99368",
+        "skyTop": "#242046",
+        "skyMid": "#83415B",
+        "skyBottom": "#B28167",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#16142D",
-        "skyMid": "#3A2D53",
-        "skyBottom": "#884F67",
+        "skyTop": "#0D122D",
+        "skyMid": "#2C2952",
+        "skyBottom": "#6E4666",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#0E0E1A",
-        "skyMid": "#181934",
-        "skyBottom": "#2F3153",
+        "skyTop": "#060B1A",
+        "skyMid": "#0E1634",
+        "skyBottom": "#212C53",
         "glow": "#C3D0FF"
       }
     ]

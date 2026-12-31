@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-c7985d702686",
-  "name": "WISE Spies the Tarantula Nebula",
+  "id": "auto-commons-a9f1e3f52eed",
+  "name": "Lifeguard stand, Miami Beach",
   "version": 1,
-  "author": "From a photo by NASA/JPL-Caltech/UCLA",
+  "author": "From a photo by Radomianin",
   "colors": {
     "light": {
-      "background": "#ECECEF",
-      "surface": "#FCFCFC",
-      "primary": "#7A7050",
+      "background": "#EEF0F7",
+      "surface": "#FDFEFF",
+      "primary": "#5B708B",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#13151C",
-      "outline": "#D6D6D7"
+      "accent": "#657696",
+      "outline": "#D7D8D9"
     },
     "dark": {
-      "background": "#060604",
-      "surface": "#191819",
-      "primary": "#8D8465",
+      "background": "#080A0D",
+      "surface": "#1C1F27",
+      "primary": "#A6CCFC",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#898A8E",
-      "outline": "#3C3B3D"
+      "accent": "#9CB6E7",
+      "outline": "#3F4148"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#0A0C13",
-        "skyMid": "#111529",
-        "skyBottom": "#232844",
+        "skyTop": "#0C101C",
+        "skyMid": "#131A33",
+        "skyBottom": "#262F51",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0E1124",
-        "skyMid": "#252447",
-        "skyBottom": "#604362",
+        "skyTop": "#11162E",
+        "skyMid": "#282A53",
+        "skyBottom": "#654E79",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#283359",
-        "skyMid": "#985D6C",
-        "skyBottom": "#D3A677",
+        "skyTop": "#2C3B68",
+        "skyMid": "#A07090",
+        "skyBottom": "#E0C4B2",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#36669B",
-        "skyMid": "#7EA2BB",
-        "skyBottom": "#C0C6C3",
+        "skyTop": "#3D77BB",
+        "skyMid": "#8BC0F6",
+        "skyBottom": "#CEE4FE",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#2A5CA0",
-        "skyMid": "#6694BA",
-        "skyBottom": "#B3C0C3",
+        "skyTop": "#306BBD",
+        "skyMid": "#72AFEF",
+        "skyBottom": "#C1DEFE",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#30598D",
-        "skyMid": "#8294AA",
-        "skyBottom": "#D3BB93",
+        "skyTop": "#3667A7",
+        "skyMid": "#8EB0E0",
+        "skyBottom": "#E0D9CE",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#2B2344",
-        "skyMid": "#944855",
-        "skyBottom": "#D3905A",
+        "skyTop": "#2D2A51",
+        "skyMid": "#9B5872",
+        "skyBottom": "#E0AE95",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#13142B",
-        "skyMid": "#342D50",
-        "skyBottom": "#7D4D61",
+        "skyTop": "#151934",
+        "skyMid": "#38345E",
+        "skyBottom": "#845B7C",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#0B0D17",
-        "skyMid": "#141931",
-        "skyBottom": "#293050",
+        "skyTop": "#0D1221",
+        "skyMid": "#161E3C",
+        "skyBottom": "#2D375E",
         "glow": "#C3D0FF"
       }
     ]
