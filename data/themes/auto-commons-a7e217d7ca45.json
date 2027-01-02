@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-commons-f9972fb0d24f",
-  "name": "Delta II and NPP at dusk",
+  "id": "auto-commons-a7e217d7ca45",
+  "name": "Breil-Brigels in Graubünden. 23-09-2022…",
   "version": 1,
-  "author": "From a photo by Bill Ingalls",
+  "author": "From a photo by Agnes Monkelbaan",
   "colors": {
     "light": {
-      "background": "#F1F0F1",
-      "surface": "#FEFEFC",
-      "primary": "#7E6B44",
+      "background": "#EEEDEF",
+      "surface": "#FDFDFC",
+      "primary": "#867248",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#8F6945",
-      "outline": "#D8D8D7"
+      "accent": "#836D3A",
+      "outline": "#D7D7D7"
     },
     "dark": {
-      "background": "#0C0A06",
-      "surface": "#211E1C",
-      "primary": "#E6C27C",
+      "background": "#080704",
+      "surface": "#1C1A1A",
+      "primary": "#A88F5A",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#AC835A",
-      "outline": "#43403F"
+      "accent": "#968358",
+      "outline": "#3F3D3D"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#101015",
-        "skyMid": "#171A2C",
-        "skyBottom": "#2B2E47",
+        "skyTop": "#0C0D13",
+        "skyMid": "#13172A",
+        "skyBottom": "#262A45",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#141626",
-        "skyMid": "#2D2A49",
-        "skyBottom": "#6E4D68",
+        "skyTop": "#111224",
+        "skyMid": "#292647",
+        "skyBottom": "#664663",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#323A5C",
-        "skyMid": "#AE6E74",
-        "skyBottom": "#F6C185",
+        "skyTop": "#2C3559",
+        "skyMid": "#A1636D",
+        "skyBottom": "#E1AF79",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#4A75A3",
-        "skyMid": "#A2BCC9",
-        "skyBottom": "#E4E1D1",
+        "skyTop": "#3E6B9C",
+        "skyMid": "#8CAABD",
+        "skyBottom": "#CECFC5",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#3B69A7",
-        "skyMid": "#87ACC6",
-        "skyBottom": "#D7DBD1",
+        "skyTop": "#3061A1",
+        "skyMid": "#739CBC",
+        "skyBottom": "#C1C9C5",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#406593",
-        "skyMid": "#A3ACB7",
-        "skyBottom": "#F6D6A1",
+        "skyTop": "#365D8E",
+        "skyMid": "#8F9CAB",
+        "skyBottom": "#E1C495",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#322947",
-        "skyMid": "#A6565C",
-        "skyBottom": "#F6AB68",
+        "skyTop": "#2E2544",
+        "skyMid": "#9C4D56",
+        "skyBottom": "#E1995D",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#19192D",
-        "skyMid": "#3E3353",
-        "skyBottom": "#8E5A67",
+        "skyTop": "#15152B",
+        "skyMid": "#382F50",
+        "skyBottom": "#845262",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#10111A",
-        "skyMid": "#1A1D34",
-        "skyBottom": "#323654",
+        "skyTop": "#0D0E18",
+        "skyMid": "#161A32",
+        "skyBottom": "#2D3250",
         "glow": "#C3D0FF"
       }
     ]

@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-nasa-59ecc1850c9b",
-  "name": "JWST’s First Full-Color Images",
+  "id": "auto-commons-e809c0289641",
+  "name": "Toronto - ON - CN Tower bei Nacht2",
   "version": 1,
-  "author": "From a photo by NASA/Taylor Mickal",
+  "author": "From a photo by Wladyslaw , Correction of perspective distortion: Niabot",
   "colors": {
     "light": {
-      "background": "#EAE8EC",
-      "surface": "#FBFBFB",
-      "primary": "#493322",
+      "background": "#EAEBF3",
+      "surface": "#FBFCFD",
+      "primary": "#4E6DB0",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#160001",
-      "outline": "#D6D6D6"
+      "accent": "#4563A6",
+      "outline": "#D6D6D8"
     },
     "dark": {
-      "background": "#040302",
-      "surface": "#151315",
-      "primary": "#92857A",
+      "background": "#040509",
+      "surface": "#151720",
+      "primary": "#6983BC",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#8A8080",
-      "outline": "#393739"
+      "accent": "#6A82B8",
+      "outline": "#393B42"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#070810",
-        "skyMid": "#0D1126",
-        "skyBottom": "#1F2340",
+        "skyTop": "#070B18",
+        "skyMid": "#0E152F",
+        "skyBottom": "#1F284B",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#0B0D21",
-        "skyMid": "#211F43",
-        "skyBottom": "#593A5C",
+        "skyTop": "#0C1129",
+        "skyMid": "#22234D",
+        "skyBottom": "#5A426F",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#232D54",
-        "skyMid": "#8D4F61",
-        "skyBottom": "#BF8F66",
+        "skyTop": "#243261",
+        "skyMid": "#8E5C80",
+        "skyBottom": "#C1A397",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#2C5A91",
-        "skyMid": "#6B8AA9",
-        "skyBottom": "#ADAEB2",
+        "skyTop": "#2D65AC",
+        "skyMid": "#6D9EDB",
+        "skyBottom": "#AFC3E3",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#205198",
-        "skyMid": "#557FAA",
-        "skyBottom": "#A0A9B2",
+        "skyTop": "#215BB0",
+        "skyMid": "#5791D7",
+        "skyBottom": "#A2BDE3",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#274E85",
-        "skyMid": "#707E99",
-        "skyBottom": "#BFA382",
+        "skyTop": "#28579B",
+        "skyMid": "#7291C7",
+        "skyBottom": "#C1B8B3",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#261E40",
-        "skyMid": "#8A3C4C",
-        "skyBottom": "#BF7949",
+        "skyTop": "#27234B",
+        "skyMid": "#8B4765",
+        "skyBottom": "#C18D7B",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#0F1028",
-        "skyMid": "#30274B",
-        "skyBottom": "#744258",
+        "skyTop": "#101330",
+        "skyMid": "#302C57",
+        "skyBottom": "#754C70",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#080915",
-        "skyMid": "#10152E",
-        "skyBottom": "#252A4C",
+        "skyTop": "#080C1D",
+        "skyMid": "#111837",
+        "skyBottom": "#252F58",
         "glow": "#C3D0FF"
       }
     ]

@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-commons-e95034d6168f",
-  "name": "Minaret Old Mosque Padum Oct22 A7C 03904",
+  "id": "auto-commons-ce57fd97abaf",
+  "name": "Engelberg 01",
   "version": 1,
-  "author": "From a photo by This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the ",
+  "author": "From a photo by Simon Koopmann",
   "colors": {
     "light": {
-      "background": "#E8EAF1",
-      "surface": "#FBFBFC",
-      "primary": "#224C78",
+      "background": "#ECEEF6",
+      "surface": "#FCFDFE",
+      "primary": "#586F9E",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#1B3147",
-      "outline": "#D6D6D7"
+      "accent": "#6A707A",
+      "outline": "#D6D7D9"
     },
     "dark": {
-      "background": "#020406",
-      "surface": "#11151C",
-      "primary": "#6482A0",
+      "background": "#06080B",
+      "surface": "#191B24",
+      "primary": "#7D9FE1",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#768391",
-      "outline": "#35393F"
+      "accent": "#98A0AF",
+      "outline": "#3C3E46"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#050915",
-        "skyMid": "#0B132B",
-        "skyBottom": "#1C2547",
+        "skyTop": "#0A0E1B",
+        "skyMid": "#101832",
+        "skyBottom": "#232B4F",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#090F26",
-        "skyMid": "#1E2149",
-        "skyBottom": "#543E67",
+        "skyTop": "#0E142C",
+        "skyMid": "#252751",
+        "skyBottom": "#604875",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#202F5C",
-        "skyMid": "#845574",
-        "skyBottom": "#B29784",
+        "skyTop": "#283766",
+        "skyMid": "#98668A",
+        "skyBottom": "#D2B4A8",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#245EA2",
-        "skyMid": "#5D93C7",
-        "skyBottom": "#9FB7D0",
+        "skyTop": "#366EB6",
+        "skyMid": "#7DB0EC",
+        "skyBottom": "#BFD4F4",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#1955A6",
-        "skyMid": "#4987C5",
-        "skyBottom": "#92B1D0",
+        "skyTop": "#2963B8",
+        "skyMid": "#65A1E7",
+        "skyBottom": "#B2CEF4",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#215292",
-        "skyMid": "#6386B5",
-        "skyBottom": "#B2ACA0",
+        "skyTop": "#2F5FA3",
+        "skyMid": "#81A1D7",
+        "skyBottom": "#D2C9C4",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#242046",
-        "skyMid": "#83415B",
-        "skyBottom": "#B28167",
+        "skyTop": "#2B274F",
+        "skyMid": "#94506E",
+        "skyBottom": "#D29E8C",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#0D122D",
-        "skyMid": "#2C2952",
-        "skyBottom": "#6E4666",
+        "skyTop": "#121633",
+        "skyMid": "#34305B",
+        "skyBottom": "#7D5478",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#060B1A",
-        "skyMid": "#0E1634",
-        "skyBottom": "#212C53",
+        "skyTop": "#0B0F1F",
+        "skyMid": "#131B3A",
+        "skyBottom": "#29335C",
         "glow": "#C3D0FF"
       }
     ]

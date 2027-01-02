@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "auto-commons-a9f1e3f52eed",
-  "name": "Lifeguard stand, Miami Beach",
+  "id": "auto-commons-f22af0690365",
+  "name": "Morro Jable (Fuerteventura, Spain), Leu…",
   "version": 1,
-  "author": "From a photo by Radomianin",
+  "author": "From a photo by Dietmar Rabich",
   "colors": {
     "light": {
-      "background": "#EEF0F7",
-      "surface": "#FDFEFF",
-      "primary": "#5B708B",
+      "background": "#ECEEF5",
+      "surface": "#FCFDFE",
+      "primary": "#597892",
       "onPrimary": "#FFFFFF",
       "onSurface": "#111114",
       "onSurfaceMuted": "#66666E",
-      "accent": "#657696",
-      "outline": "#D7D8D9"
+      "accent": "#58738A",
+      "outline": "#D6D7D9"
     },
     "dark": {
-      "background": "#080A0D",
-      "surface": "#1C1F27",
-      "primary": "#A6CCFC",
+      "background": "#06090A",
+      "surface": "#191C23",
+      "primary": "#7FABD1",
       "onPrimary": "#000000",
       "onSurface": "#F5F5F7",
       "onSurfaceMuted": "#A1A1AA",
-      "accent": "#9CB6E7",
-      "outline": "#3F4148"
+      "accent": "#88B1D4",
+      "outline": "#3C3F45"
     }
   },
   "shape": {
@@ -83,65 +83,65 @@
     "keyframes": [
       {
         "hour": 0,
-        "skyTop": "#0C101C",
-        "skyMid": "#131A33",
-        "skyBottom": "#262F51",
+        "skyTop": "#0A0F1A",
+        "skyMid": "#101831",
+        "skyBottom": "#232C4E",
         "glow": "#B9C8FF"
       },
       {
         "hour": 4.5,
-        "skyTop": "#11162E",
-        "skyMid": "#282A53",
-        "skyBottom": "#654E79",
+        "skyTop": "#0E142B",
+        "skyMid": "#252850",
+        "skyBottom": "#604A73",
         "glow": "#D9C2FF"
       },
       {
         "hour": 6,
-        "skyTop": "#2C3B68",
-        "skyMid": "#A07090",
-        "skyBottom": "#E0C4B2",
+        "skyTop": "#283864",
+        "skyMid": "#986986",
+        "skyBottom": "#D2B9A3",
         "glow": "#FFE1B0"
       },
       {
         "hour": 8.5,
-        "skyTop": "#3D77BB",
-        "skyMid": "#8BC0F6",
-        "skyBottom": "#CEE4FE",
+        "skyTop": "#3670B3",
+        "skyMid": "#7EB4E6",
+        "skyBottom": "#C0D8EF",
         "glow": "#FFF4D1"
       },
       {
         "hour": 13,
-        "skyTop": "#306BBD",
-        "skyMid": "#72AFEF",
-        "skyBottom": "#C1DEFE",
+        "skyTop": "#2966B6",
+        "skyMid": "#66A5E1",
+        "skyBottom": "#B3D3EF",
         "glow": "#FFFDF0"
       },
       {
         "hour": 16.5,
-        "skyTop": "#3667A7",
-        "skyMid": "#8EB0E0",
-        "skyBottom": "#E0D9CE",
+        "skyTop": "#3062A1",
+        "skyMid": "#81A5D2",
+        "skyBottom": "#D2CDBF",
         "glow": "#FFE7A8"
       },
       {
         "hour": 18,
-        "skyTop": "#2D2A51",
-        "skyMid": "#9B5872",
-        "skyBottom": "#E0AE95",
+        "skyTop": "#2B274D",
+        "skyMid": "#94526B",
+        "skyBottom": "#D2A386",
         "glow": "#FFD08A"
       },
       {
         "hour": 19.5,
-        "skyTop": "#151934",
-        "skyMid": "#38345E",
-        "skyBottom": "#845B7C",
+        "skyTop": "#121732",
+        "skyMid": "#34315A",
+        "skyBottom": "#7D5675",
         "glow": "#F0C5E0"
       },
       {
         "hour": 22,
-        "skyTop": "#0D1221",
-        "skyMid": "#161E3C",
-        "skyBottom": "#2D375E",
+        "skyTop": "#0B101E",
+        "skyMid": "#131C39",
+        "skyBottom": "#29345B",
         "glow": "#C3D0FF"
       }
     ]

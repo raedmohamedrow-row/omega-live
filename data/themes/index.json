@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T04:07:19Z",
+  "generatedAt": "2027-01-02T10:28:09Z",
   "themes": [
     {
       "id": "anime-sky",
@@ -10,32 +10,32 @@
       "sha256": "8c01e5d45d67d1a21008bea29f0b27549bd01c6ce4b4168b12896c1630334d05"
     },
     {
-      "id": "auto-commons-a9f1e3f52eed",
-      "name": "Lifeguard stand, Miami Beach",
+      "id": "auto-commons-a7e217d7ca45",
+      "name": "Breil-Brigels in Graubünden. 23-09-2022…",
       "version": 1,
-      "file": "auto-commons-a9f1e3f52eed.json",
-      "sha256": "38e4c0875fde5b657dd84f752d5ed77d708d54c4dd09bf2c3ae7d83f3a7ad628"
+      "file": "auto-commons-a7e217d7ca45.json",
+      "sha256": "8be4c3dc06c28ffc305c62b50d44dd7df150782ccf761c93a1cc880763e5422e"
     },
     {
-      "id": "auto-commons-e95034d6168f",
-      "name": "Minaret Old Mosque Padum Oct22 A7C 03904",
+      "id": "auto-commons-ce57fd97abaf",
+      "name": "Engelberg 01",
       "version": 1,
-      "file": "auto-commons-e95034d6168f.json",
-      "sha256": "775768b455ff7801c4edad9229b2f422788a130179ace453f270cbaf5fe0d9b7"
+      "file": "auto-commons-ce57fd97abaf.json",
+      "sha256": "050fd253eeef3a300f380a41a979aea3db87136580df3a40d85237ed55187509"
     },
     {
-      "id": "auto-commons-f9972fb0d24f",
-      "name": "Delta II and NPP at dusk",
+      "id": "auto-commons-e809c0289641",
+      "name": "Toronto - ON - CN Tower bei Nacht2",
       "version": 1,
-      "file": "auto-commons-f9972fb0d24f.json",
-      "sha256": "681461eebff83535c66b3262696689543e64140f13721d43b012194722d074fe"
+      "file": "auto-commons-e809c0289641.json",
+      "sha256": "856b20900e68bfa1941baefb8935a8d31703f0d90b0e4d2fc217829288460382"
     },
     {
-      "id": "auto-nasa-59ecc1850c9b",
-      "name": "JWST’s First Full-Color Images",
+      "id": "auto-commons-f22af0690365",
+      "name": "Morro Jable (Fuerteventura, Spain), Leu…",
       "version": 1,
-      "file": "auto-nasa-59ecc1850c9b.json",
-      "sha256": "1c9b1b504d930fdca58428d14c1444606c12a47dd160676ddf2abbbed3a52f93"
+      "file": "auto-commons-f22af0690365.json",
+      "sha256": "96e9ac732dd109fe732d7d206e66ed4a8a9a8dc66a7816be2a3f8fe0f6b50a13"
     },
     {
       "id": "glass",
